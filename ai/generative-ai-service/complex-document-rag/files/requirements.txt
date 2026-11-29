@@ -1,26 +1,26 @@
 # Core Dependencies
-gradio==6.15.1
-chromadb==0.5.3
-python-dotenv==1.2.2
 
 # OCI SDK
-oci==2.182.0
 
 # Document Processing
+
+# NLP and Embeddings
+
+# Utilities
+
+# Agent Framework Dependencies
+gradio>=6.16.0
+chromadb==0.5.3
+python-dotenv==1.2.2
+oci==2.182.0
 pandas==2.2.2
 openpyxl==3.1.5
 pdfplumber==0.11.4
 python-docx==1.1.2
-
-# NLP and Embeddings
-transformers==5.5.0
-tokenizers==0.19.1
+transformers>=5.10.0
+tokenizers>=0.19.1
 tiktoken==0.7.0
-
-# Utilities
 numpy==1.26.4
-
-# Agent Framework Dependencies
 langchain==1.3.14
 langchain-oci==0.3.1
 pydantic==2.8.2
