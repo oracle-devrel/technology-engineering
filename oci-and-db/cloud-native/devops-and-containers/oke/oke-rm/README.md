@@ -13,6 +13,12 @@ Example OKE network with VCN-native pod networking and optional subnets and serv
 
 [![Deploy to Oracle Cloud](https://oci-resourcemanager-plugin.plugins.oci.oraclecloud.com/latest/deploy-to-oracle-cloud.svg)](https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https://github.com/oracle-devrel/technology-engineering/releases/download/oke-rm-2.0.0/oke-rm.zip)
 
+To reuse the unified stack within your tenancy,
+[install it as a private template in OCI Cloud Shell](https://cloud.oracle.com/?region=home&cs_repo_url=https%3A%2F%2Fgithub.com%2Falcampag%2Foke-rm-private-templates.git&cs_branch=main&cs_initscript_path=install-private-templates.sh&cs_readme_path=README.md&cs_open_ce=false).
+The installer registers one template without deploying infrastructure. If it
+doesn't start automatically, run `bash install-private-templates.sh` from the
+cloned repository in Cloud Shell.
+
 To deploy from source, build the ZIP and upload it to Resource Manager:
 
 ```sh
