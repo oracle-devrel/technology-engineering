@@ -1,0 +1,54 @@
+# Add this block to the LiteLLM config.yaml of the gateway, and copy
+# oci_guardrails.py to guardrails/oci_guardrails.py next to it.
+
+# ---------------------------------------------------------------------------
+# OCI Guardrails (content moderation, PII, prompt injection).
+# Implementation: guardrails/oci_guardrails.py, wrapping the apply_guardrails
+# API. In a Hosted Deployment it signs with the deployment's resource
+# principal, so the dynamic group needs:
+#   allow dynamic-group <dg> to use generative-ai-family in compartment <c>
+#
+# default_on: false  ->  a request opts in with  {"guardrails": ["oci-guardrails"]}
+# Flip to true to enforce on every request, or attach to keys/teams in the UI.
+# ---------------------------------------------------------------------------
+guardrails:
+  - guardrail_name: oci-guardrails
+    litellm_params:
+      guardrail: guardrails.oci_guardrails.OCIGuardrail
+      mode: pre_call
+      default_on: false
+      auth_type: auto
+      compartment_id: os.environ/OCI_COMPARTMENT_ID
+      region: os.environ/OCI_GUARDRAILS_REGION
+      content_moderation:
+        enabled: true
+        threshold: 0.9
+        action: block            # block | log
+      prompt_injection:
+        enabled: true
+        threshold: 0.9
+        action: block            # block | log
+      pii:
+        enabled: true
+        types: ["EMAIL", "TELEPHONE_NUMBER", "ADDRESS", "PERSON"]
+        threshold: 0.9
+        action: mask             # mask | block | log
+
+  # Same checks on the model's response (masks PII the model emits).
+  - guardrail_name: oci-guardrails-output
+    litellm_params:
+      guardrail: guardrails.oci_guardrails.OCIGuardrail
+      mode: post_call
+      default_on: false
+      auth_type: auto
+      compartment_id: os.environ/OCI_COMPARTMENT_ID
+      region: os.environ/OCI_GUARDRAILS_REGION
+      content_moderation:
+        enabled: true
+        threshold: 0.9
+        action: block
+      pii:
+        enabled: true
+        types: ["EMAIL", "TELEPHONE_NUMBER", "ADDRESS", "PERSON"]
+        threshold: 0.9
+        action: mask
