@@ -1,0 +1,11 @@
+apiVersion: 1
+contactPoints:
+    - orgId: 1
+      name: FirstName LastName
+      receivers:
+        - uid: eg5xdm1khqy2oc
+          type: email
+          settings:
+            addresses: user@email.com
+            singleEmail: false
+          disableResolveMessage: false
