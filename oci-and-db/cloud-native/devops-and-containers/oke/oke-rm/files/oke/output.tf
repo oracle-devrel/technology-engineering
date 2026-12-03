@@ -1,3 +1,11 @@
+output "subnet_lookup_counts" {
+  description = "Subnet discovery performed by this module."
+  value = {
+    control_plane = length(data.oci_core_subnet.cp_subnet_data)
+    load_balancer = length(data.oci_core_subnet.lb_subnet_data)
+  }
+}
+
 output "cluster_id" {
   value = module.oke.cluster_id
 

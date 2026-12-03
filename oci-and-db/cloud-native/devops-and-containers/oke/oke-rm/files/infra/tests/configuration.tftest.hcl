@@ -67,13 +67,14 @@ run "database_subnet_does_not_require_database_nsgs" {
   }
 }
 
-run "drg_is_rejected_for_an_existing_vcn" {
+run "existing_drg_requires_an_id" {
   command = plan
 
   variables {
     create_vcn = false
     vcn_id     = "ocid1.vcn.oc1.eu-frankfurt-1.test"
     enable_drg = true
+    create_drg = false
   }
 
   expect_failures = [output.vcn_id]

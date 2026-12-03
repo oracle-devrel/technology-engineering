@@ -21,6 +21,11 @@ resource "oci_core_network_security_group_security_rule" "oke_lb_nsg_frontend_ht
       min = 80
     }
   }
+
+  # Seed the default rule only. Frontend access is customer-managed afterward.
+  lifecycle {
+    ignore_changes = all
+  }
 }
 
 resource "oci_core_network_security_group_security_rule" "oke_lb_nsg_frontend_http_egress" {
@@ -36,6 +41,11 @@ resource "oci_core_network_security_group_security_rule" "oke_lb_nsg_frontend_ht
       max = 80
       min = 80
     }
+  }
+
+  # Seed the default rule only. Frontend access is customer-managed afterward.
+  lifecycle {
+    ignore_changes = all
   }
 }
 
@@ -54,6 +64,11 @@ resource "oci_core_network_security_group_security_rule" "oke_lb_nsg_frontend_ht
       min = 443
     }
   }
+
+  # Seed the default rule only. Frontend access is customer-managed afterward.
+  lifecycle {
+    ignore_changes = all
+  }
 }
 
 resource "oci_core_network_security_group_security_rule" "oke_lb_nsg_frontend_https_egress" {
@@ -69,5 +84,10 @@ resource "oci_core_network_security_group_security_rule" "oke_lb_nsg_frontend_ht
       max = 443
       min = 443
     }
+  }
+
+  # Seed the default rule only. Frontend access is customer-managed afterward.
+  lifecycle {
+    ignore_changes = all
   }
 }
