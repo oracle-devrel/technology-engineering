@@ -1,0 +1,67 @@
+{
+  "np-ad1": {
+    "create": false,
+    "mode": "node-pool",
+    "shape": "VM.Standard.E5.Flex",
+    "size": 1,
+    "ocpus": 1,
+    "memory": 8,
+    "boot_volume_size": 100
+  },
+  "np-gva": {
+    "create": false,
+    "mode": "node-pool",
+    "shape": "VM.Standard.E5.Flex",
+    "size": 1,
+    "placement_ads": [
+      "1"
+    ],
+    "ocpus": 1,
+    "memory": 8,
+    "boot_volume_size": 100,
+    "network_launch_type": "PARAVIRTUALIZED",
+    "gva_secondary_vnics": {
+      "frontend": {
+        "display_name": "gva-frontend",
+        "subnet_key": "pods",
+        "ip_count": 16,
+        "application_resources": [
+          "frontend"
+        ],
+        "assign_public_ip": false,
+        "skip_source_dest_check": false
+      }
+    }
+  },
+  "np-system": {
+    "create": false,
+    "mode": "node-pool",
+    "shape": "VM.Standard.E5.Flex",
+    "size": 1,
+    "ocpus": 1,
+    "memory": 8,
+    "boot_volume_size": 100,
+    "node_labels": {
+      "node-role/system": "true"
+    },
+    "disable_default_cloud_init": true,
+    "cloud_init": [
+      {
+        "content_type": "text/cloud-config",
+        "content": "oke/cloud-init/system.yml"
+      }
+    ]
+  },
+  "oke-virtual": {
+    "create": false,
+    "mode": "virtual-node-pool",
+    "shape": "Pod.Standard.E4.Flex",
+    "size": 1,
+    "taints": {
+      "virtual-node-workload": {
+        "value": "true",
+        "effect": "NoSchedule"
+      }
+    }
+  }
+}

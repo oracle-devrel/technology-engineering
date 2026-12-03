@@ -1,34 +1,14 @@
-# OKE Network Rules Report
+# OKE Network Rules
 
-This report documents the ingress and egress rules defined in Terraform for OKE core components:
-- Control Plane (`cp`)
-- Worker Nodes (`worker`)
-- Pods (`pod`)
-- Load Balancers (`lb`)
-- Database services (`db`)
-- OCI Streaming (`streaming`)
+NSGs control traffic between OKE components and optional OCI services.
+Security lists on stack-created subnets supply ICMP rules for path MTU
+discovery and VCN or DRG connectivity. Pod NSG rules apply to VCN-native
+pod networking only.
 
-Scope of sources:
-- `modules/network/cp-nsg.tf`
-- `modules/network/worker-nsg.tf`
-- `modules/network/pod-nsg.tf`
-- `modules/network/lb-nsg.tf`
-- `modules/network/lb-nsg-frontend.tf`
-- `modules/network/db-nsg.tf`
-- `modules/network/pod-db-nsg.tf`
-- `modules/network/worker-db-nsg.tf`
-- `modules/network/streaming-nsg.tf`
-- `modules/network/security-list.tf`
-
-## How to read this report
-
-- Most component rules are implemented with **NSGs** (`oci_core_network_security_group_security_rule`).
-- Each generated NSG, Service Gateway, NAT Gateway, and Internet Gateway
-  display name ends with the stack's persistent eight-character UUID suffix. The same suffix
-  makes the Karpenter worker and pod role tag values unique to this stack.
-- Each subnet also has a **Security List** (`oci_core_security_list`) with baseline ICMP rules.
-- In this design, the ICMP rules in Security Lists are required to support VCN connectivity through a DRG (including ICMP behavior needed for MTU/error signaling across routed paths).
-- Many rules are conditional (`count = ...`) and are only created when feature flags are enabled.
+The broad control-plane rules allow admission and conversion webhooks to
+reach workers and pods. The narrower Kubernetes port rules coexist with them.
+External API access has stateless ingress and return rules; optional general
+control-plane egress remains stateful.
 
 ## 1) Control Plane (`cp`)
 
@@ -42,7 +22,7 @@ Scope of sources:
 | Ingress + Egress pair | `pod_nsg` | TCP 12250 | `local.is_npn` | Explicit pod-network kubelet channel from the CP point of view; intentionally coexists with broader CP↔Pod webhook-safe policy. |
 | Ingress + Egress pair | `pod_nsg` | TCP 6443 | `local.is_npn` | Explicit Kubernetes API server path to/from pods; intentionally coexists with broader CP↔Pod webhook-safe policy. |
 | Ingress + Egress pair | `worker_nsg` | TCP 6443 | Always | Worker access/response path to Kubernetes API server. |
-| Ingress + Egress pair | `var.cp_allowed_source_cidr` | TCP 6443 | Always | Explicit stateless API-server external path; intentionally overlaps broader stateful external egress so stateless handling is preferred for this flow. |
+| Ingress + Egress pair | `cp_allowed_source_cidr` | TCP 6443 | One pair per configured CIDR | External Kubernetes API access and return traffic. |
 | Ingress + Egress pair | `worker_nsg` | TCP 10250 | Always | Kubelet health check channel between CP and workers. |
 | Ingress + Egress pair | `pod_nsg` | TCP (all ports) | `local.is_npn` | Broad CP↔Pod safety-net for webhook and controller traffic variability (kept by design). |
 | Ingress + Egress pair | OCI Services CIDR (`SERVICE_CIDR_BLOCK`) | TCP (all ports) | Always | Private access path to OCI regional services. |
@@ -56,37 +36,6 @@ Scope of sources:
 | Egress | `0.0.0.0/0` | ICMP type 3 code 4 | Path MTU discovery responses. |
 | Ingress | `VCN CIDR` | ICMP type 3 | Fast-fail ICMP within VCN. |
 | Egress | `VCN CIDR` | ICMP type 3 | Fast-fail ICMP responses within VCN. |
-
-### 1.3 Control Plane Explanation
-
-The control plane is reachable by workers and (for VCN-native CNI) pods on Kubernetes ports (`6443`, `12250`, `10250`). Optional rules allow API access from bastion and from `cp_allowed_source_cidr`. OCI service connectivity is explicitly permitted through service CIDR rules. Subnet security list is ICMP baseline only.
-
-### 1.4 Important design note about CP-to-Pod webhook reliability
-
-Some CP↔Pod rules may look overlapping because both broad and explicit port rules exist.
-This is intentional and should be kept.
-
-Reason:
-- From the control-plane perspective, Kubernetes API server may need to reach webhook backends running in pods (for CRD admission/conversion flows).
-- Webhook/controller implementations can evolve and not always stay within a single narrow expected path.
-- Keeping broad CP↔Pod allowances reduces outage risk, while explicit `12250`/`6443` rules retain clear documentation of canonical traffic.
-
-### 1.5 Important design note about stateless vs stateful overlap
-
-Some CP external egress rules can look overlapping, but this is intentional behavior control:
-- `oke_cp_nsg_external_apiserver_egress` is stateless and specific (`TCP 6443` to `cp_allowed_source_cidr`).
-- `oke_cp_nsg_external_egress` is stateful and broader (`TCP` to `cp_egress_cidr`).
-
-In OCI networking, when a stateless and stateful rule overlap, stateless handling is preferred.  
-This pattern is used intentionally in this module.
-
-Operational rationale:
-- Most rules are designed as stateless to reduce dependency on connection tracking table capacity under high concurrency.
-- Stateful tracking has a practical upper bound (commonly cited around ~200,000 concurrent tracked connections), after which packet drops can occur.
-
-Security rationale for Internet egress:
-- Broad Internet egress is intentionally kept stateful where needed.
-- Making that broad Internet rule stateless would require correspondingly broad ingress allowance for return traffic, which is a significant security risk.
 
 ## 2) Worker Nodes (`worker`)
 
@@ -129,25 +78,6 @@ Security rationale for Internet egress:
 | Ingress | `VCN CIDR` | ICMP type 3 | Fast-fail ICMP within VCN. |
 | Egress | `VCN CIDR` | ICMP type 3 | Fast-fail ICMP responses within VCN. |
 
-### 2.3 Worker Explanation
-
-Workers are the central traffic hub: they talk to CP, pods, load balancers, OCI services, and optionally FSS/DB/Streaming. The worker NSG is intentionally broad for cluster operations (especially webhook and node-to-node traffic), while optional DB/Streaming rules are feature-driven.
-
-### 2.4 Important design note about webhook reliability
-
-Some CP↔worker rules may appear redundant because both broad (`protocol = "all"`) and port-specific rules are defined.  
-This is intentional in this Terraform design and should be kept as-is.
-
-Reason:
-- Developers can deploy CRD-related admission/conversion webhooks that are invoked by the Kubernetes API server.
-- Webhook traffic paths and serving details can vary by implementation and evolution of controllers.
-- Keeping the broad CP↔worker allowance prevents accidental webhook breakage/outages during those changes, while explicit rules still document expected canonical ports.
-
-CNI consideration:
-- These webhook-related CP↔worker rules are intentionally not limited to Flannel-only deployments.
-- Even with VCN-native CNI, webhook backends can still involve worker/node paths depending on workload design.
-- Reliability-first posture: keep CP↔worker webhook rules for both CNI modes unless a dedicated hardening flag is introduced and validated.
-
 ## 3) Pods (`pod`)
 
 ### 3.1 NSG Rules (`pod_nsg`) (only when `local.is_npn`)
@@ -184,20 +114,6 @@ CNI consideration:
 | Egress | `0.0.0.0/0` | ICMP type 3 code 4 | Path MTU discovery responses. |
 | Ingress | `VCN CIDR` | ICMP type 3 | Fast-fail ICMP within VCN. |
 | Egress | `VCN CIDR` | ICMP type 3 | Fast-fail ICMP responses within VCN. |
-
-### 3.3 Pod Explanation
-
-Pod NSG rules are only created in VCN-native mode. They allow pod traffic to workers, CP, load balancers, OCI services, optional DB/Streaming endpoints, and FSS mount targets when FSS support is enabled. The FSS rules are present on both the pod and FSS NSGs because Virtual Node pods connect directly to the mount target. This enables pods to act as first-class network endpoints while keeping communication NSG-scoped.
-
-### 3.4 Important design note about CP-to-Pod webhook traffic
-
-As with worker rules, some CP↔Pod rules may look redundant because both broad (`protocol = "all"`) and port-specific (`6443`) rules are present.  
-This is intentional and should be preserved.
-
-Reason:
-- Kubernetes API server can call webhooks implemented in pods (for example CRD admission/conversion webhook paths).
-- Those flows can evolve with controller/webhook implementations.
-- Keeping broad CP↔Pod allowances reduces risk of webhook outages, while explicit `6443` rules still document expected canonical API traffic.
 
 ## 4) Load Balancers (`lb`)
 
@@ -237,17 +153,15 @@ There are two LB NSGs in this module:
 | Internal LB | Ingress | `VCN CIDR` | ICMP type 3 | Fast-fail ICMP within VCN. |
 | Internal LB | Egress | `VCN CIDR` | ICMP type 3 | Fast-fail ICMP responses. |
 
-### 4.4 LB Explanation
-
-LB rules are split between backend reachability and internet-facing frontend access. Backend NSG rules allow LB-to-worker/pod service traffic and health checks. Frontend NSG rules expose 80/443 publicly.
-
 ## 5) Database and Messaging NSGs
 
 Database NSGs are independent from database subnet creation. When `create_database_nsgs` is enabled and `db_service_list` is non-empty, the stack creates one database-side NSG per selected service. PostgreSQL uses TCP 5432, OCI Cache uses TCP 6379, Oracle Database uses TCP 1521-1522 and 27017, and MySQL uses TCP 3306 and 33060.
 
 When `separate_db_nsg` is `false`, those database NSGs communicate directly with the main pod NSG in VCN-native mode or the worker NSG in Flannel mode. When it is `true`, the stack creates a dedicated client-side NSG per selected service so customers can attach database access only to the intended applications.
 
-OpenSearch follows the same database NSG pattern. Selecting `opensearch` creates one database-side NSG containing two TCP endpoints: 9200 (API) and 5601 (Dashboards). There is no separate administrative NSG or source restriction for Dashboards. Each endpoint creates four stateless rules: database ingress and client egress match the destination port; database egress and client ingress match the source port for replies. Thus four rules are attached to the OpenSearch NSG and four to the selected client NSG. When enabled, dedicated client NSGs follow the existing pod/worker selection. This creates network access only, not an OpenSearch cluster. Managed Data Prepper and OpenTelemetry ingestion are outside this stack's scope.
+For OpenSearch, attach the generated database-side NSG to your service. It
+allows TCP 9200 (API) and 5601 (Dashboards) from the same client NSG. The stack
+creates network rules only, not an OpenSearch cluster.
 
 When `create_streaming_nsg` is enabled, the stack creates an OCI Streaming NSG and bidirectional stateless rules for Kafka on TCP 9092 and the REST API on TCP 443. The peer is the pod NSG in VCN-native mode or the worker NSG in Flannel mode.
 
@@ -266,13 +180,3 @@ When `create_streaming_nsg` is enabled, the stack creates an OCI Streaming NSG a
 | `create_fss` + `local.is_npn` | Enables bidirectional NFS rules between the pod and FSS NSGs for direct pod and Virtual Node mounts. |
 | `cp_allowed_source_cidr` | Sets source/destination for CP API external 6443 rule pair. |
 | `cp_egress_cidr` + `allow_external_cp_traffic` + CP subnet mode | Controls CP external egress rule creation. |
-
-## 7) Final note
-
-For `cp`, `worker`, `pod`, and `lb`, this Terraform uses:
-- NSGs for service-level L4 policy (ports/protocols/peers)
-- Security Lists mainly as subnet-level ICMP baseline
-
-This separation is intentional and common for OKE: NSGs carry most of the operational security logic.  
-In this report context, ICMP Security List rules should also be considered required for VCN-to-DRG connectivity behavior.
-Additionally, overlapping stateless/stateful rules are intentionally used in selected places so OCI applies stateless behavior where preferred, while keeping broad Internet exposure under stateful control for security.

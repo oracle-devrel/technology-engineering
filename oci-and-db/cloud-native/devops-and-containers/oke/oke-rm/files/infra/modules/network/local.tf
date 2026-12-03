@@ -20,8 +20,8 @@ locals {
   service_gateway_id      = local.create_gateways ? oci_core_service_gateway.service_gateway.0.id : null
   nat_gateway_id          = local.create_nat_gateway ? oci_core_nat_gateway.nat_gateway.0.id : null
 
-  create_drg            = var.enable_drg && var.create_vcn && var.create_drg
-  create_drg_attachment = var.enable_drg && var.create_drg_attachment && var.create_vcn
+  create_drg            = var.enable_drg && var.create_drg
+  create_drg_attachment = var.enable_drg && var.create_drg_attachment && (var.create_drg || var.drg_id != null)
   drg_id                = local.create_drg ? try(oci_core_drg.vcn_drg.0.id, null) : var.drg_id
 
   create_db_subnet  = var.create_db_subnet && var.create_vcn
