@@ -18,6 +18,7 @@ Quickstarts, demos, and benchmarks for deploying and evaluating performance inte
 
 | Resource | Description |
 | --- | --- |
+| [OCI Compute Benchmark](https://github.com/Olygo/OCI_Compute-Benchmark) | Compare single-core and multi-core performance across a wide range of Oracle Cloud Infrastructure (OCI) compute shapes, including Acceleron shapes, using Geekbench 6. |
 | [Accelerating llama.cpp Document Visual Extraction on AMD CPUs with ZenDNN](https://github.com/oracle-devrel/technology-engineering/tree/main/oci-and-db/compute-and-storage/compute/compute-software/cpu-based-inference/llama.cpp%2Bzendnn) | Run and optimize large language model inference on OCI AMD CPU instances using llama.cpp and AMD ZenDNN, with a focus on document visual extraction without GPUs. |
 | [Compute Benchmark March 2026](https://github.com/Olygo/OCI_Compute-Benchmark-March-2026) | Compare six OCI compute shapes across AMD EPYC generations, from Rome (E3) to Turin (E6), alongside Intel Xeon Platinum Ice Lake-SP offerings. Read the [PDF benchmark report](https://github.com/Olygo/OCI_Compute-Benchmark-March-2026/blob/main/OCI_Compute-Benchmark-March-2026.pdf) for the comparative analysis. |
 
