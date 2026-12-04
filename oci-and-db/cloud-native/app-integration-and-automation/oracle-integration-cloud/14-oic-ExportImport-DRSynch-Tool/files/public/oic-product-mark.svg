@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 24" role="img" aria-labelledby="title">
+  <title id="title">Oracle Integration Cloud</title>
+  <g fill="none" stroke="#c74634" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="7" cy="12" r="4.5"/><circle cx="24" cy="6.5" r="4.5"/><circle cx="24" cy="17.5" r="4.5"/>
+    <path d="M11.2 10.5 19.8 7.9M11.2 13.5l8.6 2.6"/>
+  </g>
+  <text x="36" y="16.2" fill="#4f4945" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="650" letter-spacing=".2">ORACLE INTEGRATION CLOUD</text>
+</svg>
