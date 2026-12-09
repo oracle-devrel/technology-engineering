@@ -25,7 +25,7 @@ Oracle Blog guidelines:
 ## Installation
 
 ```bash
-git clone https://www.github.com/olygo/post-quantum-ssh
+git clone --depth 1 https://github.com/oracle-devrel/technology-engineering.git && cd technology-engineering/oci-and-db/compute-and-storage/compute/compute-software/linux-instances
 chmod +x ./post-quantum-ssh/pqc-ssh-remediate.sh
 sudo ./post-quantum-ssh/pqc-ssh-remediate.sh --check
 sudo ./post-quantum-ssh/pqc-ssh-remediate.sh --apply
