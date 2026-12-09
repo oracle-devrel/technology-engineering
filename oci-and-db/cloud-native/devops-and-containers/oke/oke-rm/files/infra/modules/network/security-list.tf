@@ -471,21 +471,37 @@ resource "oci_core_security_list" "msg_sl" {
   defined_tags   = var.tag_value.definedTags
 
   dynamic "ingress_security_rules" {
-    for_each = {
-      for rule in setproduct(local.osak_client_cidrs, local.osak_listener_ports) :
-      "${rule[0]}:${rule[1]}" => rule
-    }
+    for_each = local.osak_subnet_rules
 
     content {
       description = "Allow OKE clients to reach OCI Streaming with Apache Kafka"
-      source      = ingress_security_rules.value[0]
+      source      = ingress_security_rules.value.cidr
       source_type = "CIDR_BLOCK"
       protocol    = local.tcp_protocol
-      stateless   = false
+      stateless   = true
 
       tcp_options {
-        min = ingress_security_rules.value[1]
-        max = ingress_security_rules.value[1]
+        min = ingress_security_rules.value.port
+        max = ingress_security_rules.value.port
+      }
+    }
+  }
+
+  dynamic "egress_security_rules" {
+    for_each = local.osak_subnet_rules
+
+    content {
+      description      = "Allow OCI Streaming with Apache Kafka replies to OKE clients"
+      destination      = egress_security_rules.value.cidr
+      destination_type = "CIDR_BLOCK"
+      protocol         = local.tcp_protocol
+      stateless        = true
+
+      tcp_options {
+        source_port_range {
+          min = egress_security_rules.value.port
+          max = egress_security_rules.value.port
+        }
       }
     }
   }

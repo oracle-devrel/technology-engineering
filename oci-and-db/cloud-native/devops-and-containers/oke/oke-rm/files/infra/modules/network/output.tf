@@ -21,6 +21,23 @@ output "osak_rules" {
         nsg  = rule.network_security_group_id
       }
     ]
+    subnet_replies = flatten([
+      for sl in oci_core_security_list.msg_sl : [
+        for rule in sl.egress_security_rules : {
+          cidr = rule.destination, protocol = rule.protocol, stateless = rule.stateless
+          min  = one(one(rule.tcp_options).source_port_range).min
+          max  = one(one(rule.tcp_options).source_port_range).max
+        } if rule.protocol == local.tcp_protocol
+      ]
+    ])
+    nsg_replies = [
+      for rule in oci_core_network_security_group_security_rule.osak_client_reply_ingress : {
+        cidr = rule.source, protocol = rule.protocol, stateless = rule.stateless
+        min  = one(one(rule.tcp_options).source_port_range).min
+        max  = one(one(rule.tcp_options).source_port_range).max
+        nsg  = rule.network_security_group_id
+      }
+    ]
   }
 }
 
