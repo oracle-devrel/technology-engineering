@@ -2,6 +2,28 @@ output "vcn_id" {
   value = local.vcn_id
 }
 
+output "osak_rules" {
+  description = "The Kafka listener rules managed by this network module."
+  value = {
+    ingress = flatten([
+      for sl in oci_core_security_list.msg_sl : [
+        for rule in sl.ingress_security_rules : {
+          cidr = rule.source, protocol = rule.protocol, stateless = rule.stateless
+          min  = one(rule.tcp_options).min, max = one(rule.tcp_options).max
+        } if rule.protocol == local.tcp_protocol
+      ]
+    ])
+    egress = [
+      for rule in oci_core_network_security_group_security_rule.osak_client_egress : {
+        cidr = rule.destination, protocol = rule.protocol, stateless = rule.stateless
+        min  = one(one(rule.tcp_options).destination_port_range).min
+        max  = one(one(rule.tcp_options).destination_port_range).max
+        nsg  = rule.network_security_group_id
+      }
+    ]
+  }
+}
+
 # SUBNETS
 
 output "cp_subnet_id" {

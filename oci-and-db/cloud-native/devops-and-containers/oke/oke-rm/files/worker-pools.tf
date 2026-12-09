@@ -12,13 +12,13 @@ variable "worker_pool_configuration" {
 variable "worker_pool_list" {
   description = "Flat graphical list of managed node pools. Advanced attributes belong in advanced mode."
   type = list(object({
-    create              = optional(bool, true)
+    create              = optional(bool, false)
     name                = optional(string, "")
     shape               = optional(string, "VM.Standard.E5.Flex")
     size                = optional(number, 1)
     ocpus               = optional(number, 1)
     memory              = optional(number, 8)
-    boot_volume_size    = optional(number, 100)
+    boot_volume_size    = optional(number, 70)
     availability_domain = optional(string, "")
   }))
   default  = []
@@ -51,7 +51,7 @@ variable "advanced_worker_pools_json" {
         "size": 1,
         "ocpus": 1,
         "memory": 8,
-        "boot_volume_size": 100
+        "boot_volume_size": 70
       },
       "np-gva": {
         "create": false,
@@ -63,7 +63,7 @@ variable "advanced_worker_pools_json" {
         ],
         "ocpus": 1,
         "memory": 8,
-        "boot_volume_size": 100,
+        "boot_volume_size": 70,
         "network_launch_type": "PARAVIRTUALIZED",
         "gva_secondary_vnics": {
           "frontend": {
@@ -85,7 +85,7 @@ variable "advanced_worker_pools_json" {
         "size": 1,
         "ocpus": 1,
         "memory": 8,
-        "boot_volume_size": 100,
+        "boot_volume_size": 70,
         "node_labels": {
           "node-role/system": "true"
         },

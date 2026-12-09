@@ -1,10 +1,10 @@
-# Worker Pools
+# Node Pools
 
 ## Graphical Mode
 
-In **Worker Pools**, select **graphical** and add a managed pool. **Create pool**
-is checked for new entries. Clear it to leave a row disabled.
-Set the shape, node count, OCPUs, memory, and boot volume size.
+In **Node Pools**, select **graphical** and add a managed pool. **Create pool**
+is unchecked for new entries. Check it to enable the pool.
+Set the shape, node count, OCPUs, memory, and boot volume size (70 GB by default).
 Choose an availability domain if you want to control placement.
 
 Leave the name blank to generate one. Give pools explicit names if you might

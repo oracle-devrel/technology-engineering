@@ -1,5 +1,13 @@
 # OKE Resource Manager Release Notes
 
+## 2.0.1
+
+- Add stateful TCP 9092 and 9093 rules for OCI Streaming with Apache Kafka on
+  stack-created messaging subnets, scoped to the OKE client subnet CIDRs.
+  OCI Streaming NSG rules are unchanged.
+- Include the published 2.0.0 Node Pools labels and defaults: creation is
+  unchecked and the managed boot volume defaults to 70 GB.
+
 ## 2.0.0
 
 - Deploy networking and an optional OKE cluster from a single stack. Choose a

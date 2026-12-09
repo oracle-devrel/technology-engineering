@@ -6,7 +6,7 @@
     "size": 1,
     "ocpus": 1,
     "memory": 8,
-    "boot_volume_size": 100
+    "boot_volume_size": 70
   },
   "np-gva": {
     "create": false,
@@ -18,7 +18,7 @@
     ],
     "ocpus": 1,
     "memory": 8,
-    "boot_volume_size": 100,
+    "boot_volume_size": 70,
     "network_launch_type": "PARAVIRTUALIZED",
     "gva_secondary_vnics": {
       "frontend": {
@@ -40,7 +40,7 @@
     "size": 1,
     "ocpus": 1,
     "memory": 8,
-    "boot_volume_size": 100,
+    "boot_volume_size": 70,
     "node_labels": {
       "node-role/system": "true"
     },
