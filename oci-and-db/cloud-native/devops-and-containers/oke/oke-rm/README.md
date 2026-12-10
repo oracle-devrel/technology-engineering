@@ -11,7 +11,7 @@ Example OKE network with VCN-native pod networking and optional subnets and serv
 
 ## Deploy the stack
 
-[![Deploy to Oracle Cloud](https://oci-resourcemanager-plugin.plugins.oci.oraclecloud.com/latest/deploy-to-oracle-cloud.svg)](https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https://github.com/oracle-devrel/technology-engineering/releases/download/oke-rm-2.0.0/oke-rm.zip)
+[![Deploy to Oracle Cloud](https://oci-resourcemanager-plugin.plugins.oci.oraclecloud.com/latest/deploy-to-oracle-cloud.svg)](https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https://github.com/oracle-devrel/technology-engineering/releases/download/oke-rm-2.0.1/oke-rm.zip)
 
 To reuse the unified stack within your tenancy,
 [install it as a private template in OCI Cloud Shell](https://cloud.oracle.com/?region=home&cs_repo_url=https%3A%2F%2Fgithub.com%2Falcampag%2Foke-rm-private-templates.git&cs_branch=main&cs_initscript_path=install-private-templates.sh&cs_readme_path=README.md&cs_open_ce=false).
@@ -51,7 +51,7 @@ If neither checked option has a subnet, there is no default; specify a subnet
 through Service annotations. Kubernetes provisions load balancers when you
 create a `LoadBalancer` Service.
 
-In **Worker Pools**, add and enable the managed pools you need. Use advanced
+In **Node Pools**, add and enable the managed pools you need. Use advanced
 mode for options such as virtual nodes, labels, or cloud-init. See
 [worker pool examples](files/worker-pools.md).
 

@@ -18,7 +18,7 @@ In Resource Manager, enable **Create OKE cluster** and configure:
 Enable optional Karpenter permissions only for features you use. See
 [OKE policies](oke/POLICIES.md).
 
-In **Worker Pools > advanced**, set `create` to `true` and `size` to `2` in
+In **Node Pools > advanced**, set `create` to `true` and `size` to `2` in
 the `np-system` example. Keep its label and cloud-init settings: the Helm
 values below use them to schedule the controller. After applying the stack,
 check that both fixed nodes are ready before installing Karpenter:

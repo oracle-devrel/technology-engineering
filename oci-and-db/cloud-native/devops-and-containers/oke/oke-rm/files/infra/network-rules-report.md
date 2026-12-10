@@ -165,6 +165,15 @@ creates network rules only, not an OpenSearch cluster.
 
 When `create_streaming_nsg` is enabled, the stack creates an OCI Streaming NSG and bidirectional stateless rules for Kafka on TCP 9092 and the REST API on TCP 443. The peer is the pod NSG in VCN-native mode or the worker NSG in Flannel mode.
 
+For [OCI Streaming with Apache Kafka](https://docs.oracle.com/en-us/iaas/Content/kafka/gs.htm),
+a stack-created messaging subnet automatically allows stateless TCP ingress on
+9092 (SASL/SCRAM) and 9093 (mTLS) from the stack-created pod subnet CIDRs in
+VCN-native mode or the worker subnet CIDR in Flannel mode. Only the matching
+client NSG gets egress rules, restricted to those ports and the messaging
+subnet CIDR. The messaging security list and client NSG also allow stateless
+replies from source port 9092 or 9093 between the same CIDRs.
+There is no OSAK opt-out. Reused subnets and OCI Streaming NSG rules are unchanged.
+
 ## 6) Important conditional behavior
 
 | Variable / Local | Effect on rules |
