@@ -1,17 +1,19 @@
 # Oracle Retail applications
- 
-This repository is dedicated to the migration or upgrade of Oracle Retail Global Business Unit (RGBU) applications to Oracle Cloud Infrastructure (OCI). The intent is to support professionals and organizations transitioning their Oracle Retail environments to OCI by providing an extensive array of essential resources.
 
-These resources aim to offer guidance throughout your migration, enabling you to make informed decisions. Utilize these assets to streamline your migration process and ensure a smooth transition to the OCI platform.
+Use these resources to assess Retail Merchandising and Xstore workloads on Oracle Cloud Infrastructure (OCI), including the integrations between store systems and central retail services.
 
-Explore these materials to enhance your migration strategy. We appreciate your participation and are committed to supporting your cloud migration journey.
-
-Reviewed: 15.05.2026
+Reviewed: 09.12.2026
 
 # Table of Contents
- 
-1. [Team Publications](#team-publications)
-2. [Useful Links](#useful-links)
+
+1. [Release notes](#release-notes)
+2. [Team Publications](#team-publications)
+3. [Useful Links](#useful-links)
+
+# Release notes
+
+- [Oracle Retail Xstore Suite 26.0](https://docs.oracle.com/en/industries/retail/retail-xstore-point-of-service/26.0/rxprq/c_feature_summary.htm) includes updates to Xstore deployment tooling and payment integration. Validate the Xstore Office connection, store-to-central data flows, and payment device routing in your rollout tests.
+- [Xstore Office Cloud Service 26.1.401.0 (October 2026)](https://docs.oracle.com/en/industries/retail/retail-xstore-cloud/26.1.401.0/xocrr/G62208_01.pdf) is a critical update for the managed service. Follow its release readiness guidance when operating Xstore Office Cloud Service, and use the [customer-managed product documentation](https://docs.oracle.com/en/industries/retail/onpremapps.html) and certification matrix when designing a deployment on OCI.
 
 # Team Publications
 
@@ -23,16 +25,15 @@ Reviewed: 15.05.2026
 
 
 # Useful Links
- 
-- [Oracle Retail On-Premise Applications documentation](https://docs.oracle.com/en/industries/retail/onpremapps.html)
+
 - [Oracle Retail Applications Lifetime Support Policy](https://www.oracle.com/us/assets/lifetime-support-retail-brochure-069175.pdf)
-- [Oracle Retail Infrastructure Compatibilities / Certification Matrix](https://support.oracle.com/epmos/faces/DocumentDisplay?id=857142.1)
+- [Oracle Retail technical documentation index](https://www.oracle.com/technical-resources/documentation/retail-mosdocs.html) lists the infrastructure compatibility matrix (My Oracle Support Doc ID 857142.1, sign-in required).
 
 
 # License
- 
+
 Copyright (c) 2026 Oracle and/or its affiliates.
- 
+
 Licensed under the Universal Permissive License (UPL), Version 1.0.
- 
-See [LICENSE](https://github.com/oracle-devrel/technology-engineering/blob/main/LICENSE) for more details.
+
+See [LICENSE](../../../../../LICENSE.txt) for more details.
