@@ -1,4 +1,4 @@
-DROP TABLE ai_embedding_docs PURGE;
+DROP TABLE IF EXISTS ai_embedding_docs PURGE;
 BEGIN
   DBMS_VECTOR.DROP_ONNX_MODEL(model_name => 'DEMO_MINILM', force => TRUE);
 EXCEPTION
