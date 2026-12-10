@@ -1,0 +1,1169 @@
+title: OKE Resource Manager
+description: Create an OKE network and optional cluster, or use an existing VCN.
+schemaVersion: 1.1.0
+version: '20190304'
+locale: en
+variableGroups:
+- title: Deployment
+  variables:
+  - create_vcn
+  - create_cluster
+- title: Hidden
+  visible: false
+  variables:
+  - tenancy_ocid
+  - compartment_ocid
+  - region
+  - worker_pools
+- title: Network
+  variables:
+  - network_security_notice
+  - network_compartment_id
+  - vcn_id
+  - vcn_name
+  - vcn_cidr_block
+  - vcn_dns_label
+  - cni_type
+  - create_gateways
+  - create_internet_gateway
+  - enable_drg
+  - create_drg
+  - drg_name
+  - drg_id
+  - create_drg_attachment
+  - peer_vcns
+- title: Control Plane Network
+  variables:
+  - create_cp_subnet
+  - cp_subnet_name
+  - cp_subnet_id
+  - cp_connection_notice
+  - cp_subnet_private
+  - cp_allowed_source_cidr
+  - cp_external_nat
+  - allow_external_cp_traffic
+  - cp_egress_cidr
+- title: Load Balancer Network
+  variables:
+  - create_external_lb_subnet
+  - external_lb_subnet_name
+  - existing_external_lb_subnet_id
+  - use_external_lb_subnet_as_default
+  - create_internal_lb_subnet
+  - internal_lb_subnet_name
+  - existing_internal_lb_subnet_id
+  - use_internal_lb_subnet_as_default
+- title: Worker Network
+  variables:
+  - create_worker_subnet
+  - worker_subnet_name
+  - worker_subnet_id
+  - allow_worker_nat_egress
+- title: Pod Network
+  variables:
+  - create_pod_subnet
+  - pod_subnet_name
+  - pod_subnet_id
+  - allow_pod_nat_egress
+  - create_additional_pod_cidr
+  - additional_pod_cidr
+- title: FSS
+  variables:
+  - create_fss
+  - fss_subnet_name
+- title: Bastion
+  variables:
+  - create_bastion_subnet
+  - bastion_subnet_name
+  - bastion_subnet_private
+- title: Database & Messaging Network
+  variables:
+  - create_db_subnet
+  - db_subnet_name
+  - create_database_nsgs
+  - db_service_list
+  - separate_db_nsg
+  - create_msg_subnet
+  - msg_subnet_name
+  - create_streaming_nsg
+- title: Cluster
+  variables:
+  - oke_compartment_id
+  - cluster_name
+  - kubernetes_version
+  - cluster_type
+  - services_cidr
+  - pods_cidr
+  visible: ${create_cluster}
+- title: Worker Pools
+  visible: ${create_cluster}
+  variables:
+  - worker_pool_configuration
+  - worker_pool_list
+  - advanced_worker_pools_json
+- title: Add-ons
+  visible: ${create_cluster}
+  variables:
+  - kubeproxy_mode
+  - enable_cert_manager
+  - enable_metrics_server
+- title: Security
+  variables:
+  - kms_compartment_id
+  - oke_vault_id
+  - cluster_kms_key_id
+  visible: ${create_cluster}
+- title: Policies
+  variables:
+  - enable_policies
+  - policies_dry_run
+  - create_karpenter_policies
+  - iam_domain_compartment_id
+  - karpenter_iam_domain_id
+  - karpenter_dynamic_group_name
+  - karpenter_namespace
+  - karpenter_service_account
+  - create_karpenter_cluster_placement_group_policy_optional
+  - create_karpenter_tag_policy_optional
+  - tag_compartment_id
+  - create_karpenter_capacity_reservation_policy_optional
+  - create_karpenter_compute_cluster_policy_optional
+  - create_autoscaler_policies
+  visible: ${create_cluster}
+- title: OIDC
+  visible:
+    and:
+    - ${create_cluster}
+    - eq:
+      - ${cluster_type}
+      - enhanced
+  variables:
+  - enable_oidc_discovery
+  - enable_oidc_authentication
+  - oidc_issuer
+  - oidc_client_id
+  - oidc_username_claim
+  - oidc_username_prefix
+  - oidc_groups_claim
+  - oidc_groups_prefix
+- title: Tags
+  variables:
+  - tag_value
+variables:
+  network_security_notice:
+    title: SECURITY NOTICE
+    type: text
+    multiline: true
+    default: The default control-plane source CIDR is 0.0.0.0/0, and a public bastion subnet permits SSH from 0.0.0.0/0.
+      Restrict the control-plane CIDR to trusted networks. Prefer a private bastion subnet with OCI Bastion, or
+      customize its security rules before placing hosts in it.
+    required: false
+  region:
+    title: Region
+    type: oci:identity:region:name
+    required: true
+  network_compartment_id:
+    title: Network Compartment
+    description: All resources in this section will be created within the compartment chosen
+    type: oci:identity:compartment:id
+    default: ${compartment_ocid}
+    required: true
+  cni_type:
+    title: CNI Type
+    description: CNI to use for the OKE cluster
+    type: enum
+    enum:
+    - vcn_native
+    - flannel
+    required: true
+  create_vcn:
+    title: New VCN
+    description: Create a new VCN. Disable to use an existing VCN and select optional network resources.
+    type: boolean
+  vcn_id:
+    title: Existing VCN
+    type: oci:core:vcn:id
+    dependsOn:
+      compartmentId: ${network_compartment_id}
+    required: true
+    visible:
+      not:
+      - ${create_vcn}
+  vcn_name:
+    title: VCN Name
+    description: Name of the VCN to create
+    type: string
+    required: true
+    visible: ${create_vcn}
+  vcn_cidr_block:
+    title: VCN CIDR block
+    description: CIDR blocks to be allocated for the VCN. MUST BE (x.y.0.0/16) OR (x.y.(0|64|128|192).0/18) OR (x.y.(multiple
+      of 16).0/20)
+    type: string
+    required: true
+    pattern: ^(?:(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){2}0\.0\/(?:16)|(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){2}(?:0|64|128|192)\.0\/(?:18)|(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){2}(?:0|16|32|48|64|80|96|112|128|144|160|176|192|208|224|240)\.0\/(?:20))$
+    visible: ${create_vcn}
+  vcn_dns_label:
+    title: VCN DNS name
+    description: DNS label fot the VCN. MUST BE UNIQUE across all the VCNs
+    type: string
+    required: true
+    pattern: ^[a-zA-Z][a-zA-Z0-9]{0,14}$
+    visible: ${create_vcn}
+  create_cp_subnet:
+    title: Create Control Plane subnet
+    description: If flagged, this Terraform module will create the Kubernetes Control Plane subnet
+    type: boolean
+    visible: ${create_vcn}
+  cp_subnet_name:
+    title: Kubernetes Control Plane subnet name
+    description: Name of the subnet containing the Kubernetes Control Plane API Server
+    type: string
+    required: true
+    visible:
+      and:
+      - ${create_cp_subnet}
+      - ${create_vcn}
+  cp_subnet_private:
+    title: Control Plane subnet is private
+    description: Flag this if the Control Plane subnet is supposed to be private
+    type: boolean
+    visible:
+      and:
+      - ${create_cp_subnet}
+      - ${create_vcn}
+  cp_allowed_source_cidr:
+    title: Control Plane Allowed Source CIDRs
+    description: IPv4 CIDR ranges allowed to contact the OKE API server on TCP 6443. Each entry also gets a return-traffic
+      rule. An empty list disables external API access.
+    type: array
+    default:
+    - 0.0.0.0/0
+    items:
+      type: string
+      pattern: ^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/(?:[0-9]|[1-2][0-9]|3[0-2])$
+    required: false
+  create_worker_subnet:
+    title: Create Worker subnet
+    description: If flagged, this Terraform module will create the Kubernetes Worker subnet
+    type: boolean
+    visible: ${create_vcn}
+  worker_subnet_name:
+    title: Worker subnet name
+    description: Name of the Worker subnet
+    type: string
+    required: true
+    visible:
+      and:
+      - ${create_worker_subnet}
+      - ${create_vcn}
+  allow_worker_nat_egress:
+    title: Allow outbound traffic via NAT
+    description: Allow worker node to reach external Internet through a NAT
+    type: boolean
+  create_pod_subnet:
+    title: Create Pod subnet
+    description: If flagged, this Terraform module will create the Kubernetes Pod subnet
+    type: boolean
+    visible:
+      and:
+      - ${create_vcn}
+      - eq:
+        - ${cni_type}
+        - vcn_native
+  pod_subnet_name:
+    title: Pod subnet name
+    description: OKE pods will have an IP address assigned from this subnet
+    type: string
+    required: true
+    visible:
+      and:
+      - ${create_pod_subnet}
+      - ${create_vcn}
+      - eq:
+        - ${cni_type}
+        - vcn_native
+  allow_pod_nat_egress:
+    title: Allow outbound traffic via NAT
+    description: Allow pods to reach external Internet through a NAT
+    type: boolean
+    visible:
+      eq:
+      - ${cni_type}
+      - vcn_native
+  create_additional_pod_cidr:
+    title: Create additional CIDR blocks for Pod subnet
+    description: Extend the pod subnet with additional CIDR blocks
+    type: boolean
+    visible:
+      and:
+      - ${create_pod_subnet}
+      - ${create_vcn}
+      - eq:
+        - ${cni_type}
+        - vcn_native
+  additional_pod_cidr:
+    title: Additional Pod CIDR
+    description: 'Additional Pod CIDR block to be added on the pod subnet. MUST be between /16 and /30 NOTE: only
+      one add/remove or modification is allowed at once'
+    type: array
+    items:
+      type: string
+      pattern: ^(?:(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){2}0\.0\/16|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){2}(?:0|128)\.0\/17|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){2}(?:0|64|128|192)\.0\/18|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){2}(?:0|32|64|96|128|160|192|224)\.0\/19|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){2}(?:0|16|32|48|64|80|96|112|128|144|160|176|192|208|224|240)\.0\/20|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){2}(?:0|8|16|24|32|40|48|56|64|72|80|88|96|104|112|120|128|136|144|152|160|168|176|184|192|200|208|216|224|232|240|248)\.0\/21|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){2}(?:0|4|8|12|16|20|24|28|32|36|40|44|48|52|56|60|64|68|72|76|80|84|88|92|96|100|104|108|112|116|120|124|128|132|136|140|144|148|152|156|160|164|168|172|176|180|184|188|192|196|200|204|208|212|216|220|224|228|232|236|240|244|248|252)\.0\/22|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){2}(?:0|2|4|6|8|[1-9][02468]|[1-9][13579][02468]|1[0-9][02468]|2[0-4][02468]|25[024])\.0\/23|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}0\/24|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(?:0|128)\/25|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(?:0|64|128|192)\/26|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(?:0|32|64|96|128|160|192|224)\/27|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(?:0|16|32|48|64|80|96|112|128|144|160|176|192|208|224|240)\/28|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(?:0|8|16|24|32|40|48|56|64|72|80|88|96|104|112|120|128|136|144|152|160|168|176|184|192|200|208|216|224|232|240|248)\/29|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(?:0|4|8|12|16|20|24|28|32|36|40|44|48|52|56|60|64|68|72|76|80|84|88|92|96|100|104|108|112|116|120|124|128|132|136|140|144|148|152|156|160|164|168|172|176|180|184|188|192|196|200|204|208|212|216|220|224|228|232|236|240|244|248|252)\/30)$
+    required: true
+    minItems: 1
+    visible:
+      and:
+      - ${create_pod_subnet}
+      - ${create_additional_pod_cidr}
+      - ${create_vcn}
+      - eq:
+        - ${cni_type}
+        - vcn_native
+  create_external_lb_subnet:
+    title: Create external LB subnet
+    description: If flagged, create a LB subnet to host publicly exposed services
+    type: boolean
+    visible: ${create_vcn}
+  external_lb_subnet_name:
+    title: Service subnet name
+    description: Name of the external LB subnet
+    type: string
+    required: true
+    visible:
+      and:
+      - ${create_external_lb_subnet}
+      - ${create_vcn}
+  create_internal_lb_subnet:
+    title: Create internal LB subnet
+    description: If flagged, create a LB subnet to host internally exposed services
+    type: boolean
+    visible: ${create_vcn}
+  internal_lb_subnet_name:
+    title: Service subnet name
+    description: Name of the internal LB subnet
+    type: string
+    required: true
+    visible:
+      and:
+      - ${create_internal_lb_subnet}
+      - ${create_vcn}
+  create_fss:
+    title: Create FSS subnet
+    description: Create a subnet for the File System Storage service
+    type: boolean
+    visible: ${create_vcn}
+  fss_subnet_name:
+    title: FSS subnet name
+    description: Name of the FSS subnet to create
+    required: true
+    visible:
+      and:
+      - ${create_fss}
+      - ${create_vcn}
+  create_bastion_subnet:
+    title: Create Bastion Subnet
+    description: If flagged, the Stack creates the Bastion Subnet
+    type: boolean
+    visible: ${create_vcn}
+  bastion_subnet_name:
+    title: Bastion subnet name
+    description: Name of the subnet for Bastions
+    type: string
+    required: true
+    visible:
+      and:
+      - ${create_bastion_subnet}
+      - ${create_vcn}
+  bastion_subnet_private:
+    title: Bastion subnet is private
+    description: Note that if you use the OCI Bastion, the bastion subnet can also be private
+    type: boolean
+    visible:
+      and:
+      - ${create_bastion_subnet}
+      - ${create_vcn}
+  create_gateways:
+    title: Create Gateways
+    description: Create both NAT and Service Gateways
+    type: boolean
+    default: true
+    visible:
+      not:
+      - ${create_vcn}
+  create_internet_gateway:
+    title: Create Internet Gateway
+    description: Create also an Internet Gateway
+    type: boolean
+    visible:
+      and:
+      - ${create_gateways}
+      - not:
+        - ${create_vcn}
+  cp_connection_notice:
+    title: NOTICE
+    type: text
+    multiline: true
+    default: 'The OKE Control Plane sometimes requires connection to Internet, and so it requires a NAT for some
+      use cases.
+
+      One of this use case is to integrate OKE with an external OIDC Identity Provider.
+
+      You have here the option to choose between having a NAT or only enable routing for the required Service Gateway'
+    required: false
+  cp_external_nat:
+    title: Allow outbound traffic via NAT
+    description: Allow the OKE control plane to reach external Internet through a NAT
+    type: boolean
+    visible:
+      and:
+      - ${cp_subnet_private}
+      - ${create_cp_subnet}
+  allow_external_cp_traffic:
+    title: Allow external traffic
+    description: Allow external traffic from the Control Plane
+    type: boolean
+    visible:
+      or:
+      - not:
+        - ${create_cp_subnet}
+      - or:
+        - not:
+          - ${cp_subnet_private}
+        - ${cp_external_nat}
+  cp_egress_cidr:
+    title: Control Plane Allowed Egress CIDRs
+    description: IPv4 destination ranges the control plane can call using TCP. An empty list creates no optional
+      external egress rules.
+    type: array
+    default:
+    - 0.0.0.0/0
+    required: false
+    items:
+      type: string
+      pattern: ^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/(?:[0-9]|[1-2][0-9]|3[0-2])$
+    visible:
+      and:
+      - ${allow_external_cp_traffic}
+      - or:
+        - not:
+          - ${cp_subnet_private}
+        - ${cp_external_nat}
+  create_db_subnet:
+    title: Create Database Subnet
+    description: Create a subnet for databases. This is independent from the optional database NSGs.
+    type: boolean
+    visible: ${create_vcn}
+  db_subnet_name:
+    title: Database subnet name
+    description: Name of the subnet for databases
+    type: string
+    required: true
+    visible:
+      and:
+      - ${create_db_subnet}
+      - ${create_vcn}
+  db_service_list:
+    title: Additional Database Services
+    description: Select the database services that workloads in the OKE cluster need to access
+    type: enum
+    additionalProps:
+      allowMultiple: true
+    enum:
+    - postgres
+    - cache
+    - oracledb
+    - mysql
+    - opensearch
+    required: false
+    default: []
+    visible: ${create_database_nsgs}
+  create_database_nsgs:
+    title: Create Database NSGs and Rules
+    description: Create database NSGs and the corresponding pod or worker rules. Resources are created only when
+      this option is enabled and at least one database service is selected.
+    type: boolean
+    default: false
+  separate_db_nsg:
+    title: Create Separate database NSGs
+    description: Create separate database NSGs to manually select which applications will be granted access to the
+      database
+    type: boolean
+    visible: ${create_database_nsgs}
+  create_msg_subnet:
+    title: Create Messaging Subnet
+    description: Create a subnet for messaging brokers (eg. Kafka)
+    type: boolean
+    visible: ${create_vcn}
+  msg_subnet_name:
+    title: Messaging subnet name
+    description: Name of the subnet for messaging brokers
+    type: string
+    required: true
+    visible:
+      and:
+      - ${create_msg_subnet}
+      - ${create_vcn}
+  create_streaming_nsg:
+    title: Create OCI Streaming NSG
+    description: Create a NSG to use for OCI Streaming (Kafka). Rules will be also created to connect all the applications
+      in the cluster to OCI Streaming
+    type: boolean
+  enable_drg:
+    title: Enable DRG
+    description: Enable DRG support for the VCN created by this stack
+    type: boolean
+  create_drg:
+    title: Create DRG
+    description: Create a new DRG
+    type: boolean
+    visible: ${enable_drg}
+  drg_id:
+    title: DRG ID
+    description: Existing DRG ID
+    type: string
+    required: true
+    visible:
+      and:
+      - ${enable_drg}
+      - not:
+        - ${create_drg}
+  drg_name:
+    title: DRG name
+    description: Name for the DRG to be created
+    type: string
+    required: true
+    visible:
+      and:
+      - ${enable_drg}
+      - ${create_drg}
+  create_drg_attachment:
+    title: Create DRG attachment
+    description: Attach the DRG to this VCN
+    type: boolean
+    visible: ${enable_drg}
+  peer_vcns:
+    title: Peer VCN CIDR blocks
+    description: A routing rule will be created on all private subnets to route traffic directed to these CIDR blocks
+      to the DRG. If 0.0.0.0/0 is specified, only a stateful egress rule will be inserted in the peering NSG
+    type: array
+    items:
+      type: string
+      pattern: ^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/(?:[0-9]|[1-2][0-9]|3[0-2])$
+    required: false
+    visible: ${enable_drg}
+  tag_value:
+    type: oci:identity:tag:value
+    title: Tags
+  existing_internal_lb_subnet_id:
+    title: Existing internal LB subnet
+    type: oci:core:subnet:id
+    dependsOn:
+      compartmentId: ${network_compartment_id}
+      vcnId: ${vcn_id}
+      hideAdSubnet: true
+    required: false
+    visible:
+      and:
+      - ${create_cluster}
+      - not:
+        - ${create_vcn}
+  existing_external_lb_subnet_id:
+    title: Existing external LB subnet
+    type: oci:core:subnet:id
+    dependsOn:
+      compartmentId: ${network_compartment_id}
+      vcnId: ${vcn_id}
+      hideAdSubnet: true
+    required: false
+    visible:
+      and:
+      - ${create_cluster}
+      - not:
+        - ${create_vcn}
+  use_internal_lb_subnet_as_default:
+    title: Use internal LB subnet as cluster default
+    type: boolean
+    default: true
+    visible:
+      and:
+      - ${create_cluster}
+      - or:
+        - and: ['${create_vcn}', '${create_internal_lb_subnet}']
+        - and:
+          - not: ['${create_vcn}']
+          - not:
+            - eq: ['${existing_internal_lb_subnet_id}', '']
+  use_external_lb_subnet_as_default:
+    title: Use external LB subnet as cluster default
+    type: boolean
+    default: false
+    visible:
+      and:
+      - ${create_cluster}
+      - or:
+        - and: ['${create_vcn}', '${create_external_lb_subnet}']
+        - and:
+          - not: ['${create_vcn}']
+          - not:
+            - eq: ['${existing_external_lb_subnet_id}', '']
+  cp_subnet_id:
+    title: Control Plane Subnet
+    description: Existing Subnet that will host the Control Plane
+    type: oci:core:subnet:id
+    dependsOn:
+      compartmentId: ${network_compartment_id}
+      vcnId: ${vcn_id}
+      hideAdSubnet: true
+    required: true
+    visible:
+      and:
+      - ${create_cluster}
+      - not:
+        - ${create_vcn}
+  worker_subnet_id:
+    title: Worker Subnet
+    description: Existing Subnet that will host the OKE Worker Nodes
+    type: oci:core:subnet:id
+    dependsOn:
+      compartmentId: ${network_compartment_id}
+      vcnId: ${vcn_id}
+      hidePublicSubnet: true
+      hideAdSubnet: true
+    required: true
+    visible:
+      and:
+      - ${create_cluster}
+      - not:
+        - ${create_vcn}
+  pod_subnet_id:
+    title: Pod Subnet
+    description: Existing Subnet that will host the OKE Pods
+    type: oci:core:subnet:id
+    dependsOn:
+      compartmentId: ${network_compartment_id}
+      vcnId: ${vcn_id}
+      hidePublicSubnet: true
+      hideAdSubnet: true
+    required: true
+    visible:
+      and:
+      - ${create_cluster}
+      - not:
+        - ${create_vcn}
+      - eq:
+        - ${cni_type}
+        - vcn_native
+  oke_compartment_id:
+    title: OKE Cluster Compartment
+    description: Compartment where to create the OKE Cluster
+    type: oci:identity:compartment:id
+    default: ${compartment_ocid}
+    required: true
+  cluster_name:
+    title: OKE Cluster name
+    description: Name of the OKE cluster
+    type: string
+    required: true
+  kubernetes_version:
+    type: oci:kubernetes:versions:id
+    title: Kubernetes version
+    description: The Oracle cloud kubernetes version for the cluster
+    required: true
+    dependsOn:
+      compartmentId: ${oke_compartment_id}
+      clusterOptionId: all
+  cluster_type:
+    title: OKE cluster type
+    description: Enhanced clusters are recommended
+    type: enum
+    enum:
+    - enhanced
+    - basic
+    required: true
+  services_cidr:
+    title: Services CIDR
+    description: Internal Kubernetes services CIDR block. Must not overlap with any VCN CIDR block
+    type: string
+    pattern: ^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/(?:[0-9]|[1-2][0-9]|3[0-2])$
+    required: true
+  pods_cidr:
+    title: Pods CIDR
+    description: Internal Pod CIDR block. Must not overlap with any VCN CIDR block
+    type: string
+    pattern: ^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/(?:[0-9]|[1-2][0-9]|3[0-2])$
+    required: true
+    visible:
+      eq:
+      - ${cni_type}
+      - flannel
+  worker_pools:
+    type: string
+    visible: false
+  worker_pool_configuration:
+    type: enum
+    title: Worker pool configuration
+    enum: [graphical, advanced]
+    default: graphical
+  worker_pool_list:
+    type: list
+    title: Worker Pools
+    valueType: worker_pool_entry
+    default: '[]'
+    visible:
+      eq: ['${worker_pool_configuration}', graphical]
+  worker_pool_entry:
+    type: object
+    title: Worker Pool
+    visible: false
+    attributes: [pool_create, pool_name, pool_shape, pool_size, pool_ocpus, pool_memory, pool_boot_volume, pool_ad]
+  pool_create:
+    type: boolean
+    title: Create pool
+    actualName: create
+    default: true
+    visible: false
+  pool_name:
+    type: string
+    title: Pool name
+    actualName: name
+    description: Leave empty for a stable np-<sha> name.
+    required: false
+    visible: false
+  pool_shape:
+    type: oci:core:instanceshape:name
+    title: Shape
+    actualName: shape
+    default: VM.Standard.E5.Flex
+    dependsOn:
+      compartmentId: ${oke_compartment_id}
+    visible: false
+  pool_size:
+    type: integer
+    title: Node count
+    actualName: size
+    default: 1
+    minimum: 0
+    visible: false
+  pool_ocpus:
+    type: number
+    title: OCPUs
+    actualName: ocpus
+    default: 1
+    minimum: 0.1
+    visible: false
+  pool_memory:
+    type: number
+    title: Memory (GB)
+    actualName: memory
+    default: 8
+    minimum: 1
+    visible: false
+  pool_boot_volume:
+    type: integer
+    title: Boot volume (GB)
+    actualName: boot_volume_size
+    default: 100
+    minimum: 50
+    visible: false
+  pool_ad:
+    type: oci:identity:availabilitydomain:name
+    title: Availability domain
+    actualName: availability_domain
+    dependsOn:
+      compartmentId: ${oke_compartment_id}
+    visible: false
+  advanced_worker_pools_json:
+    type: text
+    title: Advanced worker pools (JSON)
+    description: Pool definitions keyed by name. Reference and examples are included in worker-pools.md and worker-pools.schema.json.
+    default: |
+      {
+        "np-ad1": {
+          "create": false,
+          "mode": "node-pool",
+          "shape": "VM.Standard.E5.Flex",
+          "size": 1,
+          "ocpus": 1,
+          "memory": 8,
+          "boot_volume_size": 100
+        },
+        "np-gva": {
+          "create": false,
+          "mode": "node-pool",
+          "shape": "VM.Standard.E5.Flex",
+          "size": 1,
+          "placement_ads": [
+            "1"
+          ],
+          "ocpus": 1,
+          "memory": 8,
+          "boot_volume_size": 100,
+          "network_launch_type": "PARAVIRTUALIZED",
+          "gva_secondary_vnics": {
+            "frontend": {
+              "display_name": "gva-frontend",
+              "subnet_key": "pods",
+              "ip_count": 16,
+              "application_resources": [
+                "frontend"
+              ],
+              "assign_public_ip": false,
+              "skip_source_dest_check": false
+            }
+          }
+        },
+        "np-system": {
+          "create": false,
+          "mode": "node-pool",
+          "shape": "VM.Standard.E5.Flex",
+          "size": 1,
+          "ocpus": 1,
+          "memory": 8,
+          "boot_volume_size": 100,
+          "node_labels": {
+            "node-role/system": "true"
+          },
+          "disable_default_cloud_init": true,
+          "cloud_init": [
+            {
+              "content_type": "text/cloud-config",
+              "content": "oke/cloud-init/system.yml"
+            }
+          ]
+        },
+        "oke-virtual": {
+          "create": false,
+          "mode": "virtual-node-pool",
+          "shape": "Pod.Standard.E4.Flex",
+          "size": 1,
+          "taints": {
+            "virtual-node-workload": {
+              "value": "true",
+              "effect": "NoSchedule"
+            }
+          }
+        }
+      }
+    visible:
+      eq: ['${worker_pool_configuration}', advanced]
+  enable_cert_manager:
+    title: Enable cert-manager
+    description: Enable the cert-manager add-on in the cluster
+    type: boolean
+    visible:
+      eq: ['${cluster_type}', enhanced]
+  enable_metrics_server:
+    title: Enable metrics-server
+    description: Enable the metrics-server add-on in the cluster
+    type: boolean
+    visible:
+      and:
+      - ${enable_cert_manager}
+      - eq: ['${cluster_type}', enhanced]
+  kubeproxy_mode:
+    type: enum
+    title: Kube-proxy mode
+    description: nftables requires a custom kube-proxy ConfigMap. Apply it via GitOps or use the command in Stack Outputs.
+    enum: [iptables, nftables]
+    default: iptables
+    visible:
+      eq: ['${cluster_type}', enhanced]
+  kms_compartment_id:
+    title: Vault Compartment
+    description: Compartments where the key to encrypt the OKE cluster resides
+    type: oci:identity:compartment:id
+    default: ${compartment_ocid}
+  oke_vault_id:
+    type: oci:kms:vault:id
+    title: Vault
+    description: Vault where the key to encrypt the OKE cluster is located
+    dependsOn:
+      compartmentId: ${kms_compartment_id}
+  cluster_kms_key_id:
+    type: oci:kms:key:id
+    title: OKE encryption key
+    description: Using a customer-managed key requires an IAM policy that allows the OKE cluster to use the key.
+      Enable automatic policy creation below, or create the required policy manually before deploying the cluster.
+    dependsOn:
+      compartmentId: ${kms_compartment_id}
+      vaultId: ${oke_vault_id}
+  enable_policies:
+    title: Enable policies
+    description: Create or display the policies derived from this cluster configuration, including cross-compartment
+      VCN-native networking when required
+    type: boolean
+  policies_dry_run:
+    title: Enable policy dry-run
+    description: Output the required statements without creating IAM policies or Karpenter identity resources
+    type: boolean
+    visible: ${enable_policies}
+  create_karpenter_policies:
+    title: Create Karpenter policies
+    description: Policies will be created for Karpenter using Workload Identity authentication mode
+    type: boolean
+    visible:
+      and:
+      - ${enable_policies}
+      - eq:
+        - ${cluster_type}
+        - enhanced
+  iam_domain_compartment_id:
+    title: Domain Compartment
+    description: Compartment where the IAM domain is located
+    type: oci:identity:compartment:id
+    default: ${tenancy_ocid}
+    required: true
+    visible: ${create_karpenter_policies}
+  karpenter_iam_domain_id:
+    type: oci:identity:domains:id
+    title: Karpenter Identity Domain
+    description: Domain where to create the Karpenter Dynamic Group
+    dependsOn:
+      compartmentId: ${iam_domain_compartment_id}
+    required: true
+    visible: ${create_karpenter_policies}
+  karpenter_dynamic_group_name:
+    title: Karpenter Dynamic Group Name
+    description: Name of the Karpenter Dynamic Group - MUST be unique across all groups in the tenancy (dynamic
+      groups and user groups). You can't change the name later
+    type: string
+    required: true
+    visible: ${create_karpenter_policies}
+  karpenter_namespace:
+    title: Karpenter namespace
+    description: Kubernetes namespace where Karpenter runs
+    type: string
+    default: karpenter
+    required: true
+    visible: ${create_karpenter_policies}
+  karpenter_service_account:
+    title: Karpenter service account
+    description: Kubernetes service account used by Karpenter
+    type: string
+    default: karpenter
+    required: true
+    visible: ${create_karpenter_policies}
+  create_karpenter_cluster_placement_group_policy_optional:
+    title: Create Karpenter optional policy - cluster placement group
+    description: Create the required policy to create cluster placement group instances with Karpenter
+    type: boolean
+    visible:
+      and:
+      - ${enable_policies}
+      - ${create_karpenter_policies}
+  create_karpenter_tag_policy_optional:
+    title: Create Karpenter optional policy - defined tag
+    description: Create the required policy to tag instances with Karpenter
+    type: boolean
+    visible:
+      and:
+      - ${enable_policies}
+      - ${create_karpenter_policies}
+  tag_compartment_id:
+    title: Defined Tag compartment
+    description: Compartments where the defined tags are located
+    type: oci:identity:compartment:id
+    default: ${compartment_ocid}
+    visible:
+      and:
+      - ${enable_policies}
+      - and:
+        - ${create_karpenter_policies}
+        - ${create_karpenter_tag_policy_optional}
+  create_karpenter_capacity_reservation_policy_optional:
+    title: Create Karpenter optional policy - capacity reservation
+    description: Create the required policy to use capacity reservation with Karpenter
+    type: boolean
+    visible:
+      and:
+      - ${enable_policies}
+      - ${create_karpenter_policies}
+  create_karpenter_compute_cluster_policy_optional:
+    title: Create Karpenter optional policy - compute cluster
+    description: Create the required policy to create compute cluster instances with Karpenter
+    type: boolean
+    visible:
+      and:
+      - ${enable_policies}
+      - ${create_karpenter_policies}
+  create_autoscaler_policies:
+    title: Create cluster autoscaler policies
+    description: Policies will be created for the cluster autoscaler using Workload Identity authentication mode
+    type: boolean
+    visible:
+      and:
+      - ${enable_policies}
+      - eq:
+        - ${cluster_type}
+        - enhanced
+  enable_oidc_discovery:
+    title: Enable OIDC Discovery
+    description: Enable OKE to act as an Identity Provider to exchange pod SeviceAccounts for access tokens
+    type: boolean
+  enable_oidc_authentication:
+    title: Enable OIDC Authentication
+    description: Enable OIDC authentication performed by an external OIDC Identity Provider
+    type: boolean
+  oidc_issuer:
+    title: OIDC Issuer URL
+    description: URL of the external Identity Provider token issuer. Control Plane MUST be able to reach it
+    type: string
+    required: true
+    visible: ${enable_oidc_authentication}
+  oidc_client_id:
+    title: OIDC Client Id
+    description: OIDC Client Id on the external Identity Provider
+    type: string
+    required: true
+    visible: ${enable_oidc_authentication}
+  oidc_username_claim:
+    title: OIDC username claim
+    description: Claim representing the username
+    type: string
+    required: true
+    visible: ${enable_oidc_authentication}
+  oidc_username_prefix:
+    title: OIDC username prefix
+    description: Prefix prepended to the username
+    type: string
+    required: true
+    visible: ${enable_oidc_authentication}
+  oidc_groups_claim:
+    title: OIDC groups claim
+    description: Claim representing the groups
+    type: string
+    required: true
+    visible: ${enable_oidc_authentication}
+  oidc_groups_prefix:
+    title: OIDC groups prefix
+    description: Prefix prepended to the groups
+    type: string
+    required: true
+    visible: ${enable_oidc_authentication}
+  create_cluster:
+    title: Create OKE cluster
+    type: boolean
+    default: true
+outputGroups:
+- title: Network
+  outputs:
+  - vcn_id
+  - cp_subnet_id
+  - worker_subnet_id
+  - pod_subnet_id
+  - external_lb_subnet_id
+  - internal_lb_subnet_id
+  - bastion_subnet_id
+  - cp_nsg_id
+  - worker_nsg_id
+  - pod_nsg_id
+  - lb_nsg_id
+  - fss_nsg_id
+  - network_resource_suffix
+  - karpenter_worker_role_tag_value
+  - karpenter_pod_role_tag_value
+  - nsg_names
+- title: Database
+  outputs:
+  - db_subnet_id
+  - database_nsg_ids
+  - database_client_nsg_ids
+- title: Messaging
+  outputs:
+  - msg_subnet_id
+  - streaming_nsg_id
+- title: OKE
+  outputs:
+  - cluster_id
+  - kubeproxy_nftables_command
+  - worker_pools
+  - oidc_discovery_endpoint
+  - policy_statements
+  - policy_statements_by_feature
+  - policy_resources
+outputs:
+  kubeproxy_nftables_command:
+    type: copyableString
+    title: Configure kube-proxy for nftables
+  vcn_id:
+    type: copyableString
+    title: VCN OCID
+  cp_subnet_id:
+    type: copyableString
+    title: Control Plane Subnet OCID
+  worker_subnet_id:
+    type: copyableString
+    title: Worker Subnet OCID
+  pod_subnet_id:
+    type: copyableString
+    title: Pod Subnet OCID
+  external_lb_subnet_id:
+    type: copyableString
+    title: External Load Balancer Subnet OCID
+  internal_lb_subnet_id:
+    type: copyableString
+    title: Internal Load Balancer Subnet OCID
+  bastion_subnet_id:
+    type: copyableString
+    title: Bastion Subnet OCID
+  cp_nsg_id:
+    type: copyableString
+    title: Control Plane NSG OCID
+  worker_nsg_id:
+    type: copyableString
+    title: Worker NSG OCID
+  pod_nsg_id:
+    type: copyableString
+    title: Pod NSG OCID
+  lb_nsg_id:
+    type: copyableString
+    title: Load Balancer NSG OCID
+  fss_nsg_id:
+    type: copyableString
+    title: FSS Mount Target NSG OCID
+  network_resource_suffix:
+    type: copyableString
+    title: Network Resource UUID Suffix
+  karpenter_worker_role_tag_value:
+    type: copyableString
+    title: Karpenter Worker Role Tag Value
+  karpenter_pod_role_tag_value:
+    type: copyableString
+    title: Karpenter Pod Role Tag Value
+  nsg_names:
+    type: map
+    title: Generated NSG Names
+  db_subnet_id:
+    type: copyableString
+    title: Database Subnet OCID
+  database_nsg_ids:
+    type: map
+    title: Database NSG OCIDs
+  database_client_nsg_ids:
+    type: map
+    title: Database Client NSG OCIDs
+  msg_subnet_id:
+    type: copyableString
+    title: Messaging Subnet OCID
+  streaming_nsg_id:
+    type: copyableString
+    title: OCI Streaming NSG OCID
+  cluster_id:
+    type: ocid
+    title: OKE Cluster OCID
+  worker_pools:
+    type: map
+    title: Worker Pools
+  oidc_discovery_endpoint:
+    type: link
+    title: OIDC Discovery Endpoint
+  policy_statements:
+    type: list
+    title: Required policies
+  policy_statements_by_feature:
+    type: map
+    title: Required policies by feature
+  policy_resources:
+    type: map
+    title: Created policy resources

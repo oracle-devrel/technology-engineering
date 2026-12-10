@@ -1,0 +1,12 @@
+.DS_Store
+*.pyc
+*.py
+*.docx
+*.doc
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+*.mp4
+*.json
+*.txt

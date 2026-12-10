@@ -1,20 +1,19 @@
 # Oracle Industry-Specific Applications
- 
-This repository is dedicated to the migration or upgrade of Oracle Industry applications to Oracle Cloud Infrastructure (OCI). The intent is to support professionals and organizations transitioning their on-premises environments to OCI by providing an extensive array of essential resources.
 
-These resources aim to offer guidance throughout your migration, enabling you to make informed decisions. Utilize these assets to streamline your migration process and ensure a smooth transition to the OCI platform.
+Find discovery questionnaires, architecture examples, and release guidance for Oracle industry applications. Start with the industry page for your product and confirm the product version, deployment model, and certification before selecting an OCI target.
 
-Explore these materials to enhance your migration strategy. We appreciate your participation and are committed to supporting your cloud migration journey.
+Reviewed: 09.12.2026
 
-Reviewed: 15.05.2026
- 
-# Table of Contents
+## Workload index
 
- - [**Oracle Construction and Engineering** applications](./construction-engineering)
- - [**Oracle Financial Services** applications](./financial-services)
- - [**Oracle Food and Beverage** applications](./food-beverage)
- - [**Oracle Hospitality** applications](./hospitality)
- - [**Oracle Retail** applications](./retail)
+| Industry | Start here |
+| --- | --- |
+| [Construction and Engineering](construction-engineering/) | Primavera discovery, example OCI solution definition, and [P6 EPPM and Unifier Version 26 guidance](construction-engineering/#release-notes). |
+| [Financial Services](financial-services/) | FLEXCUBE discovery, OCI architecture, and [14.9 release guidance](financial-services/#release-notes). |
+| [Food and Beverage](food-beverage/) | Workload discovery and [Simphony Cloud release and compatibility guidance](food-beverage/#release-notes). |
+| [Hospitality](hospitality/) | OPERA discovery, editable architecture, and [OPERA 5 and OPERA Cloud release guidance](hospitality/#release-notes). |
+| [Retail](retail/) | Retail architecture, Xstore deployment patterns, and [Xstore release guidance](retail/#release-notes). |
+
 <!-- for future use   - [**Oracle Energy and Water** applications](./energy-water)               -->
 <!-- for future use   - [**Oracle Communications** applications](./communications)               -->
 <!-- for future use   - [**Oracle Health** applications](./health)                               -->
@@ -22,9 +21,9 @@ Reviewed: 15.05.2026
 <!-- for future use   - [**Oracle Local Government** applications](./local-government)           -->
 
 # License
- 
+
 Copyright (c) 2026 Oracle and/or its affiliates.
- 
+
 Licensed under the Universal Permissive License (UPL), Version 1.0.
- 
-See [LICENSE](https://github.com/oracle-devrel/technology-engineering/blob/main/LICENSE) for more details.
+
+See [LICENSE](../../../../LICENSE.txt) for more details.

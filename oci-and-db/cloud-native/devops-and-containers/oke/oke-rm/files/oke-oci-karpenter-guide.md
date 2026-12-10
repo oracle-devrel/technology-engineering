@@ -1,27 +1,11 @@
-# Install Karpenter Provider for OCI on this OKE cluster
+# Add Karpenter to OKE
 
-This guide adds Karpenter-managed application capacity to a cluster created by
-the two Resource Manager stacks in this repository. The recommended design is:
+Run the Karpenter controller on a fixed OKE worker pool so it stays available
+even when it has scaled application nodes to zero.
 
-- a small, fixed OKE node pool for Karpenter and bootstrap-critical services;
-- a general Karpenter `NodePool` for elastic application capacity; and
-- additional specialized `NodePool` resources only when workloads require them.
+## 1. Prepare the Resource Manager stack
 
-The fixed pool keeps Karpenter available when no Karpenter-managed nodes exist.
-Karpenter must never depend on nodes that it manages itself.
-
-For the complete KPO API and the latest compatibility information, see
-[Using Karpenter Provider for OCI](https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/conteng-kpo.htm)
-and the
-[Karpenter Provider for OCI releases](https://github.com/oracle/karpenter-provider-oci/releases).
-
-## 1. Prepare the Resource Manager stacks
-
-Apply the infrastructure stack before the OKE stack. Karpenter requires an
-enhanced OKE cluster when using the workload identity policies created by this
-project.
-
-In the OKE stack, configure:
+In Resource Manager, enable **Create OKE cluster** and configure:
 
 - **Cluster type:** Enhanced cluster
 - **Enable policies:** selected
@@ -31,109 +15,39 @@ In the OKE stack, configure:
 - **Policy dry-run:** cleared for the final apply
 - **Karpenter identity domain** and a tenancy-unique dynamic group name
 
-Enable optional Karpenter policies only for the corresponding features used in
-an `OCINodeClass`. The stack creates the basic compute, networking, storage,
-compartment-inspection, and node-registration permissions.
-See the [OKE policy guide](oke/POLICIES.md) for the exact
-statements and optional-policy mapping.
+Enable optional Karpenter permissions only for features you use. See
+[OKE policies](oke/POLICIES.md).
 
-### Create fixed worker capacity
+In **Worker Pools > advanced**, set `create` to `true` and `size` to `2` in
+the `np-system` example. Keep its label and cloud-init settings: the Helm
+values below use them to schedule the controller. After applying the stack,
+check that both fixed nodes are ready before installing Karpenter:
 
-In `oke/oke.tf`, enable `np-system` before applying the OKE stack:
-
-```hcl
-np-system = {
-  # Keep the existing settings in the sample.
-  size   = 2
-  create = true
-}
-```
-
-The example above shows only the values to change; retain the label, cloud-init
-configuration, and other settings already present in `np-system`.
-
-KPO's Helm chart runs two controller replicas with hostname anti-affinity. Use
-at least two fixed nodes so both replicas can run. For production, distribute
-fixed capacity across the availability or fault domains supported by the
-region, and size it for KPO, CoreDNS, and other system workloads.
-
-The system nodes use:
-
-```yaml
-node-role/system: "true"
-```
-
-and the following taint:
-
-```text
-CriticalAddonsOnly=true:NoSchedule
-```
-
-Optionally set `override_coredns = true` in
-`oke/addons.tf` before the OKE apply to enable the CoreDNS
-placement configuration described later in this guide.
-
-Do not install KPO until the OKE apply has completed and both fixed nodes are
-`Ready`:
-
-```shell
+```sh
 kubectl get nodes -l node-role/system=true
 ```
 
 ## 2. Check KPO and networking prerequisites
 
-Choose a KPO version compatible with the cluster's Kubernetes version. At the
-time this guide was updated, the minimum versions were:
-
-| Kubernetes version | Minimum KPO version |
-| --- | --- |
-| 1.31-1.34 | 1.0.0 |
-| 1.35 | 1.1.0 |
-| 1.36 | 1.3.0 |
-
-Check the official compatibility table before every installation or upgrade.
-The commands below use KPO `1.3.0`; Helm chart versions do not include the
-leading `v` used by GitHub release tags.
-
-This stack uses OCI VCN-Native Pod Networking. Confirm that the CNI image is
-version 3.2.0 or newer:
-
-```shell
-kubectl --namespace kube-system get daemonset vcn-native-ip-cni \
-  --output jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
-```
-
-KPO requires version 3.0.0 or newer, but version 3.2.0 or newer is recommended
-and is required for more than 16 IP addresses on a secondary VNIC.
+Choose a Helm chart version compatible with your Kubernetes version using the
+[OCI compatibility table](https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/conteng-kpo.htm#prerequisites).
+The example below assumes VCN-native pod networking with CNI 3.2.0 or later.
 
 ### Select the network resources
 
-Record these values after the infrastructure stack has been applied:
+Record these values from the unified stack outputs after applying:
 
 - `worker_subnet_id`;
 - `worker_nsg_id`;
 - `pod_subnet_id`; and
 - `pod_nsg_id`.
 
-Use the infrastructure stack outputs when it creates those resources. In
-existing-VCN mode, use the external subnet OCIDs selected for the OKE stack and
-the NSG OCIDs created by the infrastructure stack.
-
-The stack also adds `karpenter-oci/role` freeform tags to the network resources
-it creates. Their values include the stack's persistent eight-character UUID
-suffix and are
-available in the `karpenter_worker_role_tag_value` and
-`karpenter_pod_role_tag_value` outputs. This prevents selectors from matching
-resources created by another copy of the stack. Exact OCIDs remain the default
-in this guide because they also work for externally managed subnets, which this
-stack cannot tag.
-
 ## 3. Install KPO
 
 Add the official Helm repository and inspect the selected chart:
 
 ```shell
-export KPO_VERSION=1.3.0
+: "${KPO_VERSION:?Set KPO_VERSION to the compatible chart version without the leading v}"
 
 helm repo add karpenter-provider-oci \
   https://oracle.github.io/karpenter-provider-oci/charts
@@ -231,14 +145,8 @@ spec:
         ipCount: 32
 ```
 
-If you intentionally replace an OCID with a selector, it must resolve to exactly
-one resource. Do not add `compartmentId: ""`: omit the field to use
-`settings.vcnCompartmentId`, or specify a real compartment OCID.
-
-`ipCount: 32` works with VCN-Native CNI 3.2.0 or newer and this stack's default
-single-CIDR IPv4 pod subnet. Use at most `16` with CNI versions older than 3.2.0.
-Values above `32` require multiple pod-subnet CIDR blocks; they must be powers of
-two, and the aggregate across all secondary VNICs cannot exceed `256`.
+Replace the subnet and NSG placeholders with the stack outputs. For other CNI
+versions or IP counts, check the [OCI networking requirements](https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/conteng-kpo.htm).
 
 Apply the resource and wait for KPO to resolve its image and network selectors:
 
@@ -289,10 +197,6 @@ spec:
     cpu: 64
     memory: 256Gi
 ```
-
-Start with on-demand capacity. Add Spot, GPU, Arm, memory-heavy, capacity
-reservation, or placement-specific pools only when workloads need them and the
-required IAM policies are enabled.
 
 Apply and validate the pool:
 
@@ -354,24 +258,7 @@ Typical causes are unmatched network selectors, incorrect workload identity
 namespace or service account values, an incompatible KPO/CNI version, OCI
 service limits, or unavailable shape capacity.
 
-## 7. CoreDNS placement
-
-When `override_coredns = true`, the stack configures CoreDNS to:
-
-- tolerate the fixed pool's `CriticalAddonsOnly` taint;
-- prefer nodes labeled `node-role/system=true`;
-- overflow to other eligible nodes when fixed capacity is unavailable; and
-- prefer spreading replicas across hosts, availability domains, and fault
-  domains.
-
-The preference is intentional. Do not use a `nodeSelector` that forces CoreDNS
-onto the fixed pool, because that would prevent overflow. Domain spreading helps
-only when eligible nodes actually span those domains.
-
-Choose `minReplica` and `nodesPerReplica` values in `oke/addons.tf`
-according to cluster size and DNS load.
-
-## 8. Remove Karpenter safely
+## 7. Remove Karpenter safely
 
 Delete application workloads and Karpenter `NodePool` resources while the KPO
 controller is still running. This allows KPO to terminate the instances it

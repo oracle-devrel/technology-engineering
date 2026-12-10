@@ -1,0 +1,1 @@
+DROP TABLE IF EXISTS dev_sql_orders PURGE;

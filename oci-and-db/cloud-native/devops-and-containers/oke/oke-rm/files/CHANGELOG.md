@@ -1,8 +1,26 @@
-# OKE Resource Manager 1.5.1
+# OKE Resource Manager Release Notes
+
+## 2.0.0
+
+- Deploy networking and an optional OKE cluster from a single stack. Choose a
+  new or existing VCN, with or without a cluster.
+- Add managed worker pools in the form or use advanced JSON for options such
+  as virtual nodes, GVA, and cloud-init.
+- Choose an internal or external load balancer subnet as the cluster default.
+  The internal subnet takes precedence when both are selected.
+- Use the default `iptables` mode or opt in to `nftables` on Enhanced clusters.
+  The stack supplies a command to update the existing kube-proxy ConfigMap.
+  You can also manage the ConfigMap through GitOps.
+
+Deploy `oke-rm.zip` as a new Resource Manager stack. Do not replace the
+configuration ZIP on a legacy network or OKE stack: the unified stack uses
+different Terraform resource addresses.
+
+## 1.5.1
 
 Released: 14.10.2026
 
-## Changes
+### Changes
 
 - Upgrade `oracle-terraform-modules/oke/oci` from 5.5.1 to 5.5.2.
 - Include upstream fixes for one-hour node-pool eviction grace duration normalization and explicit IPv6 CIDR handling. This stack continues to configure IPv4 only.
@@ -14,9 +32,9 @@ Upstream details: [OKE module 5.5.2](https://github.com/oracle-terraform-modules
 
 ---
 
-# OKE Resource Manager 1.5.0
+## 1.5.0
 
-## Changes
+### Changes
 
 - Make the default load balancer subnet optional. An empty selection creates the OKE cluster without a default service load balancer subnet; no load balancer is created during cluster provisioning.
 - Move disabled managed, GVA, system, and virtual worker-pool examples into the code-configurable `worker_pools` input in `node-pools.tf`. Keep this input hidden in the Resource Manager form.
@@ -28,7 +46,7 @@ Upstream details: [OKE module 5.5.2](https://github.com/oracle-terraform-modules
 - Document the private-template installer in OCI Cloud Shell, immediately after the two Deploy to Oracle Cloud buttons.
 - Update both deployment buttons to release `oke-rm-1.5.0`.
 
-## Upgrade Notes
+### Upgrade Notes
 
 Existing LB subnet selections remain valid. If no default is configured, supply the appropriate subnet annotations on Kubernetes LoadBalancer Services when needed.
 
@@ -38,7 +56,7 @@ The OpenSearch network feature does not provision OpenSearch. Attach its generat
 
 Tenancy-injected defined tags can appear as unrelated plan drift. Review them separately; this release does not introduce a tag-ownership policy or the unrelated frontend-rule lifecycle change.
 
-## Verification
+### Verification
 
 - Terraform formatting and validation passed for both stacks. All 47 native tests passed: 14 infrastructure and 33 OKE tests.
 - Functional testing in eu-amsterdam-1 created an ACTIVE public-endpoint, VCN-native OKE cluster without a default LB subnet, with managed and system worker pools.
@@ -47,7 +65,7 @@ Tenancy-injected defined tags can appear as unrelated plan drift. Review them se
 - The test did not validate authenticated search operations or OpenTelemetry ingestion.
 - Cleanup removed the OKE cluster, both worker pools and boot volumes, all 166 infrastructure resources, and both temporary Resource Manager stacks. OpenSearch was deleted; the unused test Vault and key are pending deletion under OCI's mandatory retention period.
 
-## SHA-256
+### SHA-256
 
 ```text
 986a878cc77a9809b070e897e8bcce2068ccac26a6b7976762b1e0bcf8aba1fb  infra.zip
@@ -56,17 +74,14 @@ Tenancy-injected defined tags can appear as unrelated plan drift. Review them se
 
 ---
 
-# OKE Resource Manager 1.4.0
+## 1.4.0
 
-## Changes
+### Changes
 
-- Accept multiple IPv4 CIDRs for control-plane API access and optional external egress in the infrastructure stack.
-- Expose both inputs as Resource Manager lists with per-entry IPv4 validation.
-- Deduplicate repeated entries and support empty lists without removing internal OKE communication rules.
-- Preserve existing API rule state through Terraform moved blocks.
-- Upgrade the OCI Terraform provider to 9.2.0 for both infrastructure and OKE stacks. Other provider versions remain unchanged.
+- Accept multiple IPv4 CIDRs for control-plane API access and external egress.
+- Use an empty list to omit external rules without changing internal OKE rules.
 
-## Upgrade Notes
+### Upgrade Notes
 
 The existing input names remain `cp_allowed_source_cidr` and `cp_egress_cidr`, but their types change from string to list(string). Convert saved scalar values before planning:
 
@@ -77,21 +92,9 @@ cp_egress_cidr         = ["10.10.0.0/16", "10.20.0.0/16"]
 
 Keep the previous CIDR first to retain the existing rule at index zero. Append additional entries where possible; reordering can update indexed rules. Defaults remain `["0.0.0.0/0"]`; restrict access appropriately.
 
-Review the complete plan before upgrading. The Amsterdam repeat plan showed no CIDR-rule drift, but proposed removing tenancy-injected defined tags from 34 resources. That unrelated plan was not applied; this release does not change tag ownership.
+Review the plan before applying the upgrade.
 
-## Verification
-
-- Terraform formatting and validation passed for both stacks.
-- All 19 native Terraform tests passed: nine infrastructure and ten OKE tests.
-- Resource Manager Terraform 1.5 successfully planned and applied both stacks with OCI provider 9.2.0 in eu-amsterdam-1.
-- The public-endpoint, VCN-native cluster and its test worker reached ACTIVE.
-- Both ingress/return CIDR pairs and both egress CIDRs were verified through OCI, then manually verified by the user.
-- Direct kubectl access from the test laptop was blocked/refused on its corporate network; Kubernetes API readiness was not independently verified from that laptop.
-- Test cleanup completed successfully: the external node pool, worker instance, boot volume, cluster, all 132 infrastructure resources, and both temporary Resource Manager stacks were removed.
-
-The draft includes `infra.zip` and `oke.zip`. Deploy buttons target this release and become usable after publication.
-
-## SHA-256
+### SHA-256
 
 ```text
 3722860407945386b54f985c0acfbeab9beef593b825db2b829079305d6891a9  infra.zip

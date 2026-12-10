@@ -80,6 +80,20 @@ resource "oci_containerengine_addon" "oke_cert_manager" {
   count                            = local.enable_cert_manager ? 1 : 0
 }
 
+resource "oci_containerengine_addon" "oke_kube_proxy" {
+  count                            = var.cluster_type == "enhanced" ? 1 : 0
+  addon_name                       = "KubeProxy"
+  cluster_id                       = module.oke.cluster_id
+  override_existing                = true
+  remove_addon_resources_on_delete = false
+  depends_on                       = [module.oke]
+
+  configurations {
+    key   = "customizeKubeProxyConfigMap"
+    value = tostring(var.kubeproxy_mode == "nftables")
+  }
+}
+
 resource "oci_containerengine_addon" "oke_metrics_server" {
   addon_name                       = "KubernetesMetricsServer"
   cluster_id                       = module.oke.cluster_id

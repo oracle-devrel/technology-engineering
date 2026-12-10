@@ -23,7 +23,7 @@ override_data {
 }
 
 override_data {
-  target = data.oci_core_subnet.cp_subnet_data
+  target = data.oci_core_subnet.cp_subnet_data[0]
   values = {
     prohibit_public_ip_on_vnic = true
   }
