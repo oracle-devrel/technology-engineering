@@ -17,9 +17,6 @@ Database tooling often needs a consistent description of a table or other suppor
 ### Table DDL Change Notification — respond instead of polling
 An OCI client registered for supported table DDL notifications can learn that a definition changed. It can then call `DBMS_DEVELOPER` to fetch the **current** definition and refresh a cache. The notification is the signal; the metadata API supplies the description. This is especially useful for middleware and developer tooling, and requires appropriate client and database configuration.
 
-### SQL Developer for VS Code and SQLcl — connected delivery
-The demonstrations in this presentation use the SQL Developer extension in VS Code and SQL Notebooks. This keeps familiar SQL/PLSQL work in a workspace that can participate in Git review and application development. SQLcl provides scripting and project-oriented deployment capabilities. The value is a more traceable **edit → review → test → deploy** flow, not a claim that an IDE alone creates collaboration.
-
 ## Demo coaching
 In `developer_productivity_demo.sqlnb`, compare the old existence-check pattern with `CREATE TABLE IF NOT EXISTS`, then inspect structured metadata through `DBMS_DEVELOPER`. The notification slide illustrates how a registered OCI client can use that metadata after a DDL event; the SQL notebook does not implement an OCI callback.
 

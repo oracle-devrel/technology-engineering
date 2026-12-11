@@ -95,7 +95,7 @@ variableGroups:
   - services_cidr
   - pods_cidr
   visible: ${create_cluster}
-- title: Worker Pools
+- title: Node Pools
   visible: ${create_cluster}
   variables:
   - worker_pool_configuration
@@ -492,7 +492,7 @@ variables:
     visible: ${create_database_nsgs}
   create_msg_subnet:
     title: Create Messaging Subnet
-    description: Create a subnet for messaging brokers (eg. Kafka)
+    description: Create a private messaging subnet. The stack allows OKE clients to reach OCI Streaming with Apache Kafka on TCP ports 9092 and 9093.
     type: boolean
     visible: ${create_vcn}
   msg_subnet_name:
@@ -702,26 +702,26 @@ variables:
     visible: false
   worker_pool_configuration:
     type: enum
-    title: Worker pool configuration
+    title: Node pool configuration
     enum: [graphical, advanced]
     default: graphical
   worker_pool_list:
     type: list
-    title: Worker Pools
+    title: Node Pools
     valueType: worker_pool_entry
     default: '[]'
     visible:
       eq: ['${worker_pool_configuration}', graphical]
   worker_pool_entry:
     type: object
-    title: Worker Pool
+    title: Node Pool
     visible: false
     attributes: [pool_create, pool_name, pool_shape, pool_size, pool_ocpus, pool_memory, pool_boot_volume, pool_ad]
   pool_create:
     type: boolean
     title: Create pool
     actualName: create
-    default: true
+    default: false
     visible: false
   pool_name:
     type: string
@@ -763,7 +763,7 @@ variables:
     type: integer
     title: Boot volume (GB)
     actualName: boot_volume_size
-    default: 100
+    default: 70
     minimum: 50
     visible: false
   pool_ad:
@@ -775,7 +775,7 @@ variables:
     visible: false
   advanced_worker_pools_json:
     type: text
-    title: Advanced worker pools (JSON)
+    title: Advanced node pools (JSON)
     description: Pool definitions keyed by name. Reference and examples are included in worker-pools.md and worker-pools.schema.json.
     default: |
       {
@@ -786,7 +786,7 @@ variables:
           "size": 1,
           "ocpus": 1,
           "memory": 8,
-          "boot_volume_size": 100
+          "boot_volume_size": 70
         },
         "np-gva": {
           "create": false,
@@ -798,7 +798,7 @@ variables:
           ],
           "ocpus": 1,
           "memory": 8,
-          "boot_volume_size": 100,
+          "boot_volume_size": 70,
           "network_launch_type": "PARAVIRTUALIZED",
           "gva_secondary_vnics": {
             "frontend": {
@@ -820,7 +820,7 @@ variables:
           "size": 1,
           "ocpus": 1,
           "memory": 8,
-          "boot_volume_size": 100,
+          "boot_volume_size": 70,
           "node_labels": {
             "node-role/system": "true"
           },
@@ -1154,7 +1154,7 @@ outputs:
     title: OKE Cluster OCID
   worker_pools:
     type: map
-    title: Worker Pools
+    title: Node Pools
   oidc_discovery_endpoint:
     type: link
     title: OIDC Discovery Endpoint

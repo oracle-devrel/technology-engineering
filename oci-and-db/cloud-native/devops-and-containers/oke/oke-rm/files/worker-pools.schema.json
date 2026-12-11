@@ -74,5 +74,5 @@
       }
     }
   },
-  "examples": [{"general": {"create": true, "mode": "node-pool", "shape": "VM.Standard.E5.Flex", "size": 1, "ocpus": 2, "memory": 16, "boot_volume_size": 100, "node_labels": {"workload": "general"}}}]
+  "examples": [{"general": {"create": true, "mode": "node-pool", "shape": "VM.Standard.E5.Flex", "size": 1, "ocpus": 2, "memory": 16, "boot_volume_size": 70, "node_labels": {"workload": "general"}}}]
 }

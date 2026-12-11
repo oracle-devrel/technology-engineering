@@ -84,7 +84,7 @@ run "graphical_worker_pools_normalize" {
   assert {
     condition = (
       local.effective_worker_pools.general.mode == "node-pool" &&
-      local.effective_worker_pools.general.boot_volume_size == 100 &&
+      local.effective_worker_pools.general.boot_volume_size == 70 &&
       !contains(keys(local.effective_worker_pools.general), "placement_ads") &&
       local.effective_worker_pools.arm.placement_ads == ["1"] &&
       local.effective_worker_pools.arm.shape == "VM.Standard.A1.Flex"
@@ -519,19 +519,19 @@ run "unavailable_internal_does_not_block_external" {
   }
 }
 
-run "graphical_pools_default_enabled_unless_disabled" {
+run "graphical_pools_default_disabled_unless_enabled" {
   command = plan
   variables {
     worker_pool_configuration = "graphical"
-    worker_pool_list          = [{}, { name = "" }, { name = "explicit", create = false }]
+    worker_pool_list          = [{}, { name = "" }, { name = "explicit", create = true }]
   }
   assert {
     condition = length(local.effective_worker_pools) == 3 && alltrue([
       for name in slice(local.graphical_worker_pool_names, 0, 2) : (
-        local.effective_worker_pools[name].create && can(regex("^np-[0-9a-f]{12}$", name))
+        !local.effective_worker_pools[name].create && can(regex("^np-[0-9a-f]{12}$", name))
       )
-    ]) && !local.effective_worker_pools["explicit"].create
-    error_message = "Unnamed entries must get distinct generated names and default to enabled without overriding an explicit false."
+    ]) && local.effective_worker_pools["explicit"].create
+    error_message = "Unnamed pools must default to disabled while honoring explicit creation."
   }
 }
 
@@ -598,10 +598,11 @@ run "merged_schema_has_unique_inputs" {
   assert {
     condition = (
       yamldecode(file("${path.module}/schema.yaml")).variables.worker_pool_entry.attributes[0] == "pool_create" &&
-      yamldecode(file("${path.module}/schema.yaml")).variables.pool_create.default == true &&
+      yamldecode(file("${path.module}/schema.yaml")).variables.pool_create.default == false &&
+      yamldecode(file("${path.module}/schema.yaml")).variables.pool_boot_volume.default == 70 &&
       length(jsondecode(yamldecode(file("${path.module}/schema.yaml")).variables.worker_pool_list.default)) == 0
     )
-    error_message = "The graphical list must start empty, with Create pool first and checked on new rows."
+    error_message = "The graphical list must start empty, with Create pool first and unchecked and a 70 GB boot volume."
   }
 }
 

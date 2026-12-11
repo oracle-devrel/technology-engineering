@@ -1,20 +1,24 @@
 # Oracle Database Developer Story Content
-Reviewed: 23.11.2026
+Reviewed: 09.12.2026
 
 ## Audience
 
 The primary audience is the Oracle Database Developer (SQL + PL/SQL). The story set can support secondary application-language audiences where the existing content provides a useful developer conversation.
 
+## Presentation
+
+The[PDF version](./presentation/Oracle_AI_Database_26ai_Developer_v5_3_Explore_More.pdf) of the presentation can be found in the [presentation](./presentation/) folder.
+
 ## Content order
 
-01. Write Better SQL
-02. Model Data Better
-03. Modern Application Data
-04. Program the Database
-05. Transactions & Concurrency
-06. Developer Productivity
-07. AI & Search
-08. Deep Data Security
+- [01. Write Better SQL](./01_write_better_sql/)
+- [02. Model Data Better](./02_model_data_better/)
+- [03. Modern Application Data](./03_modern_application_data/)
+- [04. Program the Database](./04_program_the_database/)
+- [05. Transactions & Concurrency](./05_transactions_concurrency/)
+- [06. Developer Productivity](./06_developer_productivity/)
+- [07. AI & Search](./07_ai_and_search/)
+- [08. Deep Data Security](./08_deep_data_security/)
 
 ## Story content standard
 
@@ -28,7 +32,14 @@ Each capability in a notebook is kept focused on its own purpose. A notebook may
 
 Cleanup is maintained separately from the walkthrough notebooks.
 
-## Environment setup
+### Tips
+
+- Run the cleanup script to ensure no conflicts occur and the data objects and data are removed prior to running each notebook.
+- The notebooks are designed to be executed step by step.
+
+## Optional Environment setup
+
+Follow the [README](./00_setup/README.md) for additonal instructions on verification and setup for the option labs for MLE or using an Embedded ONNX Model to generate Vector embeddings. 
 
 The two setup scripts are in `00_setup` in the final content archive: one administrator script and one schema script. No setup notebook is required. The schema setup also performs an MLE readiness check because MLE execution can be disabled at CDB/PDB/session scope.
 
