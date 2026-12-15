@@ -20,7 +20,7 @@ The presentation follows a recurring **introduction → capability framing → d
 |---|---|---|
 | **PowerPoint** (`pptx/`) | Live audience narrative, visuals, concise speaker notes | Short, spoken, developer-relevant talking points |
 | **Storyline Markdown** (`*_story.md`) | Presenter preparation and coaching | Explanations, why it matters, what to notice, scenarios, caveats, follow-up |
-| **Additional-information comparisons** (`additional_information/*.md`) | Answer specific “why this instead of that?” questions | Focused technical differences, examples, adoption trade-offs, official references |
+| **Additional-information comparisons** (`ref/*.md`) | Answer specific “why this instead of that?” questions | Focused technical differences, examples, adoption trade-offs, official references |
 
 **Authority by purpose:** The PowerPoint sets the presentation message and order; storyline Markdown supports the presenter; SQL notebooks demonstrate the actual executable behavior; comparison documents address questions that may arise. If one layer makes a claim about an executed demo, confirm it against the notebook rather than assuming it ran.
 
@@ -54,7 +54,7 @@ oracle_database_developer_content_final/
 │   ├── write_better_sql_story.md
 │   ├── write_better_sql_demo.sqlnb
 │   ├── write_better_sql_cleanup.sql
-│   └── additional_information/
+│   └── ref/
 ├── 02_model_data_better/             # Same story / demo / cleanup pattern
 ├── 03_modern_application_data/       # Same pattern
 ├── 04_program_the_database/          # Same pattern
@@ -64,8 +64,8 @@ oracle_database_developer_content_final/
 │   ├── ai_and_search_story.md
 │   ├── ai_and_search_demo.sqlnb
 │   ├── ai_and_search_cleanup.sql
-│   ├── additional_information/
-│   └── in_database_embeddings/       # Optional ONNX/model path; own info, notebook, cleanup
+│   ├── ref/
+│   └── db_embeddings/       # Optional ONNX/model path; own info, notebook, cleanup
 ├── 08_deep_data_security/            # Same story / demo / cleanup pattern
 ├── pptx/
 │   └── Oracle_AI_Database_26ai_Developer_v5_3_Explore_More.pptx
@@ -133,7 +133,7 @@ The Markdown may contain technical references for presenter research; the restri
 
 The comparison catalog exists for a specific question: **“Oracle already has an older or familiar approach. Why should a developer learn or adopt this one?”** These files are **optional deep dives**, not mandatory stops in the presentation and not a comprehensive dictionary of Oracle Database features.
 
-**Location:** `NN_storyline/additional_information/<new_feature>_vs_<existing_approach>.md`.
+**Location:** `NN_storyline/ref/<new_feature>_vs_<existing_approach>.md`.
 
 **One comparison per file.** Use the following five-question track:
 
@@ -160,7 +160,7 @@ Use **Oracle AI Database 26ai official documentation**, ideally one authoritativ
 | 07 | AI Vector Search vs. Oracle Text; Select AI vs. dynamic SQL |
 | 08 | Deep Data Security vs. Virtual Private Database (two filename variants; see maintenance note below) |
 
-**Baseline hygiene note:** The archive includes both `deep_data_security_vs_virtual_private_database.md` and `deep_data_security_vs_vpd.md`. They cover the same pairing. **Do not delete either blindly**; review the contents and decide which is canonical before cleaning up, then rebuild the navigator. This is an observation, not a change made by this handover.
+**Baseline hygiene note:** The v6.2 archive contains one Deep Data Security vs. Virtual Private Database comparison. In v6.3 it is named `ref/deepsec_vs_vpd.md`.
 
 **Do not modify comparison files automatically** as a side effect of slide/storyline edits. Propose new comparisons only when real developer questions justify them; avoid catalog sprawl.
 
@@ -179,9 +179,9 @@ Use **Oracle AI Database 26ai official documentation**, ideally one authoritativ
 python3 build_navigator.py
 ```
 
-The generator uses its own location to find the project root. It discovers folders matching the `NN_name` pattern and `.md` files directly within their `additional_information/` folders; it does not require a hard-coded comparison list. It uses **Python 3.9+ standard library only** and writes `26ai_developer_navigator.html`. It does not modify the source Markdown.
+The generator uses its own location to find the project root. It discovers folders matching the `NN_name` pattern and `.md` files directly within their `ref/` folders; it does not require a hard-coded comparison list. It uses **Python 3.9+ standard library only** and writes `26ai_developer_navigator.html`. It does not modify the source Markdown.
 
-**Important:** It indexes comparison Markdown, **not** the `*_story.md` documents, notebooks, PowerPoint, or nested arbitrary folders. To add a comparison, place it directly under the relevant `additional_information/` folder and rebuild. Verify that the generated comparison count and storyline label are correct. The display label **“Transactions & Concurrency”** is specially handled in the current generator.
+**Important:** It indexes comparison Markdown, **not** the `*_story.md` documents, notebooks, PowerPoint, or nested arbitrary folders. To add a comparison, place it directly under the relevant `ref/` folder and rebuild. Verify that the generated comparison count and storyline label are correct. The display label **“Transactions & Concurrency”** is specially handled in the current generator.
 
 If changing the HTML layout, labels, or behavior, **edit `build_navigator.py` and regenerate**. Editing the generated HTML alone will be overwritten at the next build. Keep the navigator simple: it is a quick reference page, not a full reference application. Do not introduce hosting, runtime database dependencies, or external libraries without an explicit design decision.
 
