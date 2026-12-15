@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Securely transfer integrations and projects between Oracle Integration Cloud instances.">
+  <meta name="theme-color" content="#f5f4f2">
+  <title>OIC Transfer Console</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <div class="app-shell">
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-title">
+          <img class="oracle-logo" src="https://www.oracle.com/a/ocom/img/oracle-logo.svg" alt="Oracle">
+          <h1>Integration Transfer Console</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="secure-badge"><span aria-hidden="true">●</span> Server-secured session</div>
+          <div class="profile-badge" aria-hidden="true">◌</div>
+        </div>
+      </header>
+
+      <main id="workspace">
+        <section class="intro" aria-labelledby="workspace-title">
+          <div>
+            <p class="eyebrow">Transfer workspace</p>
+            <h2 id="workspace-title">Transfer OIC Artifacts</h2>
+            <p>Review two connected Oracle Integration Cloud instances, compare available artifacts, and move supported integrations or projects between them.</p>
+          </div>
+          <button class="button primary" id="refresh-all" type="button">Refresh all</button>
+        </section>
+
+        <div id="global-alert" class="alert" role="alert" hidden></div>
+
+        <section class="transfer-workspace" id="transfer-workspace" aria-label="OIC instances">
+          <article class="instance-card" data-side="source" aria-labelledby="source-title">
+        <div class="instance-header">
+          <div>
+            <span class="side-label">Source instance</span>
+            <h3 id="source-title">Source</h3>
+            <p class="instance-subtitle">Select the source OIC instance</p>
+          </div>
+          <span class="status disconnected" data-role="status">Not connected</span>
+        </div>
+        <div class="connection-summary" data-role="summary">
+          <p>Connect an OIC instance to browse its artifacts.</p>
+          <button class="button primary" data-action="connect" type="button">Connect instance</button>
+        </div>
+        <div class="browser" data-role="browser" hidden>
+          <div class="connection-row">
+            <div><strong data-role="connection-label"></strong><small data-role="connection-url"></small></div>
+            <button class="text-button" data-action="disconnect" type="button">Disconnect</button>
+          </div>
+          <div class="instance-stats" aria-label="Source instance summary">
+            <div class="stat-tile"><strong data-summary-count="integration">0</strong><span>Integrations</span></div>
+            <div class="stat-tile"><strong data-summary-count="project">0</strong><span>Projects</span></div>
+            <div class="stat-tile"><strong data-summary-count="connection">0</strong><span>Connections</span></div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Source artifact type">
+            <button role="tab" aria-selected="true" data-type="integration" type="button">Integrations <span data-count="integration">0</span></button>
+            <button role="tab" aria-selected="false" data-type="project" type="button">Projects <span data-count="project">0</span></button>
+            <button role="tab" aria-selected="false" data-type="connection" type="button">Connections <span data-count="connection">0</span></button>
+          </div>
+          <div class="filters">
+            <label class="search"><span class="sr-only">Search source artifacts</span><input data-role="search" type="search" placeholder="Search name or identifier"></label>
+            <label><span class="sr-only">Filter source status</span><select data-role="filter"><option value="">All statuses</option></select></label>
+            <button class="icon-button" data-action="refresh" type="button" aria-label="Refresh source artifacts">↻</button>
+          </div>
+          <div class="list-meta"><span data-role="selection-count">0 selected</span><span class="list-actions"><button class="text-button danger" data-action="delete" type="button" disabled>Delete</button><button class="text-button" data-action="select-all" type="button">Select all</button></span></div>
+          <div class="artifact-list" data-role="list" aria-live="polite"></div>
+        </div>
+      </article>
+
+          <div class="transfer-actions" aria-label="Transfer actions">
+            <div class="transfer-rail" aria-hidden="true"></div>
+            <button class="transfer-button" id="to-target" type="button" aria-label="Transfer selected artifacts to target instance" title="Transfer selected artifacts to target instance" disabled><span>To target</span><b aria-hidden="true">→</b></button>
+            <button class="transfer-button reverse" id="to-source" type="button" aria-label="Transfer selected artifacts to source instance" title="Transfer selected artifacts to source instance" disabled><b aria-hidden="true">←</b><span>To source</span></button>
+            <p class="transfer-caption">Transfer selected artifacts</p>
+          </div>
+
+          <article class="instance-card" data-side="target" aria-labelledby="target-title">
+        <div class="instance-header">
+          <div>
+            <span class="side-label">Target instance</span>
+            <h3 id="target-title">Target</h3>
+            <p class="instance-subtitle">Select the target OIC instance</p>
+          </div>
+          <span class="status disconnected" data-role="status">Not connected</span>
+        </div>
+        <div class="connection-summary" data-role="summary">
+          <p>Connect an OIC instance to browse its artifacts.</p>
+          <button class="button primary" data-action="connect" type="button">Connect instance</button>
+        </div>
+        <div class="browser" data-role="browser" hidden>
+          <div class="connection-row">
+            <div><strong data-role="connection-label"></strong><small data-role="connection-url"></small></div>
+            <button class="text-button" data-action="disconnect" type="button">Disconnect</button>
+          </div>
+          <div class="instance-stats" aria-label="Target instance summary">
+            <div class="stat-tile"><strong data-summary-count="integration">0</strong><span>Integrations</span></div>
+            <div class="stat-tile"><strong data-summary-count="project">0</strong><span>Projects</span></div>
+            <div class="stat-tile"><strong data-summary-count="connection">0</strong><span>Connections</span></div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Target artifact type">
+            <button role="tab" aria-selected="true" data-type="integration" type="button">Integrations <span data-count="integration">0</span></button>
+            <button role="tab" aria-selected="false" data-type="project" type="button">Projects <span data-count="project">0</span></button>
+            <button role="tab" aria-selected="false" data-type="connection" type="button">Connections <span data-count="connection">0</span></button>
+          </div>
+          <div class="filters">
+            <label class="search"><span class="sr-only">Search target artifacts</span><input data-role="search" type="search" placeholder="Search name or identifier"></label>
+            <label><span class="sr-only">Filter target status</span><select data-role="filter"><option value="">All statuses</option></select></label>
+            <button class="icon-button" data-action="refresh" type="button" aria-label="Refresh target artifacts">↻</button>
+          </div>
+          <div class="list-meta"><span data-role="selection-count">0 selected</span><span class="list-actions"><button class="text-button danger" data-action="delete" type="button" disabled>Delete</button><button class="text-button" data-action="select-all" type="button">Select all</button></span></div>
+          <div class="artifact-list" data-role="list" aria-live="polite"></div>
+        </div>
+      </article>
+        </section>
+
+        <section class="activity-card" id="sync-panel" aria-labelledby="sync-title">
+          <div class="section-heading"><div><p class="eyebrow">Disaster recovery</p><h2 id="sync-title">Synchronize primary → DR</h2></div></div>
+          <div class="sync-content">
+            <p>Connect your primary instance as <strong>Source</strong> and your DR instance as <strong>Target</strong>. Preview all artifacts in the chosen scope, then synchronize them in one run.</p>
+            <p>Missing artifacts are created and existing artifacts are refreshed, even if unchanged. DR-only artifacts are retained. Active DR integrations block replacement. Activation, schedules, credentials, certificates, and environment configuration require separate DR setup.</p>
+            <div class="sync-controls"><label>Scope <select id="sync-scope"><option value="all">Projects and standalone integrations</option><option value="integration">Standalone integrations</option><option value="project">Projects</option></select></label><button class="button primary" id="sync-preview" type="button" disabled>Preview synchronization</button></div>
+            <p id="sync-status" role="status">Connect both instances to preview.</p>
+            <div class="section-heading"><h3>Saved synchronization jobs</h3><button class="text-button" id="refresh-schedules" type="button">Refresh jobs</button></div>
+            <p class="dialog-note">Save a job from its preview to run it later or on a schedule. Select a timezone for each schedule; run times display in that timezone. The server must be running. Saved jobs belong to this browser; clearing its cookies removes access to them.</p>
+            <div id="saved-sync-jobs" aria-live="polite"><p>Loading saved jobs…</p></div>
+            <button class="text-button" id="sync-resume" type="button" hidden>View synchronization progress</button>
+          </div>
+        </section>
+
+        <section class="feature-strip" aria-label="Supported product features">
+          <article class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">◔</span>
+            <div>
+              <h3>Secure and Reliable</h3>
+              <p>Transfers run through the server session and never persist credentials in the browser.</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">▤</span>
+            <div>
+              <h3>Artifact Review</h3>
+              <p>Search, filter, inspect project contents, and validate connection state before moving assets.</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">⟲</span>
+            <div>
+              <h3>Transfer History</h3>
+              <p>Track imports, deletions, and activation updates in the session activity log.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="activity-card" id="history-panel" aria-labelledby="activity-title">
+      <div class="section-heading"><div><h2 id="activity-title">Activity history</h2><span class="section-subtitle">Transfers and deletions for this session</span></div><div class="history-actions"><button class="text-button" id="refresh-history" type="button">Refresh</button><button class="button ghost history-toggle" id="toggle-history" type="button" aria-expanded="false" aria-controls="history-content">Show history</button></div></div>
+      <div class="history-wrap" id="history-content" hidden><table><thead><tr><th>Time</th><th>Artifact</th><th>Direction</th><th>Result</th><th>Details</th></tr></thead><tbody id="history-body"><tr><td colspan="5" class="empty-cell">No transfer activity yet.</td></tr></tbody></table></div>
+        </section>
+      </main>
+
+      <footer class="site-footer" aria-label="Application information">
+        <div class="site-footer__inner">
+          <div>
+            <p class="site-footer__eyebrow">Oracle Redwood</p>
+            <p class="site-footer__title">OIC Transfer Console</p>
+            <p class="site-footer__description">__APP_DESCRIPTION__</p>
+          </div>
+          <div class="site-footer__meta" aria-label="Build information">
+            <span>Package __APP_NAME__</span>
+            <span>Version __APP_VERSION__</span>
+            <span>Node __APP_NODE__</span>
+            <span>Server-side session secured</span>
+            <span>Copyright __APP_YEAR__</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <dialog id="sync-dialog" aria-labelledby="sync-review-title">
+    <form id="sync-form">
+      <div class="dialog-heading"><div><p class="eyebrow dark">Primary → DR</p><h2 id="sync-review-title">Review synchronization</h2></div></div>
+      <p id="sync-direction"></p>
+      <p id="sync-summary" aria-live="polite"></p>
+      <p class="dialog-note">This is a full refresh of the selected scope, not a content comparison. Replacing a project replaces its entire contents, including DR-only contents within it. A destination archive backup and restoration are attempted if project import fails. Validate DR connection settings and credentials after synchronization. Preview expires after 10 minutes.</p>
+      <div id="sync-rows" class="conflict-list"></div>
+      <label class="confirm-check"><input id="sync-confirm" type="checkbox" required> I have reviewed the destination and replacement actions.</label>
+      <details class="save-sync-options">
+        <summary>Save this synchronization job</summary>
+        <p>Saved jobs refresh all artifacts in this scope on each run, including artifacts added later. Connection credentials are encrypted on the server. OAuth client credentials are recommended for recurring runs; existing bearer tokens expire.</p>
+        <label>Job name <input id="saved-sync-name" maxlength="80" placeholder="Primary to DR"></label>
+        <div id="new-sync-schedule"></div>
+        <p class="dialog-note">Daily and weekly runs skip local times that do not exist during a clock change and run once at the first occurrence of a repeated time. Hourly runs occur at each local hour, including repeated hours.</p>
+        <label class="confirm-check"><input id="save-sync-consent" type="checkbox"> Save connection credentials and authorize future runs with these replacement rules.</label>
+        <button class="button ghost" id="save-sync-job" type="button">Save job and schedule</button>
+      </details>
+      <p id="sync-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button ghost" id="sync-cancel" type="button">Cancel</button><button class="button primary" id="sync-start" type="submit">Synchronize to DR</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="connection-dialog" aria-labelledby="connection-title">
+    <form id="connection-form">
+      <div class="dialog-heading"><div><p class="eyebrow dark">Secure connection</p><h2 id="connection-title">Connect instance</h2></div><button class="close-button" value="cancel" formmethod="dialog" aria-label="Close" type="button">×</button></div>
+      <p class="dialog-note">Credentials are sent directly to this server over your current connection and retained in its expiring memory session. Saving a synchronization job also stores its connection credentials encrypted on the server.</p>
+      <div class="form-grid">
+        <label class="full">Display name <input name="label" autocomplete="off" maxlength="80" placeholder="Development"></label>
+        <label class="full">OIC instance URL <input name="baseUrl" type="url" required autocomplete="off" placeholder="https://my-instance.integration.example.com"></label>
+        <label class="full">Service instance name <input name="instanceName" autocomplete="off" placeholder="Optional on newer OIC endpoints"></label>
+        <label class="full">Authentication <select name="authType"><option value="basic">Username and password</option><option value="oauth_client_credentials">OAuth 2.0 client credentials</option><option value="bearer">Existing bearer access token</option></select></label>
+        <label data-auth="basic">Username <input name="username" autocomplete="username"></label>
+        <label data-auth="basic">Password <input name="password" type="password" autocomplete="current-password"></label>
+        <label class="full" data-auth="bearer" hidden>Access token <input name="token" type="password" autocomplete="off"></label>
+        <label class="full" data-auth="oauth" hidden>Token URL <input name="tokenUrl" type="url" autocomplete="off" placeholder="https://my-domain.identity.oraclecloud.com/oauth2/v1/token"></label>
+        <label data-auth="oauth" hidden>Client ID <input name="clientId" autocomplete="off"></label>
+        <label data-auth="oauth" hidden>Client secret <input name="clientSecret" type="password" autocomplete="off"></label>
+        <label class="full" data-auth="oauth" hidden>Scope <input name="scope" autocomplete="off" placeholder="https://resource.example.com:443/ic/api/"></label>
+      </div>
+      <div class="form-error" id="connection-error" role="alert" hidden></div>
+      <div class="dialog-actions"><button class="button ghost" data-close type="button">Cancel</button><button class="button primary" id="connection-submit" type="submit">Validate &amp; connect</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="conflict-dialog" aria-labelledby="conflict-title">
+    <form id="conflict-form">
+      <div class="dialog-heading"><div><p class="eyebrow dark">Action required</p><h2 id="conflict-title">Resolve naming conflicts</h2></div></div>
+      <p>The following artifact identifiers and versions already exist in the destination. Choose an action for each one.</p>
+      <div id="conflict-list" class="conflict-list"></div>
+      <div class="dialog-actions"><button class="button ghost" data-conflict-cancel type="button">Cancel transfer</button><button class="button primary" type="submit">Continue transfer</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="progress-dialog" aria-labelledby="progress-title">
+    <div class="dialog-heading"><div><p class="eyebrow dark">Transfer job</p><h2 id="progress-title">Moving artifacts</h2></div></div>
+    <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+    <p id="progress-status" aria-live="polite">Preparing transfer…</p>
+    <div id="progress-results" class="result-list"></div>
+    <div class="dialog-actions"><button class="button primary" id="progress-close" type="button" disabled>Close</button></div>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <form id="delete-form">
+      <div class="dialog-heading"><div><p class="eyebrow dark">Destructive action</p><h2 id="delete-title">Delete selected artifacts?</h2></div></div>
+      <div class="danger-message"><strong>This action cannot be undone.</strong><span>Active or locked OIC artifacts may be rejected by Oracle and will be reported as failures.</span></div>
+      <div id="delete-list" class="delete-list"></div>
+      <label class="confirm-check"><input id="delete-confirm" type="checkbox" required> I understand these artifacts will be permanently deleted from this instance.</label>
+      <div class="dialog-actions"><button class="button ghost" data-delete-cancel type="button">Cancel</button><button class="button destructive" type="submit">Delete artifacts</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="project-dialog" aria-labelledby="project-title">
+    <div class="dialog-heading">
+      <div>
+        <p class="eyebrow dark">Project contents</p>
+        <h2 id="project-title">Project integrations</h2>
+      </div>
+      <button class="close-button" data-project-close type="button" aria-label="Close">×</button>
+    </div>
+    <p class="dialog-note" id="project-subtitle">View the integrations and connections currently associated with this project.</p>
+    <div class="tabs project-tabs" role="tablist" aria-label="Project artifact type">
+      <button role="tab" aria-selected="true" data-project-type="integration" type="button">Integrations</button>
+      <button role="tab" aria-selected="false" data-project-type="connection" type="button">Connections</button>
+    </div>
+    <div class="project-toolbar">
+      <p id="project-status" aria-live="polite">Loading project artifacts…</p>
+      <button class="button ghost" id="project-refresh" type="button">Refresh</button>
+    </div>
+    <div id="project-list" class="project-list"></div>
+    <div class="dialog-actions"><button class="button primary" data-project-close type="button">Close</button></div>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

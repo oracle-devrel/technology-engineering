@@ -1,0 +1,14 @@
+{
+  "name": "oic-transfer-console",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Secure server-side transfer console for Oracle Integration Cloud artifacts",
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "NODE_ENV=development node --watch src/server.js",
+    "test": "node test/run.js",
+    "check": "node --check src/server.js && node --check public/app.js"
+  }
+}
