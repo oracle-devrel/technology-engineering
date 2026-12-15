@@ -80,8 +80,8 @@ This optional material demonstrates the in-database path so that developers can 
 
 ## Assets
 
-Notebook: `in_database_embeddings.sqlnb`
-Cleanup: `in_database_embeddings_cleanup.sql`
+Notebook: `db_embeddings.sqlnb`
+Cleanup: `db_embeddings_cleanup.sql`
 
 ## References
 

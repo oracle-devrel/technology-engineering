@@ -33,7 +33,7 @@ An order may commit while the application crashes before publishing `order place
 ## Close-out — the memorable point
 Choose the mechanism for the actual problem: reservation contention, connection utilization, transaction priority, distributed compensation, or reliable event publication. The database can take responsibility for more of that coordination, but application behavior and failure handling still need deliberate design.
 
-**Assets:** `transactions_concurrency_demo.sqlnb` (fallback), `transactions_concurrency_demo_config.sqlnb`, `transactions_concurrency_demo_session_1.sqlnb`, `transactions_concurrency_demo_session_2.sqlnb`, `transactions_concurrency_cleanup.sql`, `transactions_concurrency_admin_cleanup.sql`. **Related notes:** comparisons in `additional_information/`, including TxEventQ vs. Advanced Queuing.
+**Assets:** `transactions_concurrency_demo.sqlnb` (fallback), `transactions_concurrency_demo_config.sqlnb`, `transactions_concurrency_demo_session_1.sqlnb`, `transactions_concurrency_demo_session_2.sqlnb`, `transactions_concurrency_cleanup.sql`, `transactions_concurrency_admin_cleanup.sql`. **Related notes:** comparisons in `ref/`, including TxEventQ vs. Advanced Queuing.
 
 
 ## Validated execution observations (ADB Free)
