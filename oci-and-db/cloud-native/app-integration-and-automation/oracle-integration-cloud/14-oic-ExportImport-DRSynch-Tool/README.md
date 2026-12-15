@@ -2,6 +2,10 @@
 
 A secure, dependency-light web application for moving Oracle Integration Cloud integrations (`.iar`) and OIC 3 projects (`.car`) between two instances. All OIC communication is performed by the Node.js backend; credentials, access tokens, and artifact archives are never written to browser storage or returned to the browser.
 
+## Disclaimer
+
+The OIC Transfer Console is an optional utility for synchronizing artifacts between primary and disaster recovery instances and is provided as is. It carries no Oracle certification as a Customer Managed Disaster Recovery (DR) solution.
+
 ## Features
 
 - Connect two OIC instances with basic authentication, an existing bearer access token, or OAuth 2.0 client credentials.
