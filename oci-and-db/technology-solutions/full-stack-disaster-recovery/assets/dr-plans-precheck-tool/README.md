@@ -119,6 +119,7 @@ Run within a supported resource environment with the appropriate IAM policies:
 
 ```bash
 python full_stack_dr_plans_precheck.py -id "$DRPG_OCID" --auth resource_principal
+```
 
 ## Execution workflow
 
