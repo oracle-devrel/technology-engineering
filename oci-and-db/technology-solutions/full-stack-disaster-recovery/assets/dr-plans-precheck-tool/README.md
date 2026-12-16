@@ -199,15 +199,6 @@ Replace paths and OCIDs with your own values. Ensure runs cannot overlap for the
 | Notification failure | Check topic OCID, region, IAM permissions and retained execution log. |
 | Precheck polling timeout | Inspect the actual execution state in the OCI Console and review the logs. |
 
-## Known limitations
-
-- Region normalization accepts a restricted full-region-name pattern and explicitly maps only `iad` and `phx` short codes. Other region formats may require extending the mapping or normalization logic.
-- DR plan listing does not explicitly handle pagination.
-- Polling waits for `IN_PROGRESS` and for the DRPG to return to its original state, then reads the execution result once. This can miss fast transitions or report a nonterminal execution as failed. Verify results in OCI before relying on them for readiness decisions.
-- Individual precheck failures and notification delivery failures do not necessarily produce a nonzero process exit code. Do not treat exit code 0 alone as proof that all prechecks passed.
-- Concurrent runs for the same DRPG can interfere with log rotation. Retained execution logs are not automatically rotated or expired.
-- Live integration testing across all four authentication methods has not been established. Validate in your environment before scheduling unattended execution.
-
 ## References
 
 - [OCI Full Stack Disaster Recovery documentation](https://docs.oracle.com/en-us/iaas/disaster-recovery/index.html)
