@@ -4,7 +4,7 @@ A Python utility for running prechecks on active OCI Full Stack Disaster Recover
 
 The utility submits **precheck executions**, not actual switchovers, failovers, or DR drills. It is intended for periodic DR readiness checks and on-demand troubleshooting.
 
-Reviewed: 14.12.2026
+Reviewed: 16.12.2026
 
 ## Features
 
