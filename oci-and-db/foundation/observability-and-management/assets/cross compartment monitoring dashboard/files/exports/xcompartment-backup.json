@@ -1,0 +1,2186 @@
+{
+  "dashboards": [
+    {
+      "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+      "dashboard-id": "c4cac60d193bbf277eb385b8d611f99be3098d87c60442b8006c56c919b0d3ef",
+      "data-config": [],
+      "defined-tags": {},
+      "description": "Oracle Database backup starts, outcomes and history observed by events Streaming. Use DB, Backup Status, Compartment, and the time range to narrow the results.",
+      "display-name": "XcompartmentBackup",
+      "drilldown-config": [],
+      "features-config": {
+        "crossService": {
+          "shared": false
+        }
+      },
+      "freeform-tags": {},
+      "is-favorite": false,
+      "is-oob-dashboard": false,
+      "is-show-description": true,
+      "is-show-in-home": false,
+      "metadata-version": "2.0",
+      "nls": {},
+      "parameters-config": [
+        {
+          "displayName": "$(bundle.globalSavedSearch.TIME)",
+          "name": "time",
+          "src": "$(context.time)"
+        },
+        {
+          "displayName": "Log Group Compartment",
+          "localStorageKey": "log-analytics-loggroup-filter",
+          "name": "log-analytics-loggroup-filter",
+          "parametersMap": {
+            "isStoreInLocalStorage": true,
+            "value": {
+              "flags": {
+                "IncludeSubCompartments": false
+              },
+              "type": "LogGroup",
+              "values": [
+                {
+                  "label": "XCOMPARTMENTDASHBOARD",
+                  "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                }
+              ]
+            }
+          },
+          "savedSearchId": "OOBSS-management-dashboard-filter-4a",
+          "state": "DEFAULT",
+          "uiConfig": {
+            "defaultWidth": 4,
+            "filterName": "log-analytics-loggroup-filter",
+            "internalKey": "OOBSS-management-dashboard-filter-4a",
+            "minWidth": 2,
+            "vizFilterType": "lxLogGroupDashFilterType"
+          }
+        },
+        {
+          "displayName": "Entity",
+          "localStorageKey": "log-analytics-entity-filter",
+          "name": "log-analytics-entity-filter",
+          "parametersMap": {
+            "isStoreInLocalStorage": true
+          },
+          "savedSearchId": "OOBSS-management-dashboard-filter-2a",
+          "state": "DEFAULT",
+          "uiConfig": {
+            "defaultWidth": 6,
+            "filterName": "log-analytics-entity-filter",
+            "internalKey": "OOBSS-management-dashboard-filter-2a",
+            "minWidth": 4,
+            "vizFilterType": "lxEntityDashFilterType"
+          }
+        },
+        {
+          "displayName": "Log Set",
+          "localStorageKey": "log-analytics-logset-filter",
+          "name": "log-analytics-logset-filter",
+          "parametersMap": {
+            "isStoreInLocalStorage": true
+          },
+          "savedSearchId": "OOBSS-management-dashboard-filter-3a",
+          "state": "DEFAULT",
+          "uiConfig": {
+            "defaultWidth": 4,
+            "filterName": "log-analytics-logset-filter",
+            "hidden": "$(window.logSetNotEnabled)",
+            "internalKey": "OOBSS-management-dashboard-filter-3a",
+            "minWidth": 2,
+            "vizFilterType": "lxLogSetDashFilterType"
+          }
+        },
+        {
+          "displayName": "DB",
+          "localStorageKey": "xcompartmentbackup-backup-db",
+          "name": "backup-db",
+          "parametersMap": {
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "logFieldName": "Database Name",
+            "time": "$(dashboard.params.time)"
+          },
+          "savedSearchId": "OOBSS-management-dashboard-filter-xlog",
+          "state": "DEFAULT",
+          "uiConfig": {
+            "defaultWidth": 3,
+            "filterName": "log-analytics-log-field-filter",
+            "internalKey": "OOBSS-management-dashboard-filter-xlog",
+            "minWidth": 2,
+            "parameterFieldName": "Database Name",
+            "vizFilterType": "lxLogFieldFilterType"
+          }
+        },
+        {
+          "displayName": "Backup Status",
+          "localStorageKey": "xcompartmentbackup-backup-status",
+          "name": "backup-status",
+          "parametersMap": {
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "logFieldName": "Status",
+            "time": "$(dashboard.params.time)"
+          },
+          "savedSearchId": "OOBSS-management-dashboard-filter-xlog",
+          "state": "DEFAULT",
+          "uiConfig": {
+            "defaultWidth": 3,
+            "filterName": "log-analytics-log-field-filter",
+            "internalKey": "OOBSS-management-dashboard-filter-xlog",
+            "minWidth": 2,
+            "parameterFieldName": "Status",
+            "vizFilterType": "lxLogFieldFilterType"
+          }
+        },
+        {
+          "displayName": "Compartment",
+          "localStorageKey": "xcompartmentbackup-backup-compartment",
+          "name": "backup-compartment",
+          "parametersMap": {
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "logFieldName": "Compartment Name",
+            "time": "$(dashboard.params.time)"
+          },
+          "savedSearchId": "OOBSS-management-dashboard-filter-xlog",
+          "state": "DEFAULT",
+          "uiConfig": {
+            "defaultWidth": 3,
+            "filterName": "log-analytics-log-field-filter",
+            "internalKey": "OOBSS-management-dashboard-filter-xlog",
+            "minWidth": 2,
+            "parameterFieldName": "Compartment Name",
+            "vizFilterType": "lxLogFieldFilterType"
+          }
+        }
+      ],
+      "provider-id": "log-analytics",
+      "provider-name": "Log Analytics",
+      "provider-version": "3.0.0",
+      "saved-searches": [
+        {
+          "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+          "data-config": [],
+          "defined-tags": {},
+          "description": "Completion events reporting failure or cancellation. An empty table means no matching events were collected for the selected filters and time range.",
+          "display-name": "Failed and canceled backups",
+          "drilldown-config": [],
+          "features-config": {
+            "crossService": {
+              "shared": true
+            }
+          },
+          "freeform-tags": {},
+          "id": "80110ac595082bb75c5ad54eb947c668a17a23314d8819da6b8d8e0bf40e1ed9",
+          "is-oob-saved-search": false,
+          "metadata-version": "2.0",
+          "nls": {},
+          "parameters-config": [
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-4a"
+              ],
+              "displayName": "Log Group Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-4a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-log-group-compartment",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-2a"
+              ],
+              "displayName": "Entity",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-2a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-entity",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-3a"
+              ],
+              "displayName": "Log Set",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-3a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "$(window.logSetNotEnabled)",
+              "name": "log-analytics-log-set",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-region-filter"
+              ],
+              "displayName": "Region",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-region-filter"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-region",
+              "required": false,
+              "valueFormat": {
+                "type": "array"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-5a"
+              ],
+              "displayName": "Tenant",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-5a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "{{plugin.isTenantFilterDisabled()}}",
+              "name": "log-analytics-tenant",
+              "required": false,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "displayName": "$(bundle.globalSavedSearch.TIME)",
+              "hidden": true,
+              "name": "time",
+              "required": true
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "DB",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Database Name",
+              "required": false
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Backup Status",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Status",
+              "required": false
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Compartment Name",
+              "required": false
+            }
+          ],
+          "provider-id": "log-analytics",
+          "provider-name": "Log Analytics",
+          "provider-version": "3.0.0",
+          "screen-image": "",
+          "type": "WIDGET_SHOW_IN_DASHBOARD",
+          "ui-config": {
+            "enableWidgetInApp": true,
+            "queryString": "'Log Group' = 'XCOMPARTMENTDASHBOARD-BACKUP-EVENTS' and 'Log Source' = 'events Streaming' and 'Event Type' in ('com.oraclecloud.databaseservice.automaticbackupdatabase.end', 'com.oraclecloud.databaseservice.backupdatabase.end', 'com.oraclecloud.databaseservice.automaticbackupautonomousdatabase.end', 'com.oraclecloud.databaseservice.autonomous.database.backup.end', 'com.oraclecloud.databaseservice.autonomous.container.database.backup.end') and Status in ('FAILED', 'FAILURE', 'ERROR', 'CANCELED', 'CANCELLED', 'ABORTED') | sort -Time | head 50 | fields Time, 'Database Name', 'Compartment Name', Status, udfs119, Destination, 'Event Type', 'Event ID', 'Resource ID'",
+            "scopeFilters": {
+              "Entity": {
+                "flags": {
+                  "IncludeDependents": true,
+                  "ScopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                },
+                "type": "Entity",
+                "values": []
+              },
+              "LogGroup": {
+                "flags": {
+                  "IncludeSubCompartments": false
+                },
+                "type": "LogGroup",
+                "values": [
+                  {
+                    "label": "XCOMPARTMENTDASHBOARD",
+                    "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  }
+                ]
+              },
+              "LogSet": {
+                "flags": {},
+                "type": "LogSet",
+                "values": []
+              },
+              "MetricCompartment": {
+                "flags": {},
+                "type": "MetricCompartment",
+                "values": []
+              },
+              "Region": {
+                "flags": {},
+                "type": "Region",
+                "values": [
+                  {
+                    "label": "Germany Central (Frankfurt)",
+                    "value": "example-region"
+                  }
+                ]
+              },
+              "ResourceCompartment": {
+                "flags": {
+                  "IncludeSubCompartments": true
+                },
+                "type": "ResourceCompartment",
+                "values": [
+                  {
+                    "label": "example-tenancy (root)",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "Tenant": {
+                "flags": {},
+                "type": "Tenant",
+                "values": [
+                  {
+                    "label": "example-tenancy",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "basicModeLogGroupCompartments": [],
+              "filters": [
+                {
+                  "flags": {
+                    "includeSubCompartments": false
+                  },
+                  "type": "LogGroup",
+                  "values": [
+                    {
+                      "label": "XCOMPARTMENTDASHBOARD",
+                      "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeSubCompartments": true
+                  },
+                  "type": "ResourceCompartment",
+                  "values": [
+                    {
+                      "label": "example-tenancy (root)",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeDependents": true,
+                    "scopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  },
+                  "type": "Entity",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "MetricCompartment",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "LogSet",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "Region",
+                  "values": [
+                    {
+                      "label": "Germany Central (Frankfurt)",
+                      "value": "example-region"
+                    }
+                  ]
+                },
+                {
+                  "flags": {},
+                  "type": "Tenant",
+                  "values": [
+                    {
+                      "label": "example-tenancy",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                }
+              ],
+              "isGlobal": false,
+              "loggingQueryFilters": []
+            },
+            "showTitle": true,
+            "timeSelection": {
+              "timePeriod": "l14day"
+            },
+            "unifiedMode": "enterprise",
+            "visualizationOptions": {
+              "customVizOpt": {
+                "primaryFieldDname": "Original Log Content",
+                "primaryFieldIname": "mbody"
+              }
+            },
+            "visualizationType": "records",
+            "vizType": "lxSavedSearchWidgetType"
+          },
+          "widget-template": "visualizations/chartWidgetTemplate.html",
+          "widget-v-m": "jet-modules/dashboards/widgets/lxSavedSearchWidget"
+        },
+        {
+          "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+          "data-config": [],
+          "defined-tags": {},
+          "description": "Completed operations by database, backup type, and reported outcome in the selected time range.",
+          "display-name": "Completed backups by database and type",
+          "drilldown-config": [],
+          "features-config": {
+            "crossService": {
+              "shared": true
+            }
+          },
+          "freeform-tags": {},
+          "id": "90757740bc064ceb6aaf81e939bcdc722281c36f9489a8ca5725c55ac46df56e",
+          "is-oob-saved-search": false,
+          "metadata-version": "2.0",
+          "nls": {},
+          "parameters-config": [
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-4a"
+              ],
+              "displayName": "Log Group Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-4a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-log-group-compartment",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-2a"
+              ],
+              "displayName": "Entity",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-2a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-entity",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-3a"
+              ],
+              "displayName": "Log Set",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-3a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "$(window.logSetNotEnabled)",
+              "name": "log-analytics-log-set",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-region-filter"
+              ],
+              "displayName": "Region",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-region-filter"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-region",
+              "required": false,
+              "valueFormat": {
+                "type": "array"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-5a"
+              ],
+              "displayName": "Tenant",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-5a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "{{plugin.isTenantFilterDisabled()}}",
+              "name": "log-analytics-tenant",
+              "required": false,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "displayName": "$(bundle.globalSavedSearch.TIME)",
+              "hidden": true,
+              "name": "time",
+              "required": true
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "DB",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Database Name",
+              "required": false
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Backup Status",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Status",
+              "required": false
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Compartment Name",
+              "required": false
+            }
+          ],
+          "provider-id": "log-analytics",
+          "provider-name": "Log Analytics",
+          "provider-version": "3.0.0",
+          "screen-image": "",
+          "type": "WIDGET_SHOW_IN_DASHBOARD",
+          "ui-config": {
+            "enableWidgetInApp": true,
+            "queryString": "'Log Group' = 'XCOMPARTMENTDASHBOARD-BACKUP-EVENTS' and 'Log Source' = 'events Streaming' and 'Event Type' in ('com.oraclecloud.databaseservice.automaticbackupdatabase.end', 'com.oraclecloud.databaseservice.backupdatabase.end', 'com.oraclecloud.databaseservice.automaticbackupautonomousdatabase.end', 'com.oraclecloud.databaseservice.autonomous.database.backup.end', 'com.oraclecloud.databaseservice.autonomous.container.database.backup.end') | stats distinctcount('Resource ID') as 'Backups' by 'Database Name', udfs119, Status | sort -Backups",
+            "scopeFilters": {
+              "Entity": {
+                "flags": {
+                  "IncludeDependents": true,
+                  "ScopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                },
+                "type": "Entity",
+                "values": []
+              },
+              "LogGroup": {
+                "flags": {
+                  "IncludeSubCompartments": false
+                },
+                "type": "LogGroup",
+                "values": [
+                  {
+                    "label": "XCOMPARTMENTDASHBOARD",
+                    "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  }
+                ]
+              },
+              "LogSet": {
+                "flags": {},
+                "type": "LogSet",
+                "values": []
+              },
+              "MetricCompartment": {
+                "flags": {},
+                "type": "MetricCompartment",
+                "values": []
+              },
+              "Region": {
+                "flags": {},
+                "type": "Region",
+                "values": [
+                  {
+                    "label": "Germany Central (Frankfurt)",
+                    "value": "example-region"
+                  }
+                ]
+              },
+              "ResourceCompartment": {
+                "flags": {
+                  "IncludeSubCompartments": true
+                },
+                "type": "ResourceCompartment",
+                "values": [
+                  {
+                    "label": "example-tenancy (root)",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "Tenant": {
+                "flags": {},
+                "type": "Tenant",
+                "values": [
+                  {
+                    "label": "example-tenancy",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "basicModeLogGroupCompartments": [],
+              "filters": [
+                {
+                  "flags": {
+                    "includeSubCompartments": false
+                  },
+                  "type": "LogGroup",
+                  "values": [
+                    {
+                      "label": "XCOMPARTMENTDASHBOARD",
+                      "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeSubCompartments": true
+                  },
+                  "type": "ResourceCompartment",
+                  "values": [
+                    {
+                      "label": "example-tenancy (root)",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeDependents": true,
+                    "scopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  },
+                  "type": "Entity",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "MetricCompartment",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "LogSet",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "Region",
+                  "values": [
+                    {
+                      "label": "Germany Central (Frankfurt)",
+                      "value": "example-region"
+                    }
+                  ]
+                },
+                {
+                  "flags": {},
+                  "type": "Tenant",
+                  "values": [
+                    {
+                      "label": "example-tenancy",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                }
+              ],
+              "isGlobal": false,
+              "loggingQueryFilters": []
+            },
+            "showTitle": true,
+            "timeSelection": {
+              "timePeriod": "l14day"
+            },
+            "unifiedMode": "enterprise",
+            "visualizationOptions": {
+              "customVizOpt": {
+                "primaryFieldDname": "Original Log Content",
+                "primaryFieldIname": "mbody"
+              }
+            },
+            "visualizationType": "summary_table",
+            "vizType": "lxSavedSearchWidgetType"
+          },
+          "widget-template": "visualizations/chartWidgetTemplate.html",
+          "widget-v-m": "jet-modules/dashboards/widgets/lxSavedSearchWidget"
+        },
+        {
+          "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+          "data-config": [],
+          "defined-tags": {},
+          "description": "Observed backup starts per database and day. Replayed records with the same backup resource ID count once per day.",
+          "display-name": "Backup starts per day",
+          "drilldown-config": [],
+          "features-config": {
+            "crossService": {
+              "shared": true
+            }
+          },
+          "freeform-tags": {},
+          "id": "3edd03248cc75464bcfb17f9a376840b856073e5a9a19b059e670e0c144954af",
+          "is-oob-saved-search": false,
+          "metadata-version": "2.0",
+          "nls": {},
+          "parameters-config": [
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-4a"
+              ],
+              "displayName": "Log Group Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-4a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-log-group-compartment",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-2a"
+              ],
+              "displayName": "Entity",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-2a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-entity",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-3a"
+              ],
+              "displayName": "Log Set",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-3a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "$(window.logSetNotEnabled)",
+              "name": "log-analytics-log-set",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-region-filter"
+              ],
+              "displayName": "Region",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-region-filter"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-region",
+              "required": false,
+              "valueFormat": {
+                "type": "array"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-5a"
+              ],
+              "displayName": "Tenant",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-5a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "{{plugin.isTenantFilterDisabled()}}",
+              "name": "log-analytics-tenant",
+              "required": false,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "displayName": "$(bundle.globalSavedSearch.TIME)",
+              "hidden": true,
+              "name": "time",
+              "required": true
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "DB",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Database Name",
+              "required": false
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Backup Status",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Status",
+              "required": false
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Compartment Name",
+              "required": false
+            }
+          ],
+          "provider-id": "log-analytics",
+          "provider-name": "Log Analytics",
+          "provider-version": "3.0.0",
+          "screen-image": "",
+          "type": "WIDGET_SHOW_IN_DASHBOARD",
+          "ui-config": {
+            "enableWidgetInApp": true,
+            "queryString": "'Log Group' = 'XCOMPARTMENTDASHBOARD-BACKUP-EVENTS' and 'Log Source' = 'events Streaming' and 'Event Type' in ('com.oraclecloud.databaseservice.automaticbackupdatabase.begin', 'com.oraclecloud.databaseservice.backupdatabase.begin', 'com.oraclecloud.databaseservice.automaticbackupautonomousdatabase.begin', 'com.oraclecloud.databaseservice.autonomous.database.backup.begin', 'com.oraclecloud.databaseservice.autonomous.container.database.backup.begin') | timestats span=1day distinctcount('Resource ID') as 'Backups Started' by 'Database Name'",
+            "scopeFilters": {
+              "Entity": {
+                "flags": {
+                  "IncludeDependents": true,
+                  "ScopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                },
+                "type": "Entity",
+                "values": []
+              },
+              "LogGroup": {
+                "flags": {
+                  "IncludeSubCompartments": false
+                },
+                "type": "LogGroup",
+                "values": [
+                  {
+                    "label": "XCOMPARTMENTDASHBOARD",
+                    "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  }
+                ]
+              },
+              "LogSet": {
+                "flags": {},
+                "type": "LogSet",
+                "values": []
+              },
+              "MetricCompartment": {
+                "flags": {},
+                "type": "MetricCompartment",
+                "values": []
+              },
+              "Region": {
+                "flags": {},
+                "type": "Region",
+                "values": [
+                  {
+                    "label": "Germany Central (Frankfurt)",
+                    "value": "example-region"
+                  }
+                ]
+              },
+              "ResourceCompartment": {
+                "flags": {
+                  "IncludeSubCompartments": true
+                },
+                "type": "ResourceCompartment",
+                "values": [
+                  {
+                    "label": "example-tenancy (root)",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "Tenant": {
+                "flags": {},
+                "type": "Tenant",
+                "values": [
+                  {
+                    "label": "example-tenancy",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "basicModeLogGroupCompartments": [],
+              "filters": [
+                {
+                  "flags": {
+                    "includeSubCompartments": false
+                  },
+                  "type": "LogGroup",
+                  "values": [
+                    {
+                      "label": "XCOMPARTMENTDASHBOARD",
+                      "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeSubCompartments": true
+                  },
+                  "type": "ResourceCompartment",
+                  "values": [
+                    {
+                      "label": "example-tenancy (root)",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeDependents": true,
+                    "scopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  },
+                  "type": "Entity",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "MetricCompartment",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "LogSet",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "Region",
+                  "values": [
+                    {
+                      "label": "Germany Central (Frankfurt)",
+                      "value": "example-region"
+                    }
+                  ]
+                },
+                {
+                  "flags": {},
+                  "type": "Tenant",
+                  "values": [
+                    {
+                      "label": "example-tenancy",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                }
+              ],
+              "isGlobal": false,
+              "loggingQueryFilters": []
+            },
+            "showTitle": true,
+            "timeSelection": {
+              "timePeriod": "l14day"
+            },
+            "unifiedMode": "enterprise",
+            "visualizationOptions": {
+              "customVizOpt": {
+                "primaryFieldDname": "Original Log Content",
+                "primaryFieldIname": "mbody"
+              }
+            },
+            "visualizationType": "line",
+            "vizType": "lxSavedSearchWidgetType"
+          },
+          "widget-template": "visualizations/chartWidgetTemplate.html",
+          "widget-v-m": "jet-modules/dashboards/widgets/lxSavedSearchWidget"
+        },
+        {
+          "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+          "data-config": [],
+          "defined-tags": {},
+          "description": "Most recent backup starts and completions, including backup type, destination, status and resource ID when present.",
+          "display-name": "Recent backup events",
+          "drilldown-config": [],
+          "features-config": {
+            "crossService": {
+              "shared": true
+            }
+          },
+          "freeform-tags": {},
+          "id": "2e5c0adf79a83f487cd29bc660f4a595cad835b4da7a98443532f05830a9623e",
+          "is-oob-saved-search": false,
+          "metadata-version": "2.0",
+          "nls": {},
+          "parameters-config": [
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-4a"
+              ],
+              "displayName": "Log Group Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-4a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-log-group-compartment",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-2a"
+              ],
+              "displayName": "Entity",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-2a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-entity",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-3a"
+              ],
+              "displayName": "Log Set",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-3a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "$(window.logSetNotEnabled)",
+              "name": "log-analytics-log-set",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-region-filter"
+              ],
+              "displayName": "Region",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-region-filter"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-region",
+              "required": false,
+              "valueFormat": {
+                "type": "array"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-5a"
+              ],
+              "displayName": "Tenant",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-5a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "{{plugin.isTenantFilterDisabled()}}",
+              "name": "log-analytics-tenant",
+              "required": false,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "displayName": "$(bundle.globalSavedSearch.TIME)",
+              "hidden": true,
+              "name": "time",
+              "required": true
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "DB",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Database Name",
+              "required": false
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Backup Status",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Status",
+              "required": false
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Compartment Name",
+              "required": false
+            }
+          ],
+          "provider-id": "log-analytics",
+          "provider-name": "Log Analytics",
+          "provider-version": "3.0.0",
+          "screen-image": "",
+          "type": "WIDGET_SHOW_IN_DASHBOARD",
+          "ui-config": {
+            "enableWidgetInApp": true,
+            "queryString": "'Log Group' = 'XCOMPARTMENTDASHBOARD-BACKUP-EVENTS' and 'Log Source' = 'events Streaming' and 'Event Type' in ('com.oraclecloud.databaseservice.automaticbackupdatabase.begin', 'com.oraclecloud.databaseservice.backupdatabase.begin', 'com.oraclecloud.databaseservice.automaticbackupautonomousdatabase.begin', 'com.oraclecloud.databaseservice.autonomous.database.backup.begin', 'com.oraclecloud.databaseservice.autonomous.container.database.backup.begin', 'com.oraclecloud.databaseservice.automaticbackupdatabase.end', 'com.oraclecloud.databaseservice.backupdatabase.end', 'com.oraclecloud.databaseservice.automaticbackupautonomousdatabase.end', 'com.oraclecloud.databaseservice.autonomous.database.backup.end', 'com.oraclecloud.databaseservice.autonomous.container.database.backup.end') | sort -Time | head 50 | fields Time, 'Database Name', 'Compartment Name', Status, udfs119, Destination, 'Event Type', 'Event ID', 'Resource ID'",
+            "scopeFilters": {
+              "Entity": {
+                "flags": {
+                  "IncludeDependents": true,
+                  "ScopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                },
+                "type": "Entity",
+                "values": []
+              },
+              "LogGroup": {
+                "flags": {
+                  "IncludeSubCompartments": false
+                },
+                "type": "LogGroup",
+                "values": [
+                  {
+                    "label": "XCOMPARTMENTDASHBOARD",
+                    "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  }
+                ]
+              },
+              "LogSet": {
+                "flags": {},
+                "type": "LogSet",
+                "values": []
+              },
+              "MetricCompartment": {
+                "flags": {},
+                "type": "MetricCompartment",
+                "values": []
+              },
+              "Region": {
+                "flags": {},
+                "type": "Region",
+                "values": [
+                  {
+                    "label": "Germany Central (Frankfurt)",
+                    "value": "example-region"
+                  }
+                ]
+              },
+              "ResourceCompartment": {
+                "flags": {
+                  "IncludeSubCompartments": true
+                },
+                "type": "ResourceCompartment",
+                "values": [
+                  {
+                    "label": "example-tenancy (root)",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "Tenant": {
+                "flags": {},
+                "type": "Tenant",
+                "values": [
+                  {
+                    "label": "example-tenancy",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "basicModeLogGroupCompartments": [],
+              "filters": [
+                {
+                  "flags": {
+                    "includeSubCompartments": false
+                  },
+                  "type": "LogGroup",
+                  "values": [
+                    {
+                      "label": "XCOMPARTMENTDASHBOARD",
+                      "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeSubCompartments": true
+                  },
+                  "type": "ResourceCompartment",
+                  "values": [
+                    {
+                      "label": "example-tenancy (root)",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeDependents": true,
+                    "scopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  },
+                  "type": "Entity",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "MetricCompartment",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "LogSet",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "Region",
+                  "values": [
+                    {
+                      "label": "Germany Central (Frankfurt)",
+                      "value": "example-region"
+                    }
+                  ]
+                },
+                {
+                  "flags": {},
+                  "type": "Tenant",
+                  "values": [
+                    {
+                      "label": "example-tenancy",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                }
+              ],
+              "isGlobal": false,
+              "loggingQueryFilters": []
+            },
+            "showTitle": true,
+            "timeSelection": {
+              "timePeriod": "l14day"
+            },
+            "unifiedMode": "enterprise",
+            "visualizationOptions": {
+              "customVizOpt": {
+                "primaryFieldDname": "Original Log Content",
+                "primaryFieldIname": "mbody"
+              }
+            },
+            "visualizationType": "records",
+            "vizType": "lxSavedSearchWidgetType"
+          },
+          "widget-template": "visualizations/chartWidgetTemplate.html",
+          "widget-v-m": "jet-modules/dashboards/widgets/lxSavedSearchWidget"
+        },
+        {
+          "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+          "data-config": [],
+          "defined-tags": {},
+          "description": "Most recent successful completion observed in the selected time range for each database and compartment.",
+          "display-name": "Last successful backup by database",
+          "drilldown-config": [],
+          "features-config": {
+            "crossService": {
+              "shared": true
+            }
+          },
+          "freeform-tags": {},
+          "id": "5d6f3ddf7d381b7e298b3a83526e19ab0ae0c19e225e90f22fc2d5db74b886f6",
+          "is-oob-saved-search": false,
+          "metadata-version": "2.0",
+          "nls": {},
+          "parameters-config": [
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-4a"
+              ],
+              "displayName": "Log Group Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-4a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-log-group-compartment",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-2a"
+              ],
+              "displayName": "Entity",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-2a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-entity",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-3a"
+              ],
+              "displayName": "Log Set",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-3a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "$(window.logSetNotEnabled)",
+              "name": "log-analytics-log-set",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-region-filter"
+              ],
+              "displayName": "Region",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-region-filter"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-region",
+              "required": false,
+              "valueFormat": {
+                "type": "array"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-5a"
+              ],
+              "displayName": "Tenant",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-5a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "{{plugin.isTenantFilterDisabled()}}",
+              "name": "log-analytics-tenant",
+              "required": false,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "displayName": "$(bundle.globalSavedSearch.TIME)",
+              "hidden": true,
+              "name": "time",
+              "required": true
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "DB",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Database Name",
+              "required": false
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Backup Status",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Status",
+              "required": false
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Compartment Name",
+              "required": false
+            }
+          ],
+          "provider-id": "log-analytics",
+          "provider-name": "Log Analytics",
+          "provider-version": "3.0.0",
+          "screen-image": "",
+          "type": "WIDGET_SHOW_IN_DASHBOARD",
+          "ui-config": {
+            "enableWidgetInApp": true,
+            "queryString": "'Log Group' = 'XCOMPARTMENTDASHBOARD-BACKUP-EVENTS' and 'Log Source' = 'events Streaming' and 'Event Type' in ('com.oraclecloud.databaseservice.automaticbackupdatabase.end', 'com.oraclecloud.databaseservice.backupdatabase.end', 'com.oraclecloud.databaseservice.automaticbackupautonomousdatabase.end', 'com.oraclecloud.databaseservice.autonomous.database.backup.end', 'com.oraclecloud.databaseservice.autonomous.container.database.backup.end') and Status in ('ACTIVE', 'SUCCEEDED', 'SUCCESS', 'COMPLETED', 'AVAILABLE') | stats latest(Time) as 'Last Successful Backup', distinctcount('Resource ID') as 'Successful Backups' by 'Database Name', 'Compartment Name' | sort -'Last Successful Backup'",
+            "scopeFilters": {
+              "Entity": {
+                "flags": {
+                  "IncludeDependents": true,
+                  "ScopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                },
+                "type": "Entity",
+                "values": []
+              },
+              "LogGroup": {
+                "flags": {
+                  "IncludeSubCompartments": false
+                },
+                "type": "LogGroup",
+                "values": [
+                  {
+                    "label": "XCOMPARTMENTDASHBOARD",
+                    "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  }
+                ]
+              },
+              "LogSet": {
+                "flags": {},
+                "type": "LogSet",
+                "values": []
+              },
+              "MetricCompartment": {
+                "flags": {},
+                "type": "MetricCompartment",
+                "values": []
+              },
+              "Region": {
+                "flags": {},
+                "type": "Region",
+                "values": [
+                  {
+                    "label": "Germany Central (Frankfurt)",
+                    "value": "example-region"
+                  }
+                ]
+              },
+              "ResourceCompartment": {
+                "flags": {
+                  "IncludeSubCompartments": true
+                },
+                "type": "ResourceCompartment",
+                "values": [
+                  {
+                    "label": "example-tenancy (root)",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "Tenant": {
+                "flags": {},
+                "type": "Tenant",
+                "values": [
+                  {
+                    "label": "example-tenancy",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "basicModeLogGroupCompartments": [],
+              "filters": [
+                {
+                  "flags": {
+                    "includeSubCompartments": false
+                  },
+                  "type": "LogGroup",
+                  "values": [
+                    {
+                      "label": "XCOMPARTMENTDASHBOARD",
+                      "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeSubCompartments": true
+                  },
+                  "type": "ResourceCompartment",
+                  "values": [
+                    {
+                      "label": "example-tenancy (root)",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeDependents": true,
+                    "scopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  },
+                  "type": "Entity",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "MetricCompartment",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "LogSet",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "Region",
+                  "values": [
+                    {
+                      "label": "Germany Central (Frankfurt)",
+                      "value": "example-region"
+                    }
+                  ]
+                },
+                {
+                  "flags": {},
+                  "type": "Tenant",
+                  "values": [
+                    {
+                      "label": "example-tenancy",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                }
+              ],
+              "isGlobal": false,
+              "loggingQueryFilters": []
+            },
+            "showTitle": true,
+            "timeSelection": {
+              "timePeriod": "l14day"
+            },
+            "unifiedMode": "enterprise",
+            "visualizationOptions": {
+              "customVizOpt": {
+                "primaryFieldDname": "Original Log Content",
+                "primaryFieldIname": "mbody"
+              }
+            },
+            "visualizationType": "summary_table",
+            "vizType": "lxSavedSearchWidgetType"
+          },
+          "widget-template": "visualizations/chartWidgetTemplate.html",
+          "widget-v-m": "jet-modules/dashboards/widgets/lxSavedSearchWidget"
+        },
+        {
+          "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+          "data-config": [],
+          "defined-tags": {},
+          "description": "Daily completed operations grouped by the lifecycle status reported in the completion event.",
+          "display-name": "Backup completion status",
+          "drilldown-config": [],
+          "features-config": {
+            "crossService": {
+              "shared": true
+            }
+          },
+          "freeform-tags": {},
+          "id": "bd0b4f7f8bfe8ada323a2e80c18a4a9c37c262e6edc0967e1c6ecef18f4e6a09",
+          "is-oob-saved-search": false,
+          "metadata-version": "2.0",
+          "nls": {},
+          "parameters-config": [
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-4a"
+              ],
+              "displayName": "Log Group Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-4a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-log-group-compartment",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-2a"
+              ],
+              "displayName": "Entity",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-2a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-entity",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-3a"
+              ],
+              "displayName": "Log Set",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-3a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "$(window.logSetNotEnabled)",
+              "name": "log-analytics-log-set",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-region-filter"
+              ],
+              "displayName": "Region",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-region-filter"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-region",
+              "required": false,
+              "valueFormat": {
+                "type": "array"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-5a"
+              ],
+              "displayName": "Tenant",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-5a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "{{plugin.isTenantFilterDisabled()}}",
+              "name": "log-analytics-tenant",
+              "required": false,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "displayName": "$(bundle.globalSavedSearch.TIME)",
+              "hidden": true,
+              "name": "time",
+              "required": true
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "DB",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Database Name",
+              "required": false
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Backup Status",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Status",
+              "required": false
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Compartment Name",
+              "required": false
+            }
+          ],
+          "provider-id": "log-analytics",
+          "provider-name": "Log Analytics",
+          "provider-version": "3.0.0",
+          "screen-image": "",
+          "type": "WIDGET_SHOW_IN_DASHBOARD",
+          "ui-config": {
+            "enableWidgetInApp": true,
+            "queryString": "'Log Group' = 'XCOMPARTMENTDASHBOARD-BACKUP-EVENTS' and 'Log Source' = 'events Streaming' and 'Event Type' in ('com.oraclecloud.databaseservice.automaticbackupdatabase.end', 'com.oraclecloud.databaseservice.backupdatabase.end', 'com.oraclecloud.databaseservice.automaticbackupautonomousdatabase.end', 'com.oraclecloud.databaseservice.autonomous.database.backup.end', 'com.oraclecloud.databaseservice.autonomous.container.database.backup.end') | timestats span=1day distinctcount('Resource ID') as 'Backups Completed' by Status",
+            "scopeFilters": {
+              "Entity": {
+                "flags": {
+                  "IncludeDependents": true,
+                  "ScopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                },
+                "type": "Entity",
+                "values": []
+              },
+              "LogGroup": {
+                "flags": {
+                  "IncludeSubCompartments": false
+                },
+                "type": "LogGroup",
+                "values": [
+                  {
+                    "label": "XCOMPARTMENTDASHBOARD",
+                    "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  }
+                ]
+              },
+              "LogSet": {
+                "flags": {},
+                "type": "LogSet",
+                "values": []
+              },
+              "MetricCompartment": {
+                "flags": {},
+                "type": "MetricCompartment",
+                "values": []
+              },
+              "Region": {
+                "flags": {},
+                "type": "Region",
+                "values": [
+                  {
+                    "label": "Germany Central (Frankfurt)",
+                    "value": "example-region"
+                  }
+                ]
+              },
+              "ResourceCompartment": {
+                "flags": {
+                  "IncludeSubCompartments": true
+                },
+                "type": "ResourceCompartment",
+                "values": [
+                  {
+                    "label": "example-tenancy (root)",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "Tenant": {
+                "flags": {},
+                "type": "Tenant",
+                "values": [
+                  {
+                    "label": "example-tenancy",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "basicModeLogGroupCompartments": [],
+              "filters": [
+                {
+                  "flags": {
+                    "includeSubCompartments": false
+                  },
+                  "type": "LogGroup",
+                  "values": [
+                    {
+                      "label": "XCOMPARTMENTDASHBOARD",
+                      "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeSubCompartments": true
+                  },
+                  "type": "ResourceCompartment",
+                  "values": [
+                    {
+                      "label": "example-tenancy (root)",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeDependents": true,
+                    "scopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  },
+                  "type": "Entity",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "MetricCompartment",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "LogSet",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "Region",
+                  "values": [
+                    {
+                      "label": "Germany Central (Frankfurt)",
+                      "value": "example-region"
+                    }
+                  ]
+                },
+                {
+                  "flags": {},
+                  "type": "Tenant",
+                  "values": [
+                    {
+                      "label": "example-tenancy",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                }
+              ],
+              "isGlobal": false,
+              "loggingQueryFilters": []
+            },
+            "showTitle": true,
+            "timeSelection": {
+              "timePeriod": "l14day"
+            },
+            "unifiedMode": "enterprise",
+            "visualizationOptions": {
+              "customVizOpt": {
+                "primaryFieldDname": "Original Log Content",
+                "primaryFieldIname": "mbody"
+              }
+            },
+            "visualizationType": "line",
+            "vizType": "lxSavedSearchWidgetType"
+          },
+          "widget-template": "visualizations/chartWidgetTemplate.html",
+          "widget-v-m": "jet-modules/dashboards/widgets/lxSavedSearchWidget"
+        }
+      ],
+      "screen-image": "",
+      "tiles": [
+        {
+          "column": 0,
+          "data-config": [],
+          "description": null,
+          "display-name": "Backup starts per day",
+          "drilldown-config": [],
+          "height": 3,
+          "nls": {},
+          "parameters-map": {
+            "Compartment Name": "$(dashboard.params.backup-compartment)",
+            "Database Name": "$(dashboard.params.backup-db)",
+            "Status": "$(dashboard.params.backup-status)",
+            "log-analytics-entity": "$(dashboard.params.log-analytics-entity-filter)",
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "log-analytics-log-set": "$(dashboard.params.log-analytics-logset-filter)",
+            "time": "$(dashboard.params.time)"
+          },
+          "row": 0,
+          "saved-search-id": "3edd03248cc75464bcfb17f9a376840b856073e5a9a19b059e670e0c144954af",
+          "state": "DEFAULT",
+          "ui-config": {},
+          "width": 6
+        },
+        {
+          "column": 6,
+          "data-config": [],
+          "description": null,
+          "display-name": "Backup completion status",
+          "drilldown-config": [],
+          "height": 3,
+          "nls": {},
+          "parameters-map": {
+            "Compartment Name": "$(dashboard.params.backup-compartment)",
+            "Database Name": "$(dashboard.params.backup-db)",
+            "Status": "$(dashboard.params.backup-status)",
+            "log-analytics-entity": "$(dashboard.params.log-analytics-entity-filter)",
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "log-analytics-log-set": "$(dashboard.params.log-analytics-logset-filter)",
+            "time": "$(dashboard.params.time)"
+          },
+          "row": 0,
+          "saved-search-id": "bd0b4f7f8bfe8ada323a2e80c18a4a9c37c262e6edc0967e1c6ecef18f4e6a09",
+          "state": "DEFAULT",
+          "ui-config": {},
+          "width": 6
+        },
+        {
+          "column": 0,
+          "data-config": [],
+          "description": null,
+          "display-name": "Last successful backup by database",
+          "drilldown-config": [],
+          "height": 3,
+          "nls": {},
+          "parameters-map": {
+            "Compartment Name": "$(dashboard.params.backup-compartment)",
+            "Database Name": "$(dashboard.params.backup-db)",
+            "Status": "$(dashboard.params.backup-status)",
+            "log-analytics-entity": "$(dashboard.params.log-analytics-entity-filter)",
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "log-analytics-log-set": "$(dashboard.params.log-analytics-logset-filter)",
+            "time": "$(dashboard.params.time)"
+          },
+          "row": 3,
+          "saved-search-id": "5d6f3ddf7d381b7e298b3a83526e19ab0ae0c19e225e90f22fc2d5db74b886f6",
+          "state": "DEFAULT",
+          "ui-config": {},
+          "width": 6
+        },
+        {
+          "column": 0,
+          "data-config": [],
+          "description": null,
+          "display-name": "Recent backup events",
+          "drilldown-config": [],
+          "height": 4,
+          "nls": {},
+          "parameters-map": {
+            "Compartment Name": "$(dashboard.params.backup-compartment)",
+            "Database Name": "$(dashboard.params.backup-db)",
+            "Status": "$(dashboard.params.backup-status)",
+            "log-analytics-entity": "$(dashboard.params.log-analytics-entity-filter)",
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "log-analytics-log-set": "$(dashboard.params.log-analytics-logset-filter)",
+            "time": "$(dashboard.params.time)"
+          },
+          "row": 6,
+          "saved-search-id": "2e5c0adf79a83f487cd29bc660f4a595cad835b4da7a98443532f05830a9623e",
+          "state": "DEFAULT",
+          "ui-config": {},
+          "width": 12
+        },
+        {
+          "column": 0,
+          "data-config": [],
+          "description": null,
+          "display-name": "Failed and canceled backups",
+          "drilldown-config": [],
+          "height": 3,
+          "nls": {},
+          "parameters-map": {
+            "Compartment Name": "$(dashboard.params.backup-compartment)",
+            "Database Name": "$(dashboard.params.backup-db)",
+            "Status": "$(dashboard.params.backup-status)",
+            "log-analytics-entity": "$(dashboard.params.log-analytics-entity-filter)",
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "log-analytics-log-set": "$(dashboard.params.log-analytics-logset-filter)",
+            "time": "$(dashboard.params.time)"
+          },
+          "row": 10,
+          "saved-search-id": "80110ac595082bb75c5ad54eb947c668a17a23314d8819da6b8d8e0bf40e1ed9",
+          "state": "DEFAULT",
+          "ui-config": {},
+          "width": 12
+        },
+        {
+          "column": 6,
+          "data-config": [],
+          "description": null,
+          "display-name": "Completed backups by database and type",
+          "drilldown-config": [],
+          "height": 3,
+          "nls": {},
+          "parameters-map": {
+            "Compartment Name": "$(dashboard.params.backup-compartment)",
+            "Database Name": "$(dashboard.params.backup-db)",
+            "Status": "$(dashboard.params.backup-status)",
+            "log-analytics-entity": "$(dashboard.params.log-analytics-entity-filter)",
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "log-analytics-log-set": "$(dashboard.params.log-analytics-logset-filter)",
+            "time": "$(dashboard.params.time)"
+          },
+          "row": 3,
+          "saved-search-id": "90757740bc064ceb6aaf81e939bcdc722281c36f9489a8ca5725c55ac46df56e",
+          "state": "DEFAULT",
+          "ui-config": {},
+          "width": 6
+        }
+      ],
+      "type": "normal",
+      "ui-config": {
+        "isFilteringEnabled": true,
+        "isRefreshEnabled": true,
+        "isTimeRangeEnabled": true
+      }
+    }
+  ]
+}

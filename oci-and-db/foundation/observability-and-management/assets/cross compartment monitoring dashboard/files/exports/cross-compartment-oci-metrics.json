@@ -1,0 +1,2578 @@
+{
+  "dashboards": [
+    {
+      "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+      "dashboard-id": "515965913fe467939329d80fb5d113961801e22ff197ce2827604b3098504659",
+      "data-config": [],
+      "defined-tags": {},
+      "description": "Key OCI Monitoring metrics from metric-compartment-1, metric-compartment-2, metric-compartment-3, metric-compartment-4, and metric-compartment-5. Filter by the source compartment carried by each metric record.",
+      "display-name": "Cross-compartment OCI Metrics",
+      "drilldown-config": [],
+      "features-config": {
+        "crossService": {
+          "shared": false
+        }
+      },
+      "freeform-tags": {},
+      "is-favorite": false,
+      "is-oob-dashboard": false,
+      "is-show-description": true,
+      "is-show-in-home": false,
+      "metadata-version": "2.0",
+      "nls": {},
+      "parameters-config": [
+        {
+          "displayName": "$(bundle.globalSavedSearch.TIME)",
+          "name": "time",
+          "src": "$(context.time)"
+        },
+        {
+          "displayName": "Log Group Compartment",
+          "localStorageKey": "log-analytics-loggroup-filter",
+          "name": "log-analytics-loggroup-filter",
+          "parametersMap": {
+            "isStoreInLocalStorage": true,
+            "value": {
+              "flags": {
+                "IncludeSubCompartments": false
+              },
+              "type": "LogGroup",
+              "values": [
+                {
+                  "label": "XCOMPARTMENTDASHBOARD",
+                  "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                }
+              ]
+            }
+          },
+          "savedSearchId": "OOBSS-management-dashboard-filter-4a",
+          "state": "DEFAULT",
+          "uiConfig": {
+            "defaultWidth": 4,
+            "filterName": "log-analytics-loggroup-filter",
+            "internalKey": "OOBSS-management-dashboard-filter-4a",
+            "minWidth": 2,
+            "vizFilterType": "lxLogGroupDashFilterType"
+          }
+        },
+        {
+          "displayName": "Entity",
+          "localStorageKey": "log-analytics-entity-filter",
+          "name": "log-analytics-entity-filter",
+          "parametersMap": {
+            "isStoreInLocalStorage": true
+          },
+          "savedSearchId": "OOBSS-management-dashboard-filter-2a",
+          "state": "DEFAULT",
+          "uiConfig": {
+            "defaultWidth": 6,
+            "filterName": "log-analytics-entity-filter",
+            "internalKey": "OOBSS-management-dashboard-filter-2a",
+            "minWidth": 4,
+            "vizFilterType": "lxEntityDashFilterType"
+          }
+        },
+        {
+          "displayName": "Log Set",
+          "localStorageKey": "log-analytics-logset-filter",
+          "name": "log-analytics-logset-filter",
+          "parametersMap": {
+            "isStoreInLocalStorage": true
+          },
+          "savedSearchId": "OOBSS-management-dashboard-filter-3a",
+          "state": "DEFAULT",
+          "uiConfig": {
+            "defaultWidth": 4,
+            "filterName": "log-analytics-logset-filter",
+            "hidden": "$(window.logSetNotEnabled)",
+            "internalKey": "OOBSS-management-dashboard-filter-3a",
+            "minWidth": 2,
+            "vizFilterType": "lxLogSetDashFilterType"
+          }
+        },
+        {
+          "displayName": "Source compartment",
+          "localStorageKey": "xcompartmentdashboard-source-compartment",
+          "name": "source-compartment",
+          "parametersMap": {
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "logFieldName": "Compartment ID",
+            "time": "$(dashboard.params.time)"
+          },
+          "savedSearchId": "OOBSS-management-dashboard-filter-xlog",
+          "state": "DEFAULT",
+          "uiConfig": {
+            "defaultWidth": 4,
+            "filterName": "log-analytics-log-field-filter",
+            "internalKey": "OOBSS-management-dashboard-filter-xlog",
+            "minWidth": 2,
+            "parameterFieldName": "Compartment ID",
+            "vizFilterType": "lxLogFieldFilterType"
+          }
+        }
+      ],
+      "provider-id": "log-analytics",
+      "provider-name": "Log Analytics",
+      "provider-version": "3.0.0",
+      "saved-searches": [
+        {
+          "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+          "data-config": [],
+          "defined-tags": {},
+          "description": "Five-minute series from XCOMPARTMENTDASHBOARD Metrics Stream grouped by source compartment.",
+          "display-name": "Metric records by compartment",
+          "drilldown-config": [],
+          "features-config": {
+            "crossService": {
+              "shared": true
+            }
+          },
+          "freeform-tags": {},
+          "id": "b9bb135a33cf7bac93021091cbfacc9254a790f701ca0effb77cfe2eafbd7161",
+          "is-oob-saved-search": false,
+          "metadata-version": "2.0",
+          "nls": {},
+          "parameters-config": [
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-4a"
+              ],
+              "displayName": "Log Group Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-4a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-log-group-compartment",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-2a"
+              ],
+              "displayName": "Entity",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-2a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-entity",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-3a"
+              ],
+              "displayName": "Log Set",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-3a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "$(window.logSetNotEnabled)",
+              "name": "log-analytics-log-set",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-region-filter"
+              ],
+              "displayName": "Region",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-region-filter"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-region",
+              "required": false,
+              "valueFormat": {
+                "type": "array"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-5a"
+              ],
+              "displayName": "Tenant",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-5a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "{{plugin.isTenantFilterDisabled()}}",
+              "name": "log-analytics-tenant",
+              "required": false,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "displayName": "$(bundle.globalSavedSearch.TIME)",
+              "hidden": true,
+              "name": "time",
+              "required": true
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Source compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Compartment ID",
+              "required": false
+            }
+          ],
+          "provider-id": "log-analytics",
+          "provider-name": "Log Analytics",
+          "provider-version": "3.0.0",
+          "screen-image": " ",
+          "type": "WIDGET_SHOW_IN_DASHBOARD",
+          "ui-config": {
+            "enableWidgetInApp": true,
+            "queryString": "'Log Group' = 'XCOMPARTMENTDASHBOARD-METRICS' and 'Log Source' = 'XCOMPARTMENTDASHBOARD Metrics Stream' and 'Compartment ID' in ('f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1') | eval 'Source Compartment' = if('Compartment ID' = 'f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', 'metric-compartment-1', if('Compartment ID' = '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', 'metric-compartment-2', if('Compartment ID' = '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'metric-compartment-3', if('Compartment ID' = 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', 'metric-compartment-4', if('Compartment ID' = '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1', 'metric-compartment-5', 'Other'))))) | timestats span=5min count as 'Metric Records' by 'Source Compartment'",
+            "scopeFilters": {
+              "Entity": {
+                "flags": {
+                  "IncludeDependents": true,
+                  "ScopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                },
+                "type": "Entity",
+                "values": []
+              },
+              "LogGroup": {
+                "flags": {
+                  "IncludeSubCompartments": false
+                },
+                "type": "LogGroup",
+                "values": [
+                  {
+                    "label": "XCOMPARTMENTDASHBOARD",
+                    "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  }
+                ]
+              },
+              "LogSet": {
+                "flags": {},
+                "type": "LogSet",
+                "values": []
+              },
+              "MetricCompartment": {
+                "flags": {},
+                "type": "MetricCompartment",
+                "values": []
+              },
+              "Region": {
+                "flags": {},
+                "type": "Region",
+                "values": [
+                  {
+                    "label": "Germany Central (Frankfurt)",
+                    "value": "example-region"
+                  }
+                ]
+              },
+              "ResourceCompartment": {
+                "flags": {
+                  "IncludeSubCompartments": true
+                },
+                "type": "ResourceCompartment",
+                "values": [
+                  {
+                    "label": "example-tenancy (root)",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "Tenant": {
+                "flags": {},
+                "type": "Tenant",
+                "values": [
+                  {
+                    "label": "example-tenancy",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "basicModeLogGroupCompartments": [],
+              "filters": [
+                {
+                  "flags": {
+                    "includeSubCompartments": false
+                  },
+                  "type": "LogGroup",
+                  "values": [
+                    {
+                      "label": "XCOMPARTMENTDASHBOARD",
+                      "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeSubCompartments": true
+                  },
+                  "type": "ResourceCompartment",
+                  "values": [
+                    {
+                      "label": "example-tenancy (root)",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeDependents": true,
+                    "scopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  },
+                  "type": "Entity",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "MetricCompartment",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "LogSet",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "Region",
+                  "values": [
+                    {
+                      "label": "Germany Central (Frankfurt)",
+                      "value": "example-region"
+                    }
+                  ]
+                },
+                {
+                  "flags": {},
+                  "type": "Tenant",
+                  "values": [
+                    {
+                      "label": "example-tenancy",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                }
+              ],
+              "isGlobal": false,
+              "loggingQueryFilters": []
+            },
+            "showTitle": true,
+            "timeSelection": {
+              "timePeriod": "l60min"
+            },
+            "unifiedMode": "enterprise",
+            "visualizationOptions": {
+              "customVizOpt": {
+                "primaryFieldDname": "Original Log Content",
+                "primaryFieldIname": "mbody"
+              }
+            },
+            "visualizationType": "line",
+            "vizType": "lxSavedSearchWidgetType"
+          },
+          "widget-template": "visualizations/chartWidgetTemplate.html",
+          "widget-v-m": "jet-modules/dashboards/widgets/lxSavedSearchWidget"
+        },
+        {
+          "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+          "data-config": [],
+          "defined-tags": {},
+          "description": "Five-minute series from XCOMPARTMENTDASHBOARD Metrics Stream grouped by source compartment.",
+          "display-name": "Compute CPU utilization",
+          "drilldown-config": [],
+          "features-config": {
+            "crossService": {
+              "shared": true
+            }
+          },
+          "freeform-tags": {},
+          "id": "30dd0f434686bbd1c9da08cf84b6c95ad41a07eca10fd9ea5b954726e89513c3",
+          "is-oob-saved-search": false,
+          "metadata-version": "2.0",
+          "nls": {},
+          "parameters-config": [
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-4a"
+              ],
+              "displayName": "Log Group Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-4a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-log-group-compartment",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-2a"
+              ],
+              "displayName": "Entity",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-2a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-entity",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-3a"
+              ],
+              "displayName": "Log Set",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-3a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "$(window.logSetNotEnabled)",
+              "name": "log-analytics-log-set",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-region-filter"
+              ],
+              "displayName": "Region",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-region-filter"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-region",
+              "required": false,
+              "valueFormat": {
+                "type": "array"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-5a"
+              ],
+              "displayName": "Tenant",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-5a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "{{plugin.isTenantFilterDisabled()}}",
+              "name": "log-analytics-tenant",
+              "required": false,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "displayName": "$(bundle.globalSavedSearch.TIME)",
+              "hidden": true,
+              "name": "time",
+              "required": true
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Source compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Compartment ID",
+              "required": false
+            }
+          ],
+          "provider-id": "log-analytics",
+          "provider-name": "Log Analytics",
+          "provider-version": "3.0.0",
+          "screen-image": " ",
+          "type": "WIDGET_SHOW_IN_DASHBOARD",
+          "ui-config": {
+            "enableWidgetInApp": true,
+            "queryString": "'Log Group' = 'XCOMPARTMENTDASHBOARD-METRICS' and 'Log Source' = 'XCOMPARTMENTDASHBOARD Metrics Stream' and 'Compartment ID' in ('f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1') and Namespace = 'oci_computeagent' and 'Metric Name' = 'cpuutilization' | eval 'Source Compartment' = if('Compartment ID' = 'f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', 'metric-compartment-1', if('Compartment ID' = '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', 'metric-compartment-2', if('Compartment ID' = '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'metric-compartment-3', if('Compartment ID' = 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', 'metric-compartment-4', if('Compartment ID' = '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1', 'metric-compartment-5', 'Other'))))) | timestats span=5min avg('B Metric Values') as 'Average CPU (%)' by 'Source Compartment'",
+            "scopeFilters": {
+              "Entity": {
+                "flags": {
+                  "IncludeDependents": true,
+                  "ScopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                },
+                "type": "Entity",
+                "values": []
+              },
+              "LogGroup": {
+                "flags": {
+                  "IncludeSubCompartments": false
+                },
+                "type": "LogGroup",
+                "values": [
+                  {
+                    "label": "XCOMPARTMENTDASHBOARD",
+                    "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  }
+                ]
+              },
+              "LogSet": {
+                "flags": {},
+                "type": "LogSet",
+                "values": []
+              },
+              "MetricCompartment": {
+                "flags": {},
+                "type": "MetricCompartment",
+                "values": []
+              },
+              "Region": {
+                "flags": {},
+                "type": "Region",
+                "values": [
+                  {
+                    "label": "Germany Central (Frankfurt)",
+                    "value": "example-region"
+                  }
+                ]
+              },
+              "ResourceCompartment": {
+                "flags": {
+                  "IncludeSubCompartments": true
+                },
+                "type": "ResourceCompartment",
+                "values": [
+                  {
+                    "label": "example-tenancy (root)",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "Tenant": {
+                "flags": {},
+                "type": "Tenant",
+                "values": [
+                  {
+                    "label": "example-tenancy",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "basicModeLogGroupCompartments": [],
+              "filters": [
+                {
+                  "flags": {
+                    "includeSubCompartments": false
+                  },
+                  "type": "LogGroup",
+                  "values": [
+                    {
+                      "label": "XCOMPARTMENTDASHBOARD",
+                      "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeSubCompartments": true
+                  },
+                  "type": "ResourceCompartment",
+                  "values": [
+                    {
+                      "label": "example-tenancy (root)",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeDependents": true,
+                    "scopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  },
+                  "type": "Entity",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "MetricCompartment",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "LogSet",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "Region",
+                  "values": [
+                    {
+                      "label": "Germany Central (Frankfurt)",
+                      "value": "example-region"
+                    }
+                  ]
+                },
+                {
+                  "flags": {},
+                  "type": "Tenant",
+                  "values": [
+                    {
+                      "label": "example-tenancy",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                }
+              ],
+              "isGlobal": false,
+              "loggingQueryFilters": []
+            },
+            "showTitle": true,
+            "timeSelection": {
+              "timePeriod": "l60min"
+            },
+            "unifiedMode": "enterprise",
+            "visualizationOptions": {
+              "customVizOpt": {
+                "primaryFieldDname": "Original Log Content",
+                "primaryFieldIname": "mbody"
+              }
+            },
+            "visualizationType": "line",
+            "vizType": "lxSavedSearchWidgetType"
+          },
+          "widget-template": "visualizations/chartWidgetTemplate.html",
+          "widget-v-m": "jet-modules/dashboards/widgets/lxSavedSearchWidget"
+        },
+        {
+          "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+          "data-config": [],
+          "defined-tags": {},
+          "description": "Five-minute series from XCOMPARTMENTDASHBOARD Metrics Stream grouped by source compartment.",
+          "display-name": "WebLogic JMS pending messages",
+          "drilldown-config": [],
+          "features-config": {
+            "crossService": {
+              "shared": true
+            }
+          },
+          "freeform-tags": {},
+          "id": "c485052fb515adce07af1165502d312e9bf7224a66b350230fc48d3fa5a011b3",
+          "is-oob-saved-search": false,
+          "metadata-version": "2.0",
+          "nls": {},
+          "parameters-config": [
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-4a"
+              ],
+              "displayName": "Log Group Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-4a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-log-group-compartment",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-2a"
+              ],
+              "displayName": "Entity",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-2a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-entity",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-3a"
+              ],
+              "displayName": "Log Set",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-3a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "$(window.logSetNotEnabled)",
+              "name": "log-analytics-log-set",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-region-filter"
+              ],
+              "displayName": "Region",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-region-filter"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-region",
+              "required": false,
+              "valueFormat": {
+                "type": "array"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-5a"
+              ],
+              "displayName": "Tenant",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-5a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "{{plugin.isTenantFilterDisabled()}}",
+              "name": "log-analytics-tenant",
+              "required": false,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "displayName": "$(bundle.globalSavedSearch.TIME)",
+              "hidden": true,
+              "name": "time",
+              "required": true
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Source compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Compartment ID",
+              "required": false
+            }
+          ],
+          "provider-id": "log-analytics",
+          "provider-name": "Log Analytics",
+          "provider-version": "3.0.0",
+          "screen-image": " ",
+          "type": "WIDGET_SHOW_IN_DASHBOARD",
+          "ui-config": {
+            "enableWidgetInApp": true,
+            "queryString": "'Log Group' = 'XCOMPARTMENTDASHBOARD-METRICS' and 'Log Source' = 'XCOMPARTMENTDASHBOARD Metrics Stream' and 'Compartment ID' in ('f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1') and Namespace = 'oracle_apm_monitoring' and 'Metric Name' = 'weblogicjmsdestinationsmessagespendingcount' | eval 'Source Compartment' = if('Compartment ID' = 'f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', 'metric-compartment-1', if('Compartment ID' = '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', 'metric-compartment-2', if('Compartment ID' = '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'metric-compartment-3', if('Compartment ID' = 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', 'metric-compartment-4', if('Compartment ID' = '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1', 'metric-compartment-5', 'Other'))))) | timestats span=5min max('B Metric Values') as 'Peak Pending per Destination' by 'Source Compartment'",
+            "scopeFilters": {
+              "Entity": {
+                "flags": {
+                  "IncludeDependents": true,
+                  "ScopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                },
+                "type": "Entity",
+                "values": []
+              },
+              "LogGroup": {
+                "flags": {
+                  "IncludeSubCompartments": false
+                },
+                "type": "LogGroup",
+                "values": [
+                  {
+                    "label": "XCOMPARTMENTDASHBOARD",
+                    "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  }
+                ]
+              },
+              "LogSet": {
+                "flags": {},
+                "type": "LogSet",
+                "values": []
+              },
+              "MetricCompartment": {
+                "flags": {},
+                "type": "MetricCompartment",
+                "values": []
+              },
+              "Region": {
+                "flags": {},
+                "type": "Region",
+                "values": [
+                  {
+                    "label": "Germany Central (Frankfurt)",
+                    "value": "example-region"
+                  }
+                ]
+              },
+              "ResourceCompartment": {
+                "flags": {
+                  "IncludeSubCompartments": true
+                },
+                "type": "ResourceCompartment",
+                "values": [
+                  {
+                    "label": "example-tenancy (root)",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "Tenant": {
+                "flags": {},
+                "type": "Tenant",
+                "values": [
+                  {
+                    "label": "example-tenancy",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "basicModeLogGroupCompartments": [],
+              "filters": [
+                {
+                  "flags": {
+                    "includeSubCompartments": false
+                  },
+                  "type": "LogGroup",
+                  "values": [
+                    {
+                      "label": "XCOMPARTMENTDASHBOARD",
+                      "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeSubCompartments": true
+                  },
+                  "type": "ResourceCompartment",
+                  "values": [
+                    {
+                      "label": "example-tenancy (root)",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeDependents": true,
+                    "scopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  },
+                  "type": "Entity",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "MetricCompartment",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "LogSet",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "Region",
+                  "values": [
+                    {
+                      "label": "Germany Central (Frankfurt)",
+                      "value": "example-region"
+                    }
+                  ]
+                },
+                {
+                  "flags": {},
+                  "type": "Tenant",
+                  "values": [
+                    {
+                      "label": "example-tenancy",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                }
+              ],
+              "isGlobal": false,
+              "loggingQueryFilters": []
+            },
+            "showTitle": true,
+            "timeSelection": {
+              "timePeriod": "l60min"
+            },
+            "unifiedMode": "enterprise",
+            "visualizationOptions": {
+              "customVizOpt": {
+                "primaryFieldDname": "Original Log Content",
+                "primaryFieldIname": "mbody"
+              }
+            },
+            "visualizationType": "line",
+            "vizType": "lxSavedSearchWidgetType"
+          },
+          "widget-template": "visualizations/chartWidgetTemplate.html",
+          "widget-v-m": "jet-modules/dashboards/widgets/lxSavedSearchWidget"
+        },
+        {
+          "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+          "data-config": [],
+          "defined-tags": {},
+          "description": "Five-minute series from XCOMPARTMENTDASHBOARD Metrics Stream grouped by source compartment.",
+          "display-name": "Database cluster filesystem utilization",
+          "drilldown-config": [],
+          "features-config": {
+            "crossService": {
+              "shared": true
+            }
+          },
+          "freeform-tags": {},
+          "id": "cb487c78f08eff81dfdbd4bf987d38792f6ccf54c7b351c7fe32b8889dd9e73c",
+          "is-oob-saved-search": false,
+          "metadata-version": "2.0",
+          "nls": {},
+          "parameters-config": [
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-4a"
+              ],
+              "displayName": "Log Group Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-4a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-log-group-compartment",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-2a"
+              ],
+              "displayName": "Entity",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-2a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-entity",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-3a"
+              ],
+              "displayName": "Log Set",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-3a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "$(window.logSetNotEnabled)",
+              "name": "log-analytics-log-set",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-region-filter"
+              ],
+              "displayName": "Region",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-region-filter"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-region",
+              "required": false,
+              "valueFormat": {
+                "type": "array"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-5a"
+              ],
+              "displayName": "Tenant",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-5a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "{{plugin.isTenantFilterDisabled()}}",
+              "name": "log-analytics-tenant",
+              "required": false,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "displayName": "$(bundle.globalSavedSearch.TIME)",
+              "hidden": true,
+              "name": "time",
+              "required": true
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Source compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Compartment ID",
+              "required": false
+            }
+          ],
+          "provider-id": "log-analytics",
+          "provider-name": "Log Analytics",
+          "provider-version": "3.0.0",
+          "screen-image": " ",
+          "type": "WIDGET_SHOW_IN_DASHBOARD",
+          "ui-config": {
+            "enableWidgetInApp": true,
+            "queryString": "'Log Group' = 'XCOMPARTMENTDASHBOARD-METRICS' and 'Log Source' = 'XCOMPARTMENTDASHBOARD Metrics Stream' and 'Compartment ID' in ('f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1') and Namespace = 'oci_database_cluster' and 'Metric Name' = 'filesystemutilization' | eval 'Source Compartment' = if('Compartment ID' = 'f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', 'metric-compartment-1', if('Compartment ID' = '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', 'metric-compartment-2', if('Compartment ID' = '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'metric-compartment-3', if('Compartment ID' = 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', 'metric-compartment-4', if('Compartment ID' = '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1', 'metric-compartment-5', 'Other'))))) | timestats span=5min max('B Metric Values') as 'Peak Filesystem (%)' by 'Source Compartment'",
+            "scopeFilters": {
+              "Entity": {
+                "flags": {
+                  "IncludeDependents": true,
+                  "ScopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                },
+                "type": "Entity",
+                "values": []
+              },
+              "LogGroup": {
+                "flags": {
+                  "IncludeSubCompartments": false
+                },
+                "type": "LogGroup",
+                "values": [
+                  {
+                    "label": "XCOMPARTMENTDASHBOARD",
+                    "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  }
+                ]
+              },
+              "LogSet": {
+                "flags": {},
+                "type": "LogSet",
+                "values": []
+              },
+              "MetricCompartment": {
+                "flags": {},
+                "type": "MetricCompartment",
+                "values": []
+              },
+              "Region": {
+                "flags": {},
+                "type": "Region",
+                "values": [
+                  {
+                    "label": "Germany Central (Frankfurt)",
+                    "value": "example-region"
+                  }
+                ]
+              },
+              "ResourceCompartment": {
+                "flags": {
+                  "IncludeSubCompartments": true
+                },
+                "type": "ResourceCompartment",
+                "values": [
+                  {
+                    "label": "example-tenancy (root)",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "Tenant": {
+                "flags": {},
+                "type": "Tenant",
+                "values": [
+                  {
+                    "label": "example-tenancy",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "basicModeLogGroupCompartments": [],
+              "filters": [
+                {
+                  "flags": {
+                    "includeSubCompartments": false
+                  },
+                  "type": "LogGroup",
+                  "values": [
+                    {
+                      "label": "XCOMPARTMENTDASHBOARD",
+                      "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeSubCompartments": true
+                  },
+                  "type": "ResourceCompartment",
+                  "values": [
+                    {
+                      "label": "example-tenancy (root)",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeDependents": true,
+                    "scopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  },
+                  "type": "Entity",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "MetricCompartment",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "LogSet",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "Region",
+                  "values": [
+                    {
+                      "label": "Germany Central (Frankfurt)",
+                      "value": "example-region"
+                    }
+                  ]
+                },
+                {
+                  "flags": {},
+                  "type": "Tenant",
+                  "values": [
+                    {
+                      "label": "example-tenancy",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                }
+              ],
+              "isGlobal": false,
+              "loggingQueryFilters": []
+            },
+            "showTitle": true,
+            "timeSelection": {
+              "timePeriod": "l60min"
+            },
+            "unifiedMode": "enterprise",
+            "visualizationOptions": {
+              "customVizOpt": {
+                "primaryFieldDname": "Original Log Content",
+                "primaryFieldIname": "mbody"
+              }
+            },
+            "visualizationType": "line",
+            "vizType": "lxSavedSearchWidgetType"
+          },
+          "widget-template": "visualizations/chartWidgetTemplate.html",
+          "widget-v-m": "jet-modules/dashboards/widgets/lxSavedSearchWidget"
+        },
+        {
+          "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+          "data-config": [],
+          "defined-tags": {},
+          "description": "Five-minute series from XCOMPARTMENTDASHBOARD Metrics Stream grouped by source compartment.",
+          "display-name": "VCN ingress drops",
+          "drilldown-config": [],
+          "features-config": {
+            "crossService": {
+              "shared": true
+            }
+          },
+          "freeform-tags": {},
+          "id": "4fa7e735f92de0430f244755f32ee0f1a47ee74c55d0131bfff3d81bf6321070",
+          "is-oob-saved-search": false,
+          "metadata-version": "2.0",
+          "nls": {},
+          "parameters-config": [
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-4a"
+              ],
+              "displayName": "Log Group Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-4a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-log-group-compartment",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-2a"
+              ],
+              "displayName": "Entity",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-2a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-entity",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-3a"
+              ],
+              "displayName": "Log Set",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-3a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "$(window.logSetNotEnabled)",
+              "name": "log-analytics-log-set",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-region-filter"
+              ],
+              "displayName": "Region",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-region-filter"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-region",
+              "required": false,
+              "valueFormat": {
+                "type": "array"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-5a"
+              ],
+              "displayName": "Tenant",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-5a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "{{plugin.isTenantFilterDisabled()}}",
+              "name": "log-analytics-tenant",
+              "required": false,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "displayName": "$(bundle.globalSavedSearch.TIME)",
+              "hidden": true,
+              "name": "time",
+              "required": true
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Source compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Compartment ID",
+              "required": false
+            }
+          ],
+          "provider-id": "log-analytics",
+          "provider-name": "Log Analytics",
+          "provider-version": "3.0.0",
+          "screen-image": " ",
+          "type": "WIDGET_SHOW_IN_DASHBOARD",
+          "ui-config": {
+            "enableWidgetInApp": true,
+            "queryString": "'Log Group' = 'XCOMPARTMENTDASHBOARD-METRICS' and 'Log Source' = 'XCOMPARTMENTDASHBOARD Metrics Stream' and 'Compartment ID' in ('f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1') and Namespace = 'oci_vcn' and 'Metric Name' = 'vnicingressdropssecuritylist' | eval 'Source Compartment' = if('Compartment ID' = 'f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', 'metric-compartment-1', if('Compartment ID' = '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', 'metric-compartment-2', if('Compartment ID' = '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'metric-compartment-3', if('Compartment ID' = 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', 'metric-compartment-4', if('Compartment ID' = '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1', 'metric-compartment-5', 'Other'))))) | timestats span=5min sum('B Metric Values') as 'Packets Dropped' by 'Source Compartment'",
+            "scopeFilters": {
+              "Entity": {
+                "flags": {
+                  "IncludeDependents": true,
+                  "ScopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                },
+                "type": "Entity",
+                "values": []
+              },
+              "LogGroup": {
+                "flags": {
+                  "IncludeSubCompartments": false
+                },
+                "type": "LogGroup",
+                "values": [
+                  {
+                    "label": "XCOMPARTMENTDASHBOARD",
+                    "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  }
+                ]
+              },
+              "LogSet": {
+                "flags": {},
+                "type": "LogSet",
+                "values": []
+              },
+              "MetricCompartment": {
+                "flags": {},
+                "type": "MetricCompartment",
+                "values": []
+              },
+              "Region": {
+                "flags": {},
+                "type": "Region",
+                "values": [
+                  {
+                    "label": "Germany Central (Frankfurt)",
+                    "value": "example-region"
+                  }
+                ]
+              },
+              "ResourceCompartment": {
+                "flags": {
+                  "IncludeSubCompartments": true
+                },
+                "type": "ResourceCompartment",
+                "values": [
+                  {
+                    "label": "example-tenancy (root)",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "Tenant": {
+                "flags": {},
+                "type": "Tenant",
+                "values": [
+                  {
+                    "label": "example-tenancy",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "basicModeLogGroupCompartments": [],
+              "filters": [
+                {
+                  "flags": {
+                    "includeSubCompartments": false
+                  },
+                  "type": "LogGroup",
+                  "values": [
+                    {
+                      "label": "XCOMPARTMENTDASHBOARD",
+                      "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeSubCompartments": true
+                  },
+                  "type": "ResourceCompartment",
+                  "values": [
+                    {
+                      "label": "example-tenancy (root)",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeDependents": true,
+                    "scopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  },
+                  "type": "Entity",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "MetricCompartment",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "LogSet",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "Region",
+                  "values": [
+                    {
+                      "label": "Germany Central (Frankfurt)",
+                      "value": "example-region"
+                    }
+                  ]
+                },
+                {
+                  "flags": {},
+                  "type": "Tenant",
+                  "values": [
+                    {
+                      "label": "example-tenancy",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                }
+              ],
+              "isGlobal": false,
+              "loggingQueryFilters": []
+            },
+            "showTitle": true,
+            "timeSelection": {
+              "timePeriod": "l60min"
+            },
+            "unifiedMode": "enterprise",
+            "visualizationOptions": {
+              "customVizOpt": {
+                "primaryFieldDname": "Original Log Content",
+                "primaryFieldIname": "mbody"
+              }
+            },
+            "visualizationType": "line",
+            "vizType": "lxSavedSearchWidgetType"
+          },
+          "widget-template": "visualizations/chartWidgetTemplate.html",
+          "widget-v-m": "jet-modules/dashboards/widgets/lxSavedSearchWidget"
+        },
+        {
+          "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+          "data-config": [],
+          "defined-tags": {},
+          "description": "Five-minute series from XCOMPARTMENTDASHBOARD Metrics Stream grouped by source compartment.",
+          "display-name": "Compute memory utilization",
+          "drilldown-config": [],
+          "features-config": {
+            "crossService": {
+              "shared": true
+            }
+          },
+          "freeform-tags": {},
+          "id": "fc6d98d4f9dbcffea960c6952d4ad70f49c673f8a530d92f34f2117209adc08b",
+          "is-oob-saved-search": false,
+          "metadata-version": "2.0",
+          "nls": {},
+          "parameters-config": [
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-4a"
+              ],
+              "displayName": "Log Group Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-4a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-log-group-compartment",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-2a"
+              ],
+              "displayName": "Entity",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-2a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-entity",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-3a"
+              ],
+              "displayName": "Log Set",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-3a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "$(window.logSetNotEnabled)",
+              "name": "log-analytics-log-set",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-region-filter"
+              ],
+              "displayName": "Region",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-region-filter"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-region",
+              "required": false,
+              "valueFormat": {
+                "type": "array"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-5a"
+              ],
+              "displayName": "Tenant",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-5a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "{{plugin.isTenantFilterDisabled()}}",
+              "name": "log-analytics-tenant",
+              "required": false,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "displayName": "$(bundle.globalSavedSearch.TIME)",
+              "hidden": true,
+              "name": "time",
+              "required": true
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Source compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Compartment ID",
+              "required": false
+            }
+          ],
+          "provider-id": "log-analytics",
+          "provider-name": "Log Analytics",
+          "provider-version": "3.0.0",
+          "screen-image": " ",
+          "type": "WIDGET_SHOW_IN_DASHBOARD",
+          "ui-config": {
+            "enableWidgetInApp": true,
+            "queryString": "'Log Group' = 'XCOMPARTMENTDASHBOARD-METRICS' and 'Log Source' = 'XCOMPARTMENTDASHBOARD Metrics Stream' and 'Compartment ID' in ('f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1') and Namespace = 'oci_computeagent' and 'Metric Name' = 'memoryutilization' | eval 'Source Compartment' = if('Compartment ID' = 'f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', 'metric-compartment-1', if('Compartment ID' = '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', 'metric-compartment-2', if('Compartment ID' = '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'metric-compartment-3', if('Compartment ID' = 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', 'metric-compartment-4', if('Compartment ID' = '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1', 'metric-compartment-5', 'Other'))))) | timestats span=5min avg('B Metric Values') as 'Average Memory (%)' by 'Source Compartment'",
+            "scopeFilters": {
+              "Entity": {
+                "flags": {
+                  "IncludeDependents": true,
+                  "ScopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                },
+                "type": "Entity",
+                "values": []
+              },
+              "LogGroup": {
+                "flags": {
+                  "IncludeSubCompartments": false
+                },
+                "type": "LogGroup",
+                "values": [
+                  {
+                    "label": "XCOMPARTMENTDASHBOARD",
+                    "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  }
+                ]
+              },
+              "LogSet": {
+                "flags": {},
+                "type": "LogSet",
+                "values": []
+              },
+              "MetricCompartment": {
+                "flags": {},
+                "type": "MetricCompartment",
+                "values": []
+              },
+              "Region": {
+                "flags": {},
+                "type": "Region",
+                "values": [
+                  {
+                    "label": "Germany Central (Frankfurt)",
+                    "value": "example-region"
+                  }
+                ]
+              },
+              "ResourceCompartment": {
+                "flags": {
+                  "IncludeSubCompartments": true
+                },
+                "type": "ResourceCompartment",
+                "values": [
+                  {
+                    "label": "example-tenancy (root)",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "Tenant": {
+                "flags": {},
+                "type": "Tenant",
+                "values": [
+                  {
+                    "label": "example-tenancy",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "basicModeLogGroupCompartments": [],
+              "filters": [
+                {
+                  "flags": {
+                    "includeSubCompartments": false
+                  },
+                  "type": "LogGroup",
+                  "values": [
+                    {
+                      "label": "XCOMPARTMENTDASHBOARD",
+                      "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeSubCompartments": true
+                  },
+                  "type": "ResourceCompartment",
+                  "values": [
+                    {
+                      "label": "example-tenancy (root)",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeDependents": true,
+                    "scopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  },
+                  "type": "Entity",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "MetricCompartment",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "LogSet",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "Region",
+                  "values": [
+                    {
+                      "label": "Germany Central (Frankfurt)",
+                      "value": "example-region"
+                    }
+                  ]
+                },
+                {
+                  "flags": {},
+                  "type": "Tenant",
+                  "values": [
+                    {
+                      "label": "example-tenancy",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                }
+              ],
+              "isGlobal": false,
+              "loggingQueryFilters": []
+            },
+            "showTitle": true,
+            "timeSelection": {
+              "timePeriod": "l60min"
+            },
+            "unifiedMode": "enterprise",
+            "visualizationOptions": {
+              "customVizOpt": {
+                "primaryFieldDname": "Original Log Content",
+                "primaryFieldIname": "mbody"
+              }
+            },
+            "visualizationType": "line",
+            "vizType": "lxSavedSearchWidgetType"
+          },
+          "widget-template": "visualizations/chartWidgetTemplate.html",
+          "widget-v-m": "jet-modules/dashboards/widgets/lxSavedSearchWidget"
+        },
+        {
+          "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+          "data-config": [],
+          "defined-tags": {},
+          "description": "Five-minute series from XCOMPARTMENTDASHBOARD Metrics Stream grouped by source compartment.",
+          "display-name": "OKE etcd object count",
+          "drilldown-config": [],
+          "features-config": {
+            "crossService": {
+              "shared": true
+            }
+          },
+          "freeform-tags": {},
+          "id": "9b7c1c69b2e931e46c263570deaf52abf7c950ccc1a8d77a0c68614499c0b47b",
+          "is-oob-saved-search": false,
+          "metadata-version": "2.0",
+          "nls": {},
+          "parameters-config": [
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-4a"
+              ],
+              "displayName": "Log Group Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-4a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-log-group-compartment",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-2a"
+              ],
+              "displayName": "Entity",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-2a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-entity",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-3a"
+              ],
+              "displayName": "Log Set",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-3a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "$(window.logSetNotEnabled)",
+              "name": "log-analytics-log-set",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-region-filter"
+              ],
+              "displayName": "Region",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-region-filter"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-region",
+              "required": false,
+              "valueFormat": {
+                "type": "array"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-5a"
+              ],
+              "displayName": "Tenant",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-5a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "{{plugin.isTenantFilterDisabled()}}",
+              "name": "log-analytics-tenant",
+              "required": false,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "displayName": "$(bundle.globalSavedSearch.TIME)",
+              "hidden": true,
+              "name": "time",
+              "required": true
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Source compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Compartment ID",
+              "required": false
+            }
+          ],
+          "provider-id": "log-analytics",
+          "provider-name": "Log Analytics",
+          "provider-version": "3.0.0",
+          "screen-image": " ",
+          "type": "WIDGET_SHOW_IN_DASHBOARD",
+          "ui-config": {
+            "enableWidgetInApp": true,
+            "queryString": "'Log Group' = 'XCOMPARTMENTDASHBOARD-METRICS' and 'Log Source' = 'XCOMPARTMENTDASHBOARD Metrics Stream' and 'Compartment ID' in ('f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1') and Namespace = 'oci_oke' and 'Metric Name' = 'etcdobjectcount' | eval 'Source Compartment' = if('Compartment ID' = 'f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', 'metric-compartment-1', if('Compartment ID' = '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', 'metric-compartment-2', if('Compartment ID' = '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'metric-compartment-3', if('Compartment ID' = 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', 'metric-compartment-4', if('Compartment ID' = '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1', 'metric-compartment-5', 'Other'))))) | timestats span=5min max('B Metric Values') as 'Peak Object Count' by 'Source Compartment'",
+            "scopeFilters": {
+              "Entity": {
+                "flags": {
+                  "IncludeDependents": true,
+                  "ScopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                },
+                "type": "Entity",
+                "values": []
+              },
+              "LogGroup": {
+                "flags": {
+                  "IncludeSubCompartments": false
+                },
+                "type": "LogGroup",
+                "values": [
+                  {
+                    "label": "XCOMPARTMENTDASHBOARD",
+                    "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  }
+                ]
+              },
+              "LogSet": {
+                "flags": {},
+                "type": "LogSet",
+                "values": []
+              },
+              "MetricCompartment": {
+                "flags": {},
+                "type": "MetricCompartment",
+                "values": []
+              },
+              "Region": {
+                "flags": {},
+                "type": "Region",
+                "values": [
+                  {
+                    "label": "Germany Central (Frankfurt)",
+                    "value": "example-region"
+                  }
+                ]
+              },
+              "ResourceCompartment": {
+                "flags": {
+                  "IncludeSubCompartments": true
+                },
+                "type": "ResourceCompartment",
+                "values": [
+                  {
+                    "label": "example-tenancy (root)",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "Tenant": {
+                "flags": {},
+                "type": "Tenant",
+                "values": [
+                  {
+                    "label": "example-tenancy",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "basicModeLogGroupCompartments": [],
+              "filters": [
+                {
+                  "flags": {
+                    "includeSubCompartments": false
+                  },
+                  "type": "LogGroup",
+                  "values": [
+                    {
+                      "label": "XCOMPARTMENTDASHBOARD",
+                      "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeSubCompartments": true
+                  },
+                  "type": "ResourceCompartment",
+                  "values": [
+                    {
+                      "label": "example-tenancy (root)",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeDependents": true,
+                    "scopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  },
+                  "type": "Entity",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "MetricCompartment",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "LogSet",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "Region",
+                  "values": [
+                    {
+                      "label": "Germany Central (Frankfurt)",
+                      "value": "example-region"
+                    }
+                  ]
+                },
+                {
+                  "flags": {},
+                  "type": "Tenant",
+                  "values": [
+                    {
+                      "label": "example-tenancy",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                }
+              ],
+              "isGlobal": false,
+              "loggingQueryFilters": []
+            },
+            "showTitle": true,
+            "timeSelection": {
+              "timePeriod": "l60min"
+            },
+            "unifiedMode": "enterprise",
+            "visualizationOptions": {
+              "customVizOpt": {
+                "primaryFieldDname": "Original Log Content",
+                "primaryFieldIname": "mbody"
+              }
+            },
+            "visualizationType": "line",
+            "vizType": "lxSavedSearchWidgetType"
+          },
+          "widget-template": "visualizations/chartWidgetTemplate.html",
+          "widget-v-m": "jet-modules/dashboards/widgets/lxSavedSearchWidget"
+        },
+        {
+          "compartment-id": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869",
+          "data-config": [],
+          "defined-tags": {},
+          "description": "Five-minute series from XCOMPARTMENTDASHBOARD Metrics Stream grouped by source compartment.",
+          "display-name": "Connector Hub source errors",
+          "drilldown-config": [],
+          "features-config": {
+            "crossService": {
+              "shared": true
+            }
+          },
+          "freeform-tags": {},
+          "id": "efbf2d68dc2f61101c1b20b2b05257376a19770ca4143dd1f0c9b9c4795760e9",
+          "is-oob-saved-search": false,
+          "metadata-version": "2.0",
+          "nls": {},
+          "parameters-config": [
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-4a"
+              ],
+              "displayName": "Log Group Compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-4a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-log-group-compartment",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-2a"
+              ],
+              "displayName": "Entity",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-2a"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-entity",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-3a"
+              ],
+              "displayName": "Log Set",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-3a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "$(window.logSetNotEnabled)",
+              "name": "log-analytics-log-set",
+              "required": true,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-region-filter"
+              ],
+              "displayName": "Region",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-region-filter"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "log-analytics-region",
+              "required": false,
+              "valueFormat": {
+                "type": "array"
+              }
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-5a"
+              ],
+              "displayName": "Tenant",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-5a"
+                },
+                "inputType": "savedSearch"
+              },
+              "hidden": "{{plugin.isTenantFilterDisabled()}}",
+              "name": "log-analytics-tenant",
+              "required": false,
+              "valueFormat": {
+                "type": "object"
+              }
+            },
+            {
+              "displayName": "$(bundle.globalSavedSearch.TIME)",
+              "hidden": true,
+              "name": "time",
+              "required": true
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "defaultFilterIds": [
+                "OOBSS-management-dashboard-filter-xlog"
+              ],
+              "displayName": "Source compartment",
+              "editUi": {
+                "filterTile": {
+                  "filterId": "OOBSS-management-dashboard-filter-xlog"
+                },
+                "inputType": "savedSearch"
+              },
+              "name": "Compartment ID",
+              "required": false
+            }
+          ],
+          "provider-id": "log-analytics",
+          "provider-name": "Log Analytics",
+          "provider-version": "3.0.0",
+          "screen-image": " ",
+          "type": "WIDGET_SHOW_IN_DASHBOARD",
+          "ui-config": {
+            "enableWidgetInApp": true,
+            "queryString": "'Log Group' = 'XCOMPARTMENTDASHBOARD-METRICS' and 'Log Source' = 'XCOMPARTMENTDASHBOARD Metrics Stream' and 'Compartment ID' in ('f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1') and Namespace = 'oci_service_connector_hub' and 'Metric Name' = 'errorsatsource' | eval 'Source Compartment' = if('Compartment ID' = 'f60ee8fe1f8174d2b3284983908d1b32474b478b41e2da50c1ddde0244a3747e', 'metric-compartment-1', if('Compartment ID' = '51c7b469059b0af20ca88634e90bf74755c4152aaa32af8ecb911d47a1be3a9f', 'metric-compartment-2', if('Compartment ID' = '9a471c37848c22f7a83f1e8638c7e297ed817f5de7b12902dd10b07146d509f4', 'metric-compartment-3', if('Compartment ID' = 'fd701aef756f6fca2d106a741f1c7a595ffa491febce777231e7ae6da61a8248', 'metric-compartment-4', if('Compartment ID' = '8edb709abfe30320ac541a5fb9b627b70092a57c600512e52970be8e2eb25de1', 'metric-compartment-5', 'Other'))))) | timestats span=5min sum('B Metric Values') as 'Source Errors' by 'Source Compartment'",
+            "scopeFilters": {
+              "Entity": {
+                "flags": {
+                  "IncludeDependents": true,
+                  "ScopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                },
+                "type": "Entity",
+                "values": []
+              },
+              "LogGroup": {
+                "flags": {
+                  "IncludeSubCompartments": false
+                },
+                "type": "LogGroup",
+                "values": [
+                  {
+                    "label": "XCOMPARTMENTDASHBOARD",
+                    "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  }
+                ]
+              },
+              "LogSet": {
+                "flags": {},
+                "type": "LogSet",
+                "values": []
+              },
+              "MetricCompartment": {
+                "flags": {},
+                "type": "MetricCompartment",
+                "values": []
+              },
+              "Region": {
+                "flags": {},
+                "type": "Region",
+                "values": [
+                  {
+                    "label": "Germany Central (Frankfurt)",
+                    "value": "example-region"
+                  }
+                ]
+              },
+              "ResourceCompartment": {
+                "flags": {
+                  "IncludeSubCompartments": true
+                },
+                "type": "ResourceCompartment",
+                "values": [
+                  {
+                    "label": "example-tenancy (root)",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "Tenant": {
+                "flags": {},
+                "type": "Tenant",
+                "values": [
+                  {
+                    "label": "example-tenancy",
+                    "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                  }
+                ]
+              },
+              "basicModeLogGroupCompartments": [],
+              "filters": [
+                {
+                  "flags": {
+                    "includeSubCompartments": false
+                  },
+                  "type": "LogGroup",
+                  "values": [
+                    {
+                      "label": "XCOMPARTMENTDASHBOARD",
+                      "value": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeSubCompartments": true
+                  },
+                  "type": "ResourceCompartment",
+                  "values": [
+                    {
+                      "label": "example-tenancy (root)",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                },
+                {
+                  "flags": {
+                    "includeDependents": true,
+                    "scopeCompartmentId": "2f2e12ad214b7a636bea30b063b7939083b71d8fc108195720cb81d4049ee869"
+                  },
+                  "type": "Entity",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "MetricCompartment",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "LogSet",
+                  "values": []
+                },
+                {
+                  "flags": {},
+                  "type": "Region",
+                  "values": [
+                    {
+                      "label": "Germany Central (Frankfurt)",
+                      "value": "example-region"
+                    }
+                  ]
+                },
+                {
+                  "flags": {},
+                  "type": "Tenant",
+                  "values": [
+                    {
+                      "label": "example-tenancy",
+                      "value": "a15dca842e55944a6cbf2cff3292b8fa65c30d02cc0c1f5e440ad18252d476db"
+                    }
+                  ]
+                }
+              ],
+              "isGlobal": false,
+              "loggingQueryFilters": []
+            },
+            "showTitle": true,
+            "timeSelection": {
+              "timePeriod": "l60min"
+            },
+            "unifiedMode": "enterprise",
+            "visualizationOptions": {
+              "customVizOpt": {
+                "primaryFieldDname": "Original Log Content",
+                "primaryFieldIname": "mbody"
+              }
+            },
+            "visualizationType": "line",
+            "vizType": "lxSavedSearchWidgetType"
+          },
+          "widget-template": "visualizations/chartWidgetTemplate.html",
+          "widget-v-m": "jet-modules/dashboards/widgets/lxSavedSearchWidget"
+        }
+      ],
+      "screen-image": "",
+      "tiles": [
+        {
+          "column": 0,
+          "data-config": [],
+          "description": null,
+          "display-name": "Metric records by compartment",
+          "drilldown-config": [],
+          "height": 3,
+          "nls": {},
+          "parameters-map": {
+            "Compartment ID": "$(dashboard.params.source-compartment)",
+            "log-analytics-entity": "$(dashboard.params.log-analytics-entity-filter)",
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "log-analytics-log-set": "$(dashboard.params.log-analytics-logset-filter)",
+            "time": "$(dashboard.params.time)"
+          },
+          "row": 0,
+          "saved-search-id": "b9bb135a33cf7bac93021091cbfacc9254a790f701ca0effb77cfe2eafbd7161",
+          "state": "DEFAULT",
+          "ui-config": {},
+          "width": 6
+        },
+        {
+          "column": 6,
+          "data-config": [],
+          "description": null,
+          "display-name": "Compute CPU utilization",
+          "drilldown-config": [],
+          "height": 3,
+          "nls": {},
+          "parameters-map": {
+            "Compartment ID": "$(dashboard.params.source-compartment)",
+            "log-analytics-entity": "$(dashboard.params.log-analytics-entity-filter)",
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "log-analytics-log-set": "$(dashboard.params.log-analytics-logset-filter)",
+            "time": "$(dashboard.params.time)"
+          },
+          "row": 0,
+          "saved-search-id": "30dd0f434686bbd1c9da08cf84b6c95ad41a07eca10fd9ea5b954726e89513c3",
+          "state": "DEFAULT",
+          "ui-config": {},
+          "width": 6
+        },
+        {
+          "column": 0,
+          "data-config": [],
+          "description": null,
+          "display-name": "Compute memory utilization",
+          "drilldown-config": [],
+          "height": 3,
+          "nls": {},
+          "parameters-map": {
+            "Compartment ID": "$(dashboard.params.source-compartment)",
+            "log-analytics-entity": "$(dashboard.params.log-analytics-entity-filter)",
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "log-analytics-log-set": "$(dashboard.params.log-analytics-logset-filter)",
+            "time": "$(dashboard.params.time)"
+          },
+          "row": 3,
+          "saved-search-id": "fc6d98d4f9dbcffea960c6952d4ad70f49c673f8a530d92f34f2117209adc08b",
+          "state": "DEFAULT",
+          "ui-config": {},
+          "width": 6
+        },
+        {
+          "column": 6,
+          "data-config": [],
+          "description": null,
+          "display-name": "Database cluster filesystem utilization",
+          "drilldown-config": [],
+          "height": 3,
+          "nls": {},
+          "parameters-map": {
+            "Compartment ID": "$(dashboard.params.source-compartment)",
+            "log-analytics-entity": "$(dashboard.params.log-analytics-entity-filter)",
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "log-analytics-log-set": "$(dashboard.params.log-analytics-logset-filter)",
+            "time": "$(dashboard.params.time)"
+          },
+          "row": 3,
+          "saved-search-id": "cb487c78f08eff81dfdbd4bf987d38792f6ccf54c7b351c7fe32b8889dd9e73c",
+          "state": "DEFAULT",
+          "ui-config": {},
+          "width": 6
+        },
+        {
+          "column": 0,
+          "data-config": [],
+          "description": null,
+          "display-name": "VCN ingress drops",
+          "drilldown-config": [],
+          "height": 3,
+          "nls": {},
+          "parameters-map": {
+            "Compartment ID": "$(dashboard.params.source-compartment)",
+            "log-analytics-entity": "$(dashboard.params.log-analytics-entity-filter)",
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "log-analytics-log-set": "$(dashboard.params.log-analytics-logset-filter)",
+            "time": "$(dashboard.params.time)"
+          },
+          "row": 6,
+          "saved-search-id": "4fa7e735f92de0430f244755f32ee0f1a47ee74c55d0131bfff3d81bf6321070",
+          "state": "DEFAULT",
+          "ui-config": {},
+          "width": 6
+        },
+        {
+          "column": 6,
+          "data-config": [],
+          "description": null,
+          "display-name": "OKE etcd object count",
+          "drilldown-config": [],
+          "height": 3,
+          "nls": {},
+          "parameters-map": {
+            "Compartment ID": "$(dashboard.params.source-compartment)",
+            "log-analytics-entity": "$(dashboard.params.log-analytics-entity-filter)",
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "log-analytics-log-set": "$(dashboard.params.log-analytics-logset-filter)",
+            "time": "$(dashboard.params.time)"
+          },
+          "row": 6,
+          "saved-search-id": "9b7c1c69b2e931e46c263570deaf52abf7c950ccc1a8d77a0c68614499c0b47b",
+          "state": "DEFAULT",
+          "ui-config": {},
+          "width": 6
+        },
+        {
+          "column": 0,
+          "data-config": [],
+          "description": null,
+          "display-name": "WebLogic JMS pending messages",
+          "drilldown-config": [],
+          "height": 3,
+          "nls": {},
+          "parameters-map": {
+            "Compartment ID": "$(dashboard.params.source-compartment)",
+            "log-analytics-entity": "$(dashboard.params.log-analytics-entity-filter)",
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "log-analytics-log-set": "$(dashboard.params.log-analytics-logset-filter)",
+            "time": "$(dashboard.params.time)"
+          },
+          "row": 9,
+          "saved-search-id": "c485052fb515adce07af1165502d312e9bf7224a66b350230fc48d3fa5a011b3",
+          "state": "DEFAULT",
+          "ui-config": {},
+          "width": 6
+        },
+        {
+          "column": 6,
+          "data-config": [],
+          "description": null,
+          "display-name": "Connector Hub source errors",
+          "drilldown-config": [],
+          "height": 3,
+          "nls": {},
+          "parameters-map": {
+            "Compartment ID": "$(dashboard.params.source-compartment)",
+            "log-analytics-entity": "$(dashboard.params.log-analytics-entity-filter)",
+            "log-analytics-log-group-compartment": "$(dashboard.params.log-analytics-loggroup-filter)",
+            "log-analytics-log-set": "$(dashboard.params.log-analytics-logset-filter)",
+            "time": "$(dashboard.params.time)"
+          },
+          "row": 9,
+          "saved-search-id": "efbf2d68dc2f61101c1b20b2b05257376a19770ca4143dd1f0c9b9c4795760e9",
+          "state": "DEFAULT",
+          "ui-config": {},
+          "width": 6
+        }
+      ],
+      "type": "normal",
+      "ui-config": {
+        "isFilteringEnabled": true,
+        "isRefreshEnabled": true,
+        "isTimeRangeEnabled": true
+      }
+    }
+  ]
+}
