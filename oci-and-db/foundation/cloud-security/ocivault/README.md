@@ -11,13 +11,12 @@ Reviewed: 20.10.2026
   
  
 # Team Publications
- 
+## Blogs
 - [Import your key into OCI Vault](https://blogs.oracle.com/coretec/post/import-your-own-key-in-oci-vault-with-cloud-console-ui)
-   - This is a blog showcasing the process of importing your key into the OCI Vault
 - [Strengthen key sovereignty on OCI with Fortanix DSM and External Key Management](https://blogs.oracle.com/cloud-infrastructure/strengthen-key-sovereignty)
-   - This blog is describing how customers can achieve key sovereignty thanks to our integration with an external key manager system like Fortanix
+ 
+## Tutorial
 - [Tutorial to implement Fortanix DSM and OCI EKMS integration](https://docs.oracle.com/en/learn/oci-hyok-fortanix/)
-   - This is a step by step guide to implement integration between OCI EKMS and Fortanix DSM, to use encryption keys from Fortanix DSM to encrypt data at rest in OCI services.
  
 # Useful Links
  
