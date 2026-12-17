@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 180" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="canvas" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".62" stop-color="#fbfaf7"/>
+      <stop offset="1" stop-color="#f1e7df"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d85d4b"/>
+      <stop offset="1" stop-color="#9f3426"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>
+  <rect width="1600" height="180" fill="url(#canvas)"/>
+  <circle cx="1410" cy="10" r="126" fill="#ead8ca" opacity=".62"/>
+  <circle cx="1574" cy="150" r="166" fill="#f4d9d2" opacity=".56"/>
+  <path d="M1175 203c82-116 178-177 311-203-38 101-119 171-311 203Z" fill="url(#coral)" opacity=".14"/>
+  <path d="M1282 193c73-82 161-124 276-127-50 82-135 125-276 127Z" fill="#c74634" opacity=".12"/>
+  <path d="M1247 190c74-82 145-134 236-174" fill="none" stroke="#7b3b32" stroke-width="3" stroke-linecap="round" opacity=".16"/>
+  <path d="M1366 172c55-59 110-94 181-115" fill="none" stroke="#7b3b32" stroke-width="2" stroke-linecap="round" opacity=".12"/>
+  <g fill="#fff" opacity=".48" filter="url(#soft)">
+    <circle cx="1350" cy="42" r="11"/><circle cx="1485" cy="114" r="18"/><circle cx="1560" cy="35" r="8"/>
+  </g>
+</svg>
