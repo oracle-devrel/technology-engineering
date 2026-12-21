@@ -348,7 +348,7 @@ The following diagram shows a high-level architecture for disaster recovery to O
 
 ![High-level disaster recovery to OCVS with SRM](images/SRMDRtoOCVS.png)
 
-### Lincesing
+### Licensing
 
 Site Recovery Manager is now bundled as part of VCF and can not be purchased separately
 Packaging Update. As of November 2, 2026, VMware Site Recovery Manager (SRM)—formerly VMware Live Site Recovery (VLSR)—is no longer sold standalone. The disaster recovery capabilities that were part of SRM/VLSR are now included in VMware Cloud Foundation (VCF) and VMware vSphere Foundation (VVF). All existing active VCF and VVF subscription customers are entitled to SRM. 
