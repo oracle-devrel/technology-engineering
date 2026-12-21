@@ -583,7 +583,6 @@ The architecture diagram shows the overall HCX migration architecture.
 The following features are commonly associated with HCX migration designs. Confirm availability against the customer's VMware license entitlements and the supported HCX version before implementation.
 
 -   Migration
--   Disaster Recovery, subject to lifecycle and support considerations
 -   Network Extension
 
 ##### Migration Options with VMware HCX
@@ -591,8 +590,6 @@ The following features are commonly associated with HCX migration designs. Confi
 **vMotion** - Allows live migration of a virtual machine from the source environment to Oracle Cloud VMware Solution. Depending on HCX license entitlement and version, this may be a serial migration and may not allow parallel live migration of multiple virtual machines. Confirm HCX capabilities and licensing before selecting this method.
 
 **Bulk Migration** - Enables parallel migration of multiple virtual machines. The virtual machines incur downtime equivalent to the restart of the virtual machine on Oracle Cloud VMware Solution. The source virtual machine is preserved and powered off at the source. When there are no changes at the source, HCX powers on the target virtual machine and shuts down the source. The failover operation is orchestrated by HCX.
-
-**Disaster Recovery** - Uses similar replication technology to bulk migration and supports replication with configurable RPOs, controlled failover, reprotection, and failback operations. According to Broadcom HCX release notes, HCX Disaster Recovery has been deprecated and is planned for removal in a future release. It should not be selected as the strategic disaster recovery platform for new enterprise designs unless the customer has explicitly accepted the lifecycle and support implications. For enterprise disaster recovery and business continuity, evaluate VMware Site Recovery Manager as part of the [VMware Live Recovery](https://www.vmware.com/products/cloud-infrastructure/advanced-services/live-recovery) portfolio, or third-party solutions such as Zerto, RackWare, and Veeam.
 
 ##### Network Extension
 
@@ -621,15 +618,13 @@ Sample sizing of the OCVS environment is depicted in the table below.
 -   This is a mixed environment between physical nodes and VMware virtual machines; oversubscription details are not relevant to the proposed sizing.
 -   We have considered a 1:2 core-to-vCPU ratio, which provides strong performance for converted physical workloads and VMware workloads.
 -   Oracle Cloud VMware Solution compute offers flexible DenseIO and Standard Shapes for sizing current capacity requirements.
--   It is recommended to start with a 4-node cluster and add servers on demand as needed.
 -   Block Storage with Oracle Cloud VMware Solution DenseIO allows storage to scale without adding server capacity.
 -   Oracle Cloud VMware Solution deployments with Standard Shapes use Block Storage as the primary storage option.
 
 **BoQ Notes:**
 
 1.  New Oracle Cloud VMware Solution capacity must use the BYOL model. Existing eligible VMware VCF subscription entitlements must be validated with Broadcom or an authorized VMware partner, registered in Oracle Cloud VMware Solution License Management, allocated to the target OCI region, and selected during SDDC provisioning, workload cluster creation, or ESXi host scale-out.
-2.  Long-term license-included Oracle Cloud VMware Solution SKUs, including monthly, 1-year, and 3-year license-included options, were discontinued effective March 22, 2026. New SDDCs could be deployed using the license-included model until March 21, 2026, and existing SDDCs could continue scaling out with hourly license-included hosts until May 20, 2026. After these dates, all new Oracle Cloud VMware Solution capacity must be provisioned using BYOL.
-3.  HCX, VMware Live Recovery, Site Recovery Manager, Veeam, Zerto, RackWare, and any other migration, disaster recovery, backup, or operations tooling must be licensed according to the customer's entitlement and vendor agreement. Do not assume any VMware component is included with Oracle Cloud VMware Solution unless validated during commercial and technical discovery.
+2.  HCX, VMware Live Recovery, Site Recovery Manager, Veeam, Zerto, RackWare, and any other migration, disaster recovery, backup, or operations tooling must be licensed according to the customer's entitlement and vendor agreement. Do not assume any VMware component is included with Oracle Cloud VMware Solution unless validated during commercial and technical discovery.
 
 | Part \# | Product Name                                     | Metric                                  | Quantity |
 |:--------|:-------------------------------------------------|:----------------------------------------|:---------|
