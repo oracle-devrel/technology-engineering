@@ -340,9 +340,6 @@ The following image illustrates the solution overview for VMware HCX implementat
 
 ![OCVS DR Architecture using HCX](images/HCXarchitecture.png)
 
-HCX Disaster Recovery uses VMware vSphere Replication technology to transfer virtual machine disk data. When protection is enabled for a virtual machine, the replication engine first performs a full synchronization of the virtual machine data to the target datastore. After the baseline synchronization completes, the system performs delta synchronizations, replicating only changed data blocks. Because HCX DR is deprecated, it should not be selected as the strategic disaster recovery platform for new enterprise designs unless the customer has explicitly accepted the lifecycle and support implications.
-
-Delta synchronization occurs according to the recovery point objective (RPO) configured for the virtual machine and creates a replication instance. The selectable RPO ranges from 5 minutes to 24 hours. For example, an RPO of 2 hours means the maximum tolerated data loss for that virtual machine is 2 hours.
 
 ##### Licensing
 
