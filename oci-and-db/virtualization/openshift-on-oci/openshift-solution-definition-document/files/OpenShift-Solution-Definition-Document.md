@@ -303,22 +303,22 @@ OCI provides complete automation for deploying OpenShift clusters using the Assi
 ### OpenShift Architecture in OCI
 
 Red Hat OpenShift Container Platform is a cloud-based Kubernetes container platform. Red Hat, in partnership with OCI, supports running cluster workloads on the OCI platform. Cluster infrastructure consists of several compute instances running Red Hat Enterprise Linux CoreOS (RHCOS), along with the networking, load balancing and routing required to move network traffic in and out of the cluster.
-Red Hat OpenShift 4.13 onwards and OpenShift 5 are supported to run in OCI. 
+OCI supports Red Hat OpenShift 4.13 and later, as well as OpenShift 5. 
 
-High Availability architecture for OpenShift running in OCI.
+High availability architecture for OpenShift on OCI.
 
 ![High Level OpenShift architecture](images/ocp-futurestatearchitecture.jpg)
 
 The architecture has the following components:
 
-- **Virtual Cloud Network:** Virtual cloud network (VCN) dedicated for OpenShift infra VMs/BMs. Traffic is routed to the VCN assigned to the cluster compute nodes. Within the VCN's public subnet, an external Load Balancer routes traffic to the control plane (master) nodes of the cluster, which sit within a private subnet. The external Load Balancer can be put also inside a private network, for enhanced isolation and security.
+- **Virtual Cloud Network:** A virtual cloud network (VCN) dedicated to OpenShift infrastructure on virtual machines and bare metal instances. Traffic is routed to the VCN assigned to the cluster compute nodes. Within the VCN's public subnet, an external Load Balancer routes traffic to the control plane (master) nodes of the cluster, which sit within a private subnet. The external load balancer can also be deployed in a private network, for greater isolation and security.
 - **Private Subnet:** For control plane and compute nodes.  
 - **Control Plane Nodes:** OpenShift control plane VMs/BMs in a private subnet. 
-- **Compute Nodes:** OpenShift Worker Nodes in private subnet
-- **OCI Load Balancers:** Internal and External for Apps and Ingress traffic load balancing.
-- **DNS Resolution:** Network traffic is resolved with OCI DNS. The DNS name resolution for OpenShift infrastructure components including the FQDN for Apps and Internal load balancer, load balancers, and compute nodes.
-- **Block Storage:** OCI Block storage used for boot volumes of the control plane and compute nodes. 
-- **CSI Operator for Block Storage:** Container Storage Interface (CSI) operator developed to support native integration of the OpenShift with OCI block storage to offer flexibility to create PersistentVolumes and PersistentVolumeClaims. 
+- **Compute Nodes:** OpenShift worker nodes in a private subnet
+- **OCI Load Balancers:** Internal and external load balancers distribute application and ingress traffic.
+- **DNS Resolution:** OCI DNS resolves fully qualified domain names (FQDNs) for OpenShift components, including applications, load balancers, and compute nodes.
+- **Block Storage:** OCI Block Storage provides boot volumes for control plane and compute nodes. 
+- **CSI Operator for Block Storage:** The Container Storage Interface (CSI) operator integrates OpenShift with OCI Block Storage and enables the creation of PersistentVolumes and PersistentVolumeClaims resources. 
 - **Cloud Controller Manager:** Cloud controller manager (CCM) offers OCI platform integration with OpenShift. 
 
 ### OpenShift Installation Options
