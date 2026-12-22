@@ -184,7 +184,7 @@ Below is the current high-level architecture of the customer's on-premises OpenS
 - Oracle Databases for containers
 - PosgreSQL  
 
-**Red Hat Subscriptions**
+**Red Hat Subscriptions:**
 
 - Red Hat OpenShift [Virtualization Engine | Kubernetes Engine | Container Platform | Platform Plus]
 
