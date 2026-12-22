@@ -357,12 +357,12 @@ The following links provides intended documentation to be used together with the
 
 ### OpenShift Storage Options 
 
-OCI storage can be seamlessly integrated with OpenShift clusters in two primary ways:
+There are two primary ways to integrate storage with OpenShift clusters on OCI:
 
-1.	OpenShift Data Foundation (ODF): Leverage OpenShift's software-defined storage solution to manage and provision storage within the cluster.
-2.	OCI Block Volumes: Utilize OCI block volumes directly through the OCI Container Storage Interface (CSI) driver, enabling efficient storage provisioning and management.
+1.	OpenShift Data Foundation (ODF): Manages and provisions software-defined storage for the cluster.
+2.	OCI Block Volumes: Can be provisioned and managed directly through the OCI Container Storage Interface (CSI) driver.
 
-To meet the solutioning requirements of the company everything, we will use the OpenShift Data Foundation either with local mode or external mode. 
+To meet the storage requirements of A Company Making Everything, we will deploy OpenShift Data Foundation in either local or external mode. 
 
 ## Solution Considerations
 
