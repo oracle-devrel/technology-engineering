@@ -311,22 +311,21 @@ High Availability architecture for OpenShift running in OCI.
 
 The architecture has the following components:
 
-- **Virtual Cloud Network :** Virtual cloud network (VCN) dedicated for OpenShift infra VMs/BMs. Traffic is routed to the VCN assigned to the cluster compute nodes. Within the VCN's public subnet, an external Load Balancer routes traffic to the control plane (master) nodes of the cluster, which sit within a private subnet. The external Load Balancer can be put also inside a private network, for enhanced isolation and security.
-- **Private Subnet :** For control plane and compute nodes.  
-- **Control Plane Nodes :** OpenShift control plane VMs/BMs in a private subnet. 
-- **Compute Nodes :** OpenShift Worker Nodes in private subnet
-- **OCI Load Balancers :** Internal and External for Apps and Ingress traffic load balancing.
-- **DNS Resolution :** Network traffic is resolved with OCI DNS. The DNS name resolution for OpenShift infrastructure components including the FQDN for Apps and Internal load balancer, load balancers, and compute nodes as follows:
-- **Block Storgae :** OCI Block storgae used for boot volumes of the control plane and compute nodes. 
-- **CSI Operator for Block Storgae :** Container Storage Interface (CSI) operator developed to support native integration of the OpenShift with OCI block storage to offer flexibility to create PersistentVolumes and PersistentVolumeClaims. 
-- **Cloud Control Manager :** Cloud control manager (CCM) offers OCI platform integration with OpenShift. 
+- **Virtual Cloud Network:** Virtual cloud network (VCN) dedicated for OpenShift infra VMs/BMs. Traffic is routed to the VCN assigned to the cluster compute nodes. Within the VCN's public subnet, an external Load Balancer routes traffic to the control plane (master) nodes of the cluster, which sit within a private subnet. The external Load Balancer can be put also inside a private network, for enhanced isolation and security.
+- **Private Subnet:** For control plane and compute nodes.  
+- **Control Plane Nodes:** OpenShift control plane VMs/BMs in a private subnet. 
+- **Compute Nodes:** OpenShift Worker Nodes in private subnet
+- **OCI Load Balancers:** Internal and External for Apps and Ingress traffic load balancing.
+- **DNS Resolution:** Network traffic is resolved with OCI DNS. The DNS name resolution for OpenShift infrastructure components including the FQDN for Apps and Internal load balancer, load balancers, and compute nodes.
+- **Block Storage:** OCI Block storage used for boot volumes of the control plane and compute nodes. 
+- **CSI Operator for Block Storage:** Container Storage Interface (CSI) operator developed to support native integration of the OpenShift with OCI block storage to offer flexibility to create PersistentVolumes and PersistentVolumeClaims. 
+- **Cloud Controller Manager:** Cloud controller manager (CCM) offers OCI platform integration with OpenShift. 
 
 ### OpenShift Installation Options
 
-Oracle offers an automated path for provisioning the cluster infrastructure that uses the Red Hat Assisted Installer. We recommend this method for most users.Oracle also supports the use of Red Hat's Agent-based Installer for users who want to set up the cluster manually or using other automation tools, or for those working in a disconnected environment.
-
+Oracle offers an automated path for provisioning the cluster infrastructure that uses the Red Hat Assisted Installer.
 Oracle recommends the Red Hat Assisted Installer for most users, as it provides an automated and streamlined solution for provisioning cluster infrastructure.
-For users who prefer a manual setup, need to use custom automation tools, or operate in disconnected environments, Oracle also supports the Agent-based Installer, offering greater flexibility to meet diverse deployment requirements. The following image provides the details on the installation options for OpenShift on OCI. 
+For users who prefer a manual setup, need to use custom automation tools, or operate in disconnected environments, Oracle also supports the Agent-based Installer, offering greater flexibility to meet diverse deployment requirements, while still supporting Terraform Scripts. The following image provides the details on the installation options for OpenShift on OCI. 
 
 ![OpenShift Installation Options in OCI](images/ocp-installationoptions.png)
 
@@ -340,11 +339,11 @@ The installation workflow follows these high-level steps:
 - Finalize Installation: Complete the cluster configuration and installation in the Red Hat Hybrid Cloud Console.
 
 **Agent-based Installer Method:**
-Red Hat's Agent-based Installer is ideal for advanced users seeking maximum flexibility. This method requires users to manually create OCI resources via the OCI Console or leverage their own automation tools, making it more time-intensive than the Assisted Installer.
+Red Hat's Agent-based Installer is ideal for advanced users seeking maximum flexibility. This method allows users to manually create OCI resources via the OCI Console or leverage Terraform Scripts or their own automation tools, making it time-intensive than the Assisted Installer in some scenarios.
 
 The Agent-based installation supports two approaches:
 - Connected Installation: Requires an active internet connection. DRCC customers choosing this option must ensure connectivity.
-- Disconnected (Air-Gapped) Installation: Designed for fully isolated environments without internet access, adhering to strict air-gap requirements.
+- Disconnected (Air-Gapped) Installation: Designed for fully isolated environments without internet access, adhering to strict air-gapped requirements.
 
 For a detailed overview of the workflow, refer to the image provided above.
 
@@ -352,11 +351,11 @@ Deploying an OpenShift Container Platform cluster on OCI combines actions perfor
 
 The following links provides intended documentation to be used together with the Red Hat documentation in the following locations:
 
-[OpenShift Assisted Installation](https://docs.redhat.com/documentation/openshift_container_platform/4.17/html/installing_on_oci/installing-oci-assisted-installer) 
-[OpenShift Agent-based Installation](https://docs.redhat.com/documentation/openshift_container_platform/4.17/html/installing_on_oci/installing-oci-agent-based-installer) 
+[OpenShift Assisted Installer](https://docs.redhat.com/it/documentation/openshift_container_platform/5.0/install-install_on_oracle_distributed_cloud_with_assisted_installer_intro_install_on_oracle_distributed_cloud_with_assisted_installer)
+[OpenShift Agent-based Installer](https://docs.redhat.com/it/documentation/openshift_container_platform/5.0/install-install_on_oracle_distributed_cloud_with_agent_based_installer_intro_install_on_oracle_distributed_cloud_with_agent_based_installer) 
 
 
-### OpenShift Sotrage Options 
+### OpenShift Storage Options 
 
 OCI storage can be seamlessly integrated with OpenShift clusters in two primary ways:
 
@@ -383,7 +382,7 @@ This section outlines the solution considerations for running OpenShift on OCI, 
 
 **Control Plane High Availability:** 
 
-- Three control plane and compute nodes are deployed to ensure redundancy and fault tolerance for the control plane and worker nodes.
+- Three control plane and three compute nodes are deployed to ensure redundancy and fault tolerance for the control plane and worker nodes.
 - Use of an external OCI load balancer to distribute API traffic across the control plane nodes.
 
 **Application Node High Availability:**
@@ -409,14 +408,14 @@ This section outlines the solution considerations for running OpenShift on OCI, 
 
 **Disaster Recovery:**
 
-- The Solution will configured to set up backup and recovery mechanisms for etcd, application data, and configuration.
-- The DR requirements can also be considered by deploying a disaster recovery (DR) setup using OCI regions for geographic redundancy.
+- The Solution will be configured to set up backup and recovery mechanisms for etcd, application data, and configuration.
+- The DR requirements can also be addressed by deploying a disaster recovery (DR) setup using OCI regions for geographic redundancy.
 
 #### OpenShift Monitoring requirement
 
 **Cluster Monitoring and Self-Healing:**
 
-- The customers can use monitoring and alerting using OpenShift’s Prometheus and Grafana stack or rely on any other third-party solution for OpenShift Monitoring. 
+- The customers can use monitoring and alerting using OpenShift’s Prometheus, Alertmanager, and Thanos stack, or rely on any other third-party solution for OpenShift Monitoring. 
 - The solution can be configured with automated failover and self-healing mechanisms for nodes and pods.
 
 ### Security
@@ -488,7 +487,7 @@ The architecture has the following components:
 
 - **FastConnect** - Oracle Cloud Infrastructure FastConnect provides an easy way to create a dedicated, private connection between your data center and Oracle Cloud Infrastructure. FastConnect provides higher-bandwidth options and a more reliable networking experience when compared with internet-based connections.
 
-- **OCI Load Balancers** - OCI Load Balancers manage traffic for OpenShift API servers and other control plane components. They distribute incoming API requests across the control plane nodes, ensuring high availability and failover support.OCI Load Balancers manage traffic for OpenShift API servers and other control plane components. They distribute incoming API requests across the control plane nodes, ensuring high availability and failover support.
+- **OCI Load Balancers** - OCI Load Balancers manage traffic for OpenShift API servers and other control plane components. They distribute incoming API requests across the control plane nodes, ensuring high availability and failover support. OCI Load Balancers manage traffic for OpenShift API servers and other control plane components. They distribute incoming API requests across the control plane nodes, ensuring high availability and failover support.
 
   - Public Load Balancers: Used for exposing services to the internet, allowing external users to access OpenShift applications securely.
   - Private Load Balancers: Used for internal traffic within the OCI environment, enabling secure communication between applications or internal services.
@@ -498,7 +497,7 @@ The architecture has the following components:
 
 ##### IPSec VPN
 
-The following diagram of a reference architecture shows how to set up a Virtual Private Network (VPN) to connect to a customer's on-premises network and VCN.
+The following diagram of a reference architecture shows how to set up a Virtual Private Network (VPN) to connect to a customer's on-premises network and to a VCN.
 
 ![IPSec VPN](images/vpn.png)
 
@@ -516,7 +515,7 @@ IPSec VPN architecture has the following components:
 
 -   **Static Routing** - When you create the VPN connection, you inform the existing networks on each side. Changes are not learned dynamically.
 
-IPSec VPN will be used to provide for the connection between A Company Making Everything" data center and Oracle OCI Public cloud region for standard day-to-day operational purposes. Based on the current information IPSec connection is already established.
+IPSec VPN will be used to provide the connection between A Company Making Everything" data center and Oracle OCI Public cloud region for standard day-to-day operational purposes. Based on the current information IPSec connection is already established.
 
 ##### Fast Connect
 
@@ -532,7 +531,7 @@ The following reference architecture diagram shows how to set up a FastConnect c
 
 -   **Virtual Circuit** - The private path used to connect on-premises and Oracle Cloud Infrastructure. It can include multiple lines, physical or logical, depending on the requirements and capabilities of the line provider.
 
-Fast Connect will be used to provide for the connection between A Company Making Everything" data center and Oracle OCI Frankfurt cloud region for the period migrations of VMs from on-premise to Oracle cloud. It is a requirement to use Fast Connect at least for the period of workload migration.
+Fast Connect will be used to provide the connection between A Company Making Everything" data center and Oracle OCI Public cloud region for standard day-to-day operational purposes. It is a requirement to use Fast Connect at least for the period of workload migration.
 
 ### Storage Architecture
 
@@ -613,7 +612,7 @@ OpenShift in OCI is a customer-managed OpenShift deployment, providing customers
 
 Oracle Cloud Infrastructure (OCI) delivers the foundational infrastructure services and certification necessary for running OpenShift with validated and certified versions. Oracle and Red Hat have collaborated extensively to offer deeper integration capabilities, ensuring a robust and optimized experience for deploying and managing OpenShift in OCI.
 
-**Important note:** Customers will need to bring their own Red Hat OpenShift subscription to use with OCI.
+**Important note:** Customers can bring their own Red Hat OpenShift subscription to use with OCI or opt for using UCC in Oracle MarketPlace, through the Private Offer model.
 
 #### OpenShift Support
 
@@ -631,7 +630,7 @@ This section describes the Migration options and tools used for migrating OpenSh
 
 - Backup OpenShift Resources: Backup your OpenShift configuration, including application manifests, Secrets, ConfigMaps, and Persistent Volume (PV) data if applicable. You can use oc export or OpenShift's oc get commands to export your configurations.
 
-- Persistent Volumes (PV) Migration: If your applications use persistent volumes, ensure you back up the data in these volumes. You might need to manually migrate data between your on-premise storage and OCI Block Volumes (or other storage solutions).
+- Persistent Volumes (PV) Migration: If your applications use persistent volumes, ensure you back up the data in these volumes. You might need to manually migrate data between your on-premise storage and OCI Block Volumes (or other storage solutions), or use a supported Backup & Restore software provider (such as Veeam Kasten).
 
 **Prepare Container Images for Migration**
 
@@ -645,54 +644,24 @@ This section describes the Migration options and tools used for migrating OpenSh
 Configure Services and Networking: Set up necessary services, routes, and ingress controllers for exposing your applications. Ensure networking is configured to allow proper access from external users or services.
 - Persistent Storage Configuration: Map any persistent volumes to the OCI Block Volumes (or other storage options) you’ve set up. You may need to modify storage classes to align with OCI's storage options.
 
-#### OpenShift Native MIgration Tools 
+#### OpenShift Native Migration Tools 
 
-**1. OpenShift Migration Toolkit (formerly OpenShift Cluster Migration)**
+**1. Red Hat OpenShift Migration Toolkit for Applications (MTA, formerly MTC)**
 Purpose: This is a collection of tools for migrating applications, configurations, and persistent data from one OpenShift cluster to another. It is primarily used for cluster-to-cluster migrations and supports both on-premises and cloud environments.
-
-Components:
-- Application Migration Operator: Helps migrate workloads (like deployments, services, routes, etc.) from one OpenShift cluster to another.
-- Data Migration Operator: Facilitates the migration of persistent storage, such as moving Persistent Volumes (PVs) and Persistent Volume Claims (PVCs), along with application data.
-
-  -  The toolkit uses Kubernetes resources like Custom Resource Definitions (CRDs) to manage migration processes. It allows users to specify migration policies and handle the automated transfer of application and storage data.
 
   - Ideal for large-scale migrations involving multiple applications and persistent storage across OpenShift clusters.
 
-**2. OpenShift Cluster Version (OCV)**
+**2. Red Hat OpenShift Migration Toolkit for Virtualization (MTV)**
 
-- OpenShift Cluster Version (OCV) tool is used for version upgrades and migrations. It can also assist in migrating the control plane and certain configurations during cluster upgrades or moves between environments.
+This toolkit is specifically designed to assist in migrating Virtual Machines workloads from on-premises or cloud-based vSphere environments to OpenShift Virtualization.
 
-- This tool ensures that cluster upgrades and migrations happen in a controlled manner, preserving your OpenShift configurations and resources.
+- You can use OpenShift Virtualization's capabilities to create and manage virtual machines (VMs) alongside container workloads in OpenShift. This enables migration of virtualized applications in addition to containers.
+- Ideal when migrating applications that run on VMs (for example, legacy applications) to OpenShift on OCI or other OpenShift clusters.
 
-Use Case: Useful when upgrading or migrating from one version of OpenShift to another, especially in the case of infrastructure migrations (such as moving from on-prem to cloud).
-
-**3. Red Hat OpenShift Migration Toolkit for Cloud**
-
-This toolkit is specifically designed to assist in migrating workloads from on-premises OpenShift clusters to cloud-based environments like OpenShift on AWS, OpenShift on Azure, or OpenShift on Oracle Cloud (OCI).
-
-- The toolkit helps in creating hybrid cloud solutions for OpenShift by migrating not just applications but entire cluster resources. It includes tools for migrating Kubernetes resources, storage, and configurations.
-
-- Best suited for organizations migrating OpenShift clusters to public clouds, facilitating seamless transitions with minimal disruption.
-
-**4. Container Storage Migration (CSM)**
-The Container Storage Migration (CSM) operator is a tool for migrating persistent storage volumes (PVs) between OpenShift clusters. It facilitates the migration of data while ensuring the persistent storage associated with applications is also transferred correctly.
-- CSM helps move persistent data and storage volumes between OpenShift clusters, whether they are on-premises or in the cloud. It can also handle storage class conversion and storage re-provisioning across environments.
-- Essential when migrating applications that use persistent storage and need to retain their data across clusters.
-
-**5. OpenShift Migration Agent**
-The OpenShift Migration Agent is designed for transferring workloads between OpenShift 4.x clusters. It enables efficient migration of resources like deployments, pods, and services.
-- It simplifies the migration process by copying Kubernetes resources between clusters while ensuring that application-specific configurations (secrets, config maps, etc.) are handled properly.
-- Useful when migrating smaller, less complex workloads between OpenShift clusters.
-
-**6. oc adm migrate**
+**3. oc adm migrate**
 The oc adm migrate command is used for certain kinds of cluster-to-cluster migrations, specifically for backing up and restoring configurations and application resources in OpenShift.
 - This tool allows administrators to migrate specific aspects of an OpenShift cluster, including configurations, between clusters.
 - Useful for managing migration processes in OpenShift environments, particularly when migrating less complex resources (such as configurations or application data).
-  
-**7. Red Hat OpenShift Virtualization**
-OpenShift Virtualization can also be used to migrate virtualized workloads from one OpenShift cluster to another.
-- You can use OpenShift Virtualization's capabilities to create and manage virtual machines (VMs) alongside container workloads in OpenShift. This enables migration of virtualized applications in addition to containers.
-- Ideal when migrating applications that run on VMs (for example, legacy applications) to OpenShift on OCI or other OpenShift clusters.
 
 
 ## Sizing and Bill of Materials
@@ -756,7 +725,7 @@ Oracle Cloud Lift services provide guidance from cloud engineers and project man
 
 ### Success Criteria
 
-The project success criteria are based on the agreed use case for the OpenShift depoployment in the Customer's Oracle Cloud Infrastructure tenancy. A Company Making Everything containerized applications and database servers will either be migrated to OpenShift environment in OCI or they will be deployed as a greenfield setup. A Company Making Everything will be provided with the knowledge needed to be able to independently operate the environment.
+The project success criteria are based on the agreed use case for the OpenShift deployment in the Customer's Oracle Cloud Infrastructure tenancy. A Company Making Everything containerized applications and database servers will either be migrated to OpenShift environment in OCI or they will be deployed as a greenfield setup. A Company Making Everything will be provided with the knowledge needed to be able to independently operate the environment.
 
 ## Workplan
 
@@ -783,8 +752,8 @@ The following high-level activities will be carried out by the Lift/consulting t
 - Set up the OCI foundation required for OpenShift deployment in either the OCI commercial region or dedicated region.
 - Set up landing zone architecture in OCI for OpenShift. 
 - Configure FastConnect or IPSec network connectivity between on-premises and OCI if the scope and use case require such connectivity.
-- If an agent-based installation is selected, customize the installation script to support the implementation.
-- If the assisted-installer method is selected, access the Red Hat console to provision the cluster and customize the OpenShift installation in OCI.
+- If an Agent-based installation is selected, customize the installation Terraform scripts in OCI to support the implementation.
+- If an Assisted-installer method is selected, access the Red Hat console to provision the cluster and customize the OpenShift installation Terraform scripts in OCI.
 - Migrate containers or assist the customer in setting up the environment for migration, based on the agreed scope and use case.
 - Set up monitoring for OpenShift in OCI using the preferred tools.
 - Configure backups for OpenShift workloads.
@@ -829,7 +798,7 @@ The participation of the following Customer stakeholders is required for the Ser
 - The VCN CIDR used for OpenShift deployment will not overlap with current on-premises network ranges.
 - The Lift migration project will have no dependencies on other projects, including timing or contextual elements.
 - OpenShift will be deployed within the same tenancy in a dedicated compartment.
-- The customer will have all necessary Red Hat licenses to leverage required OpenShift features in OCI.
+- The customer will have all necessary Red Hat subscriptions to leverage required OpenShift features in OCI.
 - Any downtime window required during migration and cut-over phases will be arranged by the customer.
 - There will be no licensing constraints from other software vendors.
 - The customer will handle the integration work required for various services with OpenShift in OCI.
