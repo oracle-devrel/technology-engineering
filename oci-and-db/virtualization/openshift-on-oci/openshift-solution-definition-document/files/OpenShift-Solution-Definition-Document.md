@@ -110,7 +110,7 @@ At the time of this document's creation, no specific regulatory or compliance re
 
 ### High Availability and Disaster Recovery Requirements
 
-Below high availability and disaster recovery requirements have been identified
+The following high availability and disaster recovery requirements have been identified
 
 **Control Plane High Availability:**
   - At least three master nodes to ensure redundancy and fault tolerance for the control plane.
@@ -120,11 +120,11 @@ Below high availability and disaster recovery requirements have been identified
   - Multiple worker nodes to distribute workloads and prevent single points of failure.
 
 **Storage Redundancy:**
-  - Highly available storage solutions, such as OpenShift Data Foundation or OCI Block Storage or Third party like Portworx.
+  - Highly available storage solutions, such as OpenShift Data Foundation, OCI Block Storage or a third-party option like Portworx.
   - Dynamic storage provisioning to handle storage needs seamlessly.
 
 **Network Availability:**
-  - Redundant networking paths and use of a Load Balancer to manage ingress traffic.
+  - Redundant network paths and a load balancer to manage ingress traffic.
 
 **Disaster Recovery:**
   - Backup and DR for etcd, application data, and configuration.
@@ -133,9 +133,9 @@ Below high availability and disaster recovery requirements have been identified
   - Pod autoscaling to manage workload demands dynamically.
   - OCP cluster autoscaling for worker nodes to handle peak loads efficiently.
 
-### Cluster monitoring and scaling requirements
+### Cluster Monitoring and Scaling Requirements
 
-**Cluster Monitoring and Self-Healing::**
+**Cluster Monitoring and Self-Healing:**
   - Monitoring and alerting for OpenShift in OCI.
   - Automated failover and self-healing mechanisms.
 
@@ -143,7 +143,7 @@ Below high availability and disaster recovery requirements have been identified
 
 ### Security Requirements
 
-At the time of this document creation, no security requirements have been specified.
+At the time of writing, no security requirements have been specified.
 
 ## Current State Architecture
 
@@ -153,14 +153,14 @@ The current state architecture covers the current OpenShift architecture.
 
 A Company Making Everything currently operates its environment in a data center located in [DC LOCATION], utilizing [HARDWARE MODELS] infrastructure. The environment is powered by VMware vSphere Hypervisor (ESXi) to host Red Hat OpenShift cluster nodes as virtual machines (VMs).
 
-**The Current OpenShift Clusters consists of:**
+**The current OpenShift cluster consists of:**
 
--   RH OpenShift cluster running with 4.XX or 5.XX version
-    -  3 dedicated master nodes for control plane
+-   Red Hat OpenShift cluster running version 4.XX or 5.XX
+    -  3 dedicated master nodes for the control plane
     -  3 worker nodes for the pods and containers
 -   Storage architecture
-    - OpenShift Data foundation
-    - Persistent Volumes in RWO, RWX access modes
+    - OpenShift Data Foundation
+    - Persistent volumes with RWO and RWX access modes
 -   Image registry
 -   Monitoring using Prometheus and Grafana.
 
