@@ -10,7 +10,7 @@
 
 | Name         | E-Mail              | Role                                      | Company |
 |:-------------|:--------------------|:------------------------------------------|:-|
-| Name Surname | example@example.com | Cloud Virtualization Solutions Specialist | Oracle |
+| Name Surname | example@example.com | OpenShift Black Belt                      | Oracle |
 | Name Surname | example@example.com | Accound Cloud Engineer                    | Oracle |
 
 ## Abbreviations and Acronyms
@@ -60,7 +60,7 @@ Additionally, the company is exploring OCI’s advanced capabilities to moderniz
 
 *Example:*
 
-A Company Making Everything has launched a strategic program for FY25 called EXAMPLE, focusing on application modernization and leveraging AI to drive innovation. A key objective of this initiative is to reduce IT estate spending by 15% during the fiscal year while investing in new technologies. Oracle can support this transformation by providing cost-effective solutions through OCI's next-generation platform integrated with Red Hat's container platform, enabling the company to optimize IT costs while fostering innovation.
+A Company Making Everything has launched a strategic program for FY27 called EXAMPLE, focusing on application modernization and leveraging AI to drive innovation. A key objective of this initiative is to reduce IT estate spending by 15% during the fiscal year while investing in new technologies. Oracle can support this transformation by providing cost-effective solutions through OCI's next-generation platform integrated with Red Hat's container platform, enabling the company to optimize IT costs while fostering innovation.
 
 The IT department at A Company Making Everything aims to empower other lines of business (LoBs) by leveraging technology as a core pillar. This approach enables faster time-to-market for applications and business solutions, helping the company maintain its competitive edge.
 
@@ -69,7 +69,7 @@ OpenShift on OCI is a customer-managed containerized platform that combines the 
 - **Seamless Migration:** Customers can easily migrate microservices and containerized workloads from their existing OpenShift platform to OpenShift on OCI.
 - **Business Continuity and Disaster Recovery:** The platform enables the creation of business continuity plans and disaster recovery environments for containerized workloads in OCI.
 - **Support for AI Modernization:** OpenShift on OCI provides a robust foundation for developing AI models and embracing modern application development.
-- **Global Deployment Options:** OCI offers diverse deployment choices, including Dedicated Region Cloud at Customer (DRCC), C3, and commercial OCI regions worldwide.
+- **Global Deployment Options:** OCI offers diverse deployment choices, including Dedicated Region Cloud at Customer (DRCC), Commercial OCI and Sovereign Regions worldwide.
 
 Since OpenShift remains consistent across environments, no additional effort is required to migrate mission-critical applications, build disaster recovery setups, or implement new Greenfield projects. OpenShift on OCI empowers customers to modernize, optimize, and innovate, all within a unified and cost-effective platform.
 
@@ -126,14 +126,14 @@ Below high availability and disaster recovery requirements have been identified
 **Network Availability:**
   - Redundant networking paths and use of a Load Balancer to manage ingress traffic.
 
-**Disaster Recovery::**
+**Disaster Recovery:**
   - Backup and DR for etcd, application data, and configuration.
 
-**Scaling::**
+**Scaling:**
   - Pod autoscaling to manage workload demands dynamically.
   - OCP cluster autoscaling for worker nodes to handle peak loads efficiently.
 
-### Clusrter monitoring and scaling requirements
+### Cluster monitoring and scaling requirements
 
 **Cluster Monitoring and Self-Healing::**
   - Monitoring and alerting for OpenShift in OCI.
@@ -155,8 +155,8 @@ A Company Making Everything currently operates its environment in a data center 
 
 **The Current OpenShift Clusters consists of:**
 
--   RH OpenShift cluster running with 4.XX version
-    -  3 dedicated master nodes for control Plane
+-   RH OpenShift cluster running with 4.XX or 5.XX version
+    -  3 dedicated master nodes for control plane
     -  3 worker nodes for the pods and containers
 -   Storage architecture
     - OpenShift Data foundation
@@ -170,24 +170,23 @@ Below is the current high-level architecture of the customer's on-premises OpenS
 
 **Resource allocation for the OpenShift Clusters:**
 
-| Environment | # Master Nodes | # Worker Nodes | CPU Per Node | Memory GB Per Node | Storage GB Per Node | Shared Storage in GB | Scope |
-|:------------|:---------------|:---------------|:-------------|:-------------------|:--------------------|:---------------------|:-|
-| ENV NAME    | 3              | 4              | 8            | 32                 | 300                 | 1024                 | Migrate |
-| ENV NAME    | 3              | 3              | 4            | 24                 | 200                 | 500                  | GreenField |
+| Environment | # Master Nodes | # Worker Nodes | vCPUs Per Node | Memory GB Per Node | Storage GB Per Node | Shared Storage in GB | Scope |
+|:------------|:---------------|:---------------|:---------------|:-------------------|:--------------------|:---------------------|:-|
+| ENV NAME    | 3              | 4              | 8              | 32                 | 300                 | 1024                 | Migrate |
+| ENV NAME    | 3              | 3              | 4              | 24                 | 200                 | 500                  | GreenField |
 
-**Operating Systems:**
+**Operating System:**
 
-- RH Enterprise Linux
-- RH Core OS
+- Red Hat Core OS
 
 **Database Systems:**
 
 - Oracle Databases for containers
 - PosgreSQL DB  
 
-**Red Hat Licenses**
+**Red Hat Subscriptions**
 
-- Red Hat OpenShift Platform Plus
+- Red Hat OpenShift [Virtualization Engine | Kubernetes Engine | Container Platform | Platform Plus]
 
 ## Future State Architecture
 
@@ -276,7 +275,7 @@ A Company Making Everything is responsible for implementing, managing, and maint
 <tr class="odd">
 <td>Monitoring</td>
 <td>SIEM Integration</td>
-<td>Continuous monitoring of OCI resources is key for maintaining the required security level (see <a href="#regulations-and-compliances-requirements">Regulations and Compliance</a> for specific requirements). See <a href="https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/siem-integration.htm">Design Guidance for SIEM Integration</a> to implement integration with the existing SIEM system.</td>
+<td>Continuous monitoring of OCI resources is key for maintaining the required security level. See <a href="https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/siem-integration.htm">Design Guidance for SIEM Integration</a> to implement integration with the existing SIEM system.</td>
 </tr>
 <tr class="even">
 <td>Additional Services</td>
@@ -304,7 +303,7 @@ OCI provides complete automation for deploying OpenShift clusters using the Assi
 ### OpenShift Architecture in OCI
 
 Red Hat OpenShift Container Platform is a cloud-based Kubernetes container platform. Red Hat, in partnership with OCI, supports running cluster workloads on the OCI platform. Cluster infrastructure consists of several compute instances running Red Hat Enterprise Linux CoreOS (RHCOS), along with the networking, load balancing and routing required to move network traffic in and out of the cluster.
-Red Hat OpenShift 4.13 onwards is supported to run in OCI. 
+Red Hat OpenShift 4.13 onwards and OpenShift 5 are supported to run in OCI. 
 
 High Availability architecture for OpenShift running in OCI.
 
@@ -312,7 +311,7 @@ High Availability architecture for OpenShift running in OCI.
 
 The architecture has the following components:
 
-- **Virtual Cloud Network :** Virtual cloud network (VCN) dedicated for OpenShift infra VMs/BMs. Traffic is routed to the VCN assigned to the cluster compute nodes.Within the VCN's public subnet, an external Load Balancer routes traffic to the control plane (master) nodes of the cluster, which sit within a private subnet.
+- **Virtual Cloud Network :** Virtual cloud network (VCN) dedicated for OpenShift infra VMs/BMs. Traffic is routed to the VCN assigned to the cluster compute nodes. Within the VCN's public subnet, an external Load Balancer routes traffic to the control plane (master) nodes of the cluster, which sit within a private subnet. The external Load Balancer can be put also inside a private network, for enhanced isolation and security.
 - **Private Subnet :** For control plane and compute nodes.  
 - **Control Plane Nodes :** OpenShift control plane VMs/BMs in a private subnet. 
 - **Compute Nodes :** OpenShift Worker Nodes in private subnet
@@ -331,7 +330,7 @@ For users who prefer a manual setup, need to use custom automation tools, or ope
 
 ![OpenShift Installation Options in OCI](images/ocp-installationoptions.png)
 
-**Assisted Installation:**
+**Assisted Installer Method:**
 Red Hat's Assisted Installer simplifies cluster installation with an intuitive web interface available in the Red Hat Hybrid Cloud Console. This installation method requires an active internet connection, so DRCC customers opting for this approach must ensure connectivity.
 
 The installation workflow follows these high-level steps:
@@ -340,7 +339,7 @@ The installation workflow follows these high-level steps:
 - Provision Infrastructure on OCI: Transition to the OCI Console to provision infrastructure. This involves creating a custom Red Hat ISO image for the compute nodes and using the OCI Resource Manager service to execute a Terraform script, which sets up the necessary infrastructure resources for the cluster.
 - Finalize Installation: Complete the cluster configuration and installation in the Red Hat Hybrid Cloud Console.
 
-**Agent-Based Installation:**
+**Agent-based Installer Method:**
 Red Hat's Agent-based Installer is ideal for advanced users seeking maximum flexibility. This method requires users to manually create OCI resources via the OCI Console or leverage their own automation tools, making it more time-intensive than the Assisted Installer.
 
 The Agent-based installation supports two approaches:
