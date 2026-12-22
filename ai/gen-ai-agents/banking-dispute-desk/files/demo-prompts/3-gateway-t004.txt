@@ -1,0 +1,1 @@
+Look up transaction T-004 and its merchant in core banking, then check the policy: how many days after posting can a dispute still be raised, and which clause says so? Give me the merchant, the amount, the posting date, and the clause number.

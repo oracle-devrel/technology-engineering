@@ -1,0 +1,478 @@
+diff -ruN -x .DS_Store a/src/app/api/responses/route.js b/src/app/api/responses/route.js
+--- a/src/app/api/responses/route.js	2026-12-02 12:15:01
++++ b/src/app/api/responses/route.js	2026-12-02 12:15:01
+@@ -1,6 +1,6 @@
+ import { NextResponse } from 'next/server';
+ import { appendFileSync } from 'node:fs';
+-import { ociRequest } from '../../lib/oci-proxy';
++import { ociRequest, gatewayConfigured } from '../../lib/oci-proxy';
+ import { Langfuse } from 'langfuse';
+ import { createLogger } from '../../lib/logger';
+ import { splitMcpFunctionName } from '../../lib/mcp-fn-name';
+@@ -31,13 +31,22 @@
+   let langfuse = null;
+ 
+   try {
+-    const { input, conversationId, model, systemPrompt, tools, reasoning, previousResponseId } = await request.json();
++    const { input, conversationId, model, systemPrompt, tools, reasoning, previousResponseId, viaGateway, gatewayGuardrails } = await request.json();
+ 
++    // Optionally route this call through the LiteLLM gateway (Settings > AI > Gateway).
++    // The gateway knows the model under its own name; LITELLM_GATEWAY_MODEL_MAP maps OCI ids to gateway names.
++    const gateway = Boolean(viaGateway);
++    if (gateway && !gatewayConfigured()) {
++      return NextResponse.json({ error: 'Gateway mode is on in Settings but LITELLM_GATEWAY_URL / LITELLM_GATEWAY_API_KEY are not configured on the server' }, { status: 400 });
++    }
++    let gatewayModelMap = {};
++    try { gatewayModelMap = JSON.parse(process.env.LITELLM_GATEWAY_MODEL_MAP || '{}'); } catch { gatewayModelMap = {}; }
++
+     if (!input) {
+       return NextResponse.json({ error: 'Input is required' }, { status: 400 });
+     }
+ 
+-    const modelId = model || 'openai.gpt-oss-120b';
++    const modelId = gateway ? (gatewayModelMap[model] || model) : (model || 'openai.gpt-oss-120b');
+ 
+     // Multi-agent models use /v1, all others use /openai/v1
+     const basePath = modelId.includes('multi-agent') ? '/v1' : '/openai/v1';
+@@ -125,11 +134,17 @@
+       });
+     }
+ 
++    // Gateway tab, "OCI Guardrails" switch: ask the gateway to run its oci-guardrails hook on this
++    // request (per-request opt-in; key-level enforcement is a LiteLLM Enterprise feature).
++    if (gateway && gatewayGuardrails) requestBody.guardrails = ['oci-guardrails'];
++
+     let response = await ociRequest('POST', '/responses', {
+       body: requestBody,
+       basePath,
++      gateway,
+       extraHeaders: { accept: 'text/event-stream' },
+     });
++    if (gateway) log.info('Via gateway', { model: modelId, hasConversation: !!requestBody.conversation, guardrails: requestBody.guardrails || null });
+ 
+     // Log OCI request ID for debugging/support
+     const opcRequestId = response.headers.get('opc-request-id');
+@@ -180,6 +195,7 @@
+         response = await ociRequest('POST', '/responses', {
+           body: requestBody,
+           basePath,
++          gateway,
+           extraHeaders: { accept: 'text/event-stream' },
+         });
+ 
+@@ -194,6 +210,20 @@
+           }, { status: response.status });
+         }
+       } else {
++        // A block by the gateway's OCI Guardrails hook: show it as a clear sentence, not raw JSON.
++        if (gateway && errorText.includes('Blocked by OCI Guardrails')) {
++          let detail = {};
++          try { detail = JSON.parse(errorText).error?.provider_specific_fields || {}; } catch { /* keep raw */ }
++          const reason = (detail.error || 'Blocked by OCI Guardrails').replace('Blocked by OCI Guardrails: ', '');
++          const score = typeof detail.score === 'number' ? ` (score ${detail.score.toFixed(2)})` : '';
++          log.warn('Blocked by gateway guardrails', { reason, score: detail.score });
++          return NextResponse.json({
++            error: `Blocked by the AI gateway before reaching the agent: ${reason}${score}. The request was checked by OCI Guardrails at the LiteLLM gateway (${detail.guardrail_mode || 'pre_call'}).`,
++            opc_request_id: opcRequestId,
++            model: modelId,
++            timestamp: new Date().toISOString(),
++          }, { status: 400 });
++        }
+         return NextResponse.json({
+           error: `OCI API Error: ${response.status} - ${errorText}`,
+           opc_request_id: opcRequestId,
+diff -ruN -x .DS_Store a/src/app/components/settings/GatewayTab.js b/src/app/components/settings/GatewayTab.js
+--- a/src/app/components/settings/GatewayTab.js	1970-01-01 01:00:00
++++ b/src/app/components/settings/GatewayTab.js	2026-12-02 12:15:01
+@@ -0,0 +1,138 @@
++"use client";
++
++/**
++ * Gateway tab.
++ *
++ * One switch: route every Responses API call through the LiteLLM AI gateway
++ * instead of signing it for OCI directly. The server-side route reads the flag
++ * from the request payload (see genaiAgentsService.js and api/responses/route.js);
++ * the gateway URL and key live in the server environment, never in the browser.
++ * The flag is stored with the other AI settings in localStorage ("aiSettings").
++ */
++
++import { Box, Typography } from "@mui/material";
++import { motion } from "framer-motion";
++import { Shield, ArrowRight, KeyRound, ScrollText, Gauge } from "lucide-react";
++import { useState, useEffect } from "react";
++import IOSSwitch from "../ui/IOSSwitch";
++
++const CONTROLS = [
++  { icon: KeyRound, title: "Keys and teams", desc: "Every call carries a gateway key tied to a team and a budget." },
++  { icon: Shield, title: "OCI Guardrails", desc: "Prompt injection, content moderation and PII masking before the call reaches the agent." },
++  { icon: ScrollText, title: "Request log", desc: "Model, tokens, latency and cost per call, for any application, not only this one." },
++  { icon: Gauge, title: "Routing", desc: "Model aliases and tags decide which backend serves a request." },
++];
++
++export default function GatewayTab() {
++  const [enabled, setEnabled] = useState(false);
++  const [guardrails, setGuardrails] = useState(false);
++  const [isHydrated, setIsHydrated] = useState(false);
++
++  useEffect(() => {
++    try {
++      const stored = JSON.parse(localStorage.getItem("aiSettings") || "{}");
++      setEnabled(Boolean(stored.viaGateway));
++      setGuardrails(Boolean(stored.gatewayGuardrails));
++    } catch { /* keep default */ }
++    setIsHydrated(true);
++  }, []);
++
++  const save = (patch) => {
++    try {
++      const stored = JSON.parse(localStorage.getItem("aiSettings") || "{}");
++      localStorage.setItem("aiSettings", JSON.stringify({ ...stored, ...patch }));
++    } catch { /* ignore */ }
++  };
++  const toggle = (value) => { setEnabled(value); save({ viaGateway: value }); };
++  const toggleGuardrails = (value) => { setGuardrails(value); save({ gatewayGuardrails: value }); };
++
++  const card = {
++    border: "1px solid var(--dm-border, rgba(0, 0, 0, 0.08))",
++    borderRadius: 1.5,
++    px: 2.5,
++    py: 2,
++    backgroundColor: "var(--dm-surface)",
++  };
++
++  return (
++    <motion.div initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3, ease: "easeOut" }}>
++      <Typography variant="h6" sx={{ fontSize: "1.1rem", fontWeight: 400, color: "var(--dm-text, #1a1a1a)", mb: 1 }}>
++        AI Gateway
++      </Typography>
++
++      <Box sx={{ ...card, mb: 2 }}>
++        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 1 }}>
++          <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
++            <Box sx={{ p: 0.75, borderRadius: 1, backgroundColor: "rgba(16, 185, 129, 0.1)", display: "flex", flexShrink: 0 }}>
++              <Shield size={18} color="#10B981" />
++            </Box>
++            <Typography sx={{ fontSize: "0.9rem", fontWeight: 500, color: "var(--dm-text, #1a1a1a)" }}>
++              Call the agent through the gateway
++            </Typography>
++          </Box>
++          <IOSSwitch checked={isHydrated && enabled} onChange={(e) => toggle(e.target.checked)} />
++        </Box>
++        <Typography sx={{ fontSize: "0.78rem", color: "var(--dm-muted, rgba(0,0,0,0.5))", lineHeight: 1.4 }}>
++          Off: this app signs each Responses API call and sends it to OCI directly. On: the call goes to the LiteLLM
++          gateway with a gateway key, and the gateway forwards it to the same OCI project. The agent, its tools, files
++          and conversations do not change. The gateway address and key are configured on the server.
++        </Typography>
++      </Box>
++
++      <Box sx={{ ...card, mb: 2, opacity: enabled ? 1 : 0.55 }}>
++        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 1 }}>
++          <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
++            <Box sx={{ p: 0.75, borderRadius: 1, backgroundColor: "rgba(239, 68, 68, 0.1)", display: "flex", flexShrink: 0 }}>
++              <Shield size={18} color="#EF4444" />
++            </Box>
++            <Typography sx={{ fontSize: "0.9rem", fontWeight: 500, color: "var(--dm-text, #1a1a1a)" }}>
++              OCI Guardrails at the gateway
++            </Typography>
++          </Box>
++          <IOSSwitch checked={isHydrated && enabled && guardrails} disabled={!enabled} onChange={(e) => toggleGuardrails(e.target.checked)} />
++        </Box>
++        <Typography sx={{ fontSize: "0.78rem", color: "var(--dm-muted, rgba(0,0,0,0.5))", lineHeight: 1.4 }}>
++          Ask the gateway to run OCI Guardrails on every request before it is forwarded: prompt injection and unsafe
++          content are blocked, personal data is masked. Off: the request reaches the agent unchecked and the agent
++          relies on its own policy. Binding guardrails to a key or team needs the LiteLLM Enterprise tier; this build opts in per request.
++        </Typography>
++      </Box>
++
++      {/* Path */}
++      <Box sx={{ ...card, mb: 2, display: "flex", alignItems: "center", gap: 1.5, flexWrap: "wrap" }}>
++        {["Chat app", enabled ? (guardrails ? "LiteLLM gateway + OCI Guardrails" : "LiteLLM gateway") : null, "OCI Responses API", "MCP tools, File Search, Code Interpreter"]
++          .filter(Boolean)
++          .map((step, i, arr) => (
++            <Box key={step} sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
++              <Typography sx={{
++                fontSize: "0.8rem", fontWeight: step.startsWith("LiteLLM gateway") ? 600 : 500,
++                color: step.startsWith("LiteLLM gateway") ? "#10B981" : "var(--dm-text, #1a1a1a)",
++                px: 1.25, py: 0.5, borderRadius: 1,
++                border: `1px solid ${step.startsWith("LiteLLM gateway") ? "rgba(16,185,129,0.4)" : "var(--dm-border, rgba(0,0,0,0.1))"}`,
++              }}>
++                {step}
++              </Typography>
++              {i < arr.length - 1 && <ArrowRight size={14} color="var(--dm-muted, rgba(0,0,0,0.4))" />}
++            </Box>
++          ))}
++      </Box>
++
++      {/* What the gateway adds */}
++      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2 }}>
++        {CONTROLS.map(({ icon: Icon, title, desc }) => (
++          <Box key={title} sx={{ ...card, opacity: enabled ? 1 : 0.55 }}>
++            <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, mb: 0.75 }}>
++              <Icon size={16} color="#10B981" />
++              <Typography sx={{ fontSize: "0.85rem", fontWeight: 500, color: "var(--dm-text, #1a1a1a)" }}>{title}</Typography>
++            </Box>
++            <Typography sx={{ fontSize: "0.76rem", color: "var(--dm-muted, rgba(0,0,0,0.5))", lineHeight: 1.4 }}>{desc}</Typography>
++          </Box>
++        ))}
++      </Box>
++
++      <Typography sx={{ fontSize: "0.72rem", color: "var(--dm-muted, rgba(0,0,0,0.4))", mt: 1.5, lineHeight: 1.4 }}>
++        The same gateway serves any application with an OpenAI-compatible client: one place for governance across OCI and other clouds.
++      </Typography>
++    </motion.div>
++  );
++}
+diff -ruN -x .DS_Store a/src/app/components/settings/SettingsPage.js b/src/app/components/settings/SettingsPage.js
+--- a/src/app/components/settings/SettingsPage.js	2026-12-02 12:15:01
++++ b/src/app/components/settings/SettingsPage.js	2026-12-02 12:15:01
+@@ -26,6 +26,7 @@
+ const MemoryTab = dynamic(() => import("./MemoryTab"), { loading: tabLoading });
+ const ObservabilityTab = dynamic(() => import("./ObservabilityTab"), { loading: tabLoading });
+ const GeneralTab = dynamic(() => import("./GeneralTab"), { loading: tabLoading });
++const GatewayTab = dynamic(() => import("./GatewayTab"), { loading: tabLoading });
+ 
+ const INTERNAL_MODE_AVAILABLE = INTERNAL_MODELS.length > 0;
+ 
+@@ -34,7 +35,8 @@
+   1: '/settings/tools',
+   2: '/settings/memory',
+   3: '/settings/observability',
+-  4: '/settings/appearance',
++  4: '/settings/gateway',
++  5: '/settings/appearance',
+ };
+ 
+ const ROUTE_TO_TAB = {
+@@ -42,7 +44,8 @@
+   'tools': 1,
+   'memory': 2,
+   'observability': 3,
+-  'appearance': 4,
++  'gateway': 4,
++  'appearance': 5,
+ };
+ 
+ export default function SettingsPage({ defaultTab = 'prompts' }) {
+@@ -167,7 +170,7 @@
+         <VerticalTabs
+           activeTab={activeTab}
+           onTabChange={handleTabChange}
+-          tabs={["Prompts", "Tools", "Memory", "Observability", "Appearance"]}
++          tabs={["Prompts", "Tools", "Memory", "Observability", "Gateway", "Appearance"]}
+           footer={
+             <Typography sx={{
+               fontSize: "0.7rem",
+@@ -185,7 +188,8 @@
+           {activeTab === 1 && <ToolsTab />}
+           {activeTab === 2 && <MemoryTab />}
+           {activeTab === 3 && <ObservabilityTab />}
+-          {activeTab === 4 && <GeneralTab />}
++          {activeTab === 4 && <GatewayTab />}
++          {activeTab === 5 && <GeneralTab />}
+         </VerticalTabs>
+       </Box>
+ 
+diff -ruN -x .DS_Store a/src/app/components/ui/BubbleModelSelector.js b/src/app/components/ui/BubbleModelSelector.js
+--- a/src/app/components/ui/BubbleModelSelector.js	2026-12-02 12:15:01
++++ b/src/app/components/ui/BubbleModelSelector.js	2026-12-02 12:15:01
+@@ -1,5 +1,6 @@
+ "use client";
+ 
++import { modelProvider, modelDisplayName } from "../../lib/modelLabels";
+ import { Box, Typography, Popover, Chip } from "@mui/material";
+ import { motion, AnimatePresence } from "framer-motion";
+ import { useState } from "react";
+@@ -12,6 +13,7 @@
+   google: { label: "Google", color: "#1a1a1a", bg: "#f5f5f5", icon: "simple-icons:google" },
+   cohere: { label: "Cohere", color: "#1a1a1a", bg: "#f5f5f5", icon: "simple-icons:cohere" },
+   meta: { label: "Meta", color: "#1a1a1a", bg: "#f5f5f5", icon: "simple-icons:meta" },
++  dac: { label: "Dedicated AI cluster", color: "#1a1a1a", bg: "#f5f5f5", icon: "simple-icons:oracle" },
+ };
+ 
+ const RECOMMENDED = "google.gemini-2.5-pro";
+@@ -31,7 +33,7 @@
+ }
+ 
+ function formatModelName(model) {
+-  return model.replace(/^[a-z]+\./, "");
++  return modelDisplayName(model);
+ }
+ 
+ // Extract model family from a full model id (without provider prefix).
+@@ -62,7 +64,7 @@
+   // Level 1: group by provider
+   const providerGroups = {};
+   models.forEach((model) => {
+-    const provider = model.split(".")[0];
++    const provider = modelProvider(model);
+     if (!providerGroups[provider]) providerGroups[provider] = [];
+     providerGroups[provider].push(model);
+   });
+@@ -71,7 +73,7 @@
+   const getFamilyGroups = (provider) => {
+     const familyGroups = {};
+     (providerGroups[provider] || []).forEach((model) => {
+-      const name = model.replace(/^[a-z]+\./, "");
++      const name = modelDisplayName(model);
+       const family = getFamily(name);
+       if (!familyGroups[family]) familyGroups[family] = [];
+       familyGroups[family].push(model);
+@@ -80,8 +82,8 @@
+   };
+ 
+   const providers = Object.keys(providerGroups);
+-  const selectedProvider = selectedModel?.split(".")[0];
+-  const selectedName = selectedModel?.replace(/^[a-z]+\./, "");
++  const selectedProvider = selectedModel ? modelProvider(selectedModel) : undefined;
++  const selectedName = selectedModel ? modelDisplayName(selectedModel) : undefined;
+   const selectedFamily = selectedName ? getFamily(selectedName) : null;
+ 
+   const handleProviderClick = (provider) => {
+diff -ruN -x .DS_Store a/src/app/components/ui/Header.js b/src/app/components/ui/Header.js
+--- a/src/app/components/ui/Header.js	2026-12-02 12:15:01
++++ b/src/app/components/ui/Header.js	2026-12-02 12:15:01
+@@ -1,5 +1,6 @@
+ "use client";
+ 
++import { modelDisplayName } from "../../lib/modelLabels";
+ import { Avatar, Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Divider, IconButton, ListItemIcon, ListSubheader, Menu, MenuItem, Skeleton, Tooltip, Typography } from "@mui/material";
+ import { AnimatePresence, motion } from "framer-motion";
+ import Image from "next/image";
+@@ -198,7 +199,7 @@
+         {/* Model selector - desktop only */}
+         {!isMobile && (
+           <>
+-            <Tooltip title={selectedModel?.replace(/^[a-z]+\./, "") || "Select model"} placement="bottom">
++            <Tooltip title={modelDisplayName(selectedModel) || "Select model"} placement="bottom">
+               <Box
+                 onClick={(e) => !loadingModels && setMenuAnchor(e.currentTarget)}
+                 sx={{
+@@ -254,7 +255,7 @@
+                           whiteSpace: "nowrap",
+                         }}
+                       >
+-                        {selectedModel?.replace(/^[a-z]+\./, "") || "Select model"}
++                        {modelDisplayName(selectedModel) || "Select model"}
+                       </Typography>
+                     </motion.div>
+                   )}
+@@ -430,7 +431,7 @@
+               </Box>
+               <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                 <Typography sx={{ fontSize: '0.82rem', color: 'text.secondary' }}>Model</Typography>
+-                <Typography sx={{ fontSize: '0.82rem', fontWeight: 500 }}>{selectedModel?.replace(/^[a-z]+\./, '') || '—'}</Typography>
++                <Typography sx={{ fontSize: '0.82rem', fontWeight: 500 }}>{modelDisplayName(selectedModel) || '—'}</Typography>
+               </Box>
+               <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                 <Typography sx={{ fontSize: '0.82rem', color: 'text.secondary' }}>Exported at</Typography>
+diff -ruN -x .DS_Store a/src/app/lib/modelLabels.js b/src/app/lib/modelLabels.js
+--- a/src/app/lib/modelLabels.js	1970-01-01 01:00:00
++++ b/src/app/lib/modelLabels.js	2026-12-02 12:15:01
+@@ -0,0 +1,22 @@
++// Models served from a dedicated AI cluster are addressed by their endpoint OCID.
++// NEXT_PUBLIC_DAC_MODELS gives them a readable name for the picker, as JSON:
++//   {"ocid1.generativeaiendpoint.oc1...": {"name": "my-model", "description": "My imported model"}}
++function readDacModels() {
++  try {
++    const raw = JSON.parse(process.env.NEXT_PUBLIC_DAC_MODELS || "{}");
++    return Object.fromEntries(Object.entries(raw).map(([id, m]) => [id, { provider: "dac", ...m }]));
++  } catch {
++    return {};
++  }
++}
++
++export const DAC_MODELS = readDacModels();
++
++export function modelProvider(id) {
++  return DAC_MODELS[id]?.provider || id?.split(".")[0];
++}
++
++export function modelDisplayName(id) {
++  if (!id) return "";
++  return DAC_MODELS[id]?.name || id.replace(/^[a-z]+\./, "");
++}
+diff -ruN -x .DS_Store a/src/app/lib/oci-proxy.js b/src/app/lib/oci-proxy.js
+--- a/src/app/lib/oci-proxy.js	2026-12-02 12:15:01
++++ b/src/app/lib/oci-proxy.js	2026-12-02 12:15:01
+@@ -56,10 +56,33 @@
+  * @param {Buffer|null} options.binaryBody - Raw binary body (for multipart uploads)
+  * @param {object} options.extraHeaders - Additional headers to merge
+  * @param {string} options.basePath - Override the default base path (e.g. '/v1' instead of '/openai/v1')
++ * @param {boolean} options.gateway - Send through the LiteLLM gateway instead of signing for OCI
++ *   Uses LITELLM_GATEWAY_URL + '/v1' + path with a Bearer LITELLM_GATEWAY_API_KEY.
++ *   LiteLLM drops the OCI-only `conversation` field, so it is moved into `extra_body`, which
++ *   LiteLLM merges into the forwarded request. Only the /responses route uses this.
+  * @returns {Promise<Response>} Raw fetch response
+  */
++export function gatewayConfigured() {
++  return Boolean(process.env.LITELLM_GATEWAY_URL && process.env.LITELLM_GATEWAY_API_KEY);
++}
++
+ export async function ociRequest(method, path, options = {}) {
+-  const { host = 'inference', body = null, binaryBody = null, extraHeaders = {}, basePath } = options;
++  const { host = 'inference', body = null, binaryBody = null, extraHeaders = {}, basePath, gateway = false } = options;
++
++  if (gateway) {
++    if (!gatewayConfigured()) throw new Error('Gateway requested but LITELLM_GATEWAY_URL / LITELLM_GATEWAY_API_KEY are not set');
++    const endpoint = `${process.env.LITELLM_GATEWAY_URL.replace(/\/$/, '')}/v1${path}`;
++    const headers = { 'accept': 'application/json', ...extraHeaders, 'authorization': `Bearer ${process.env.LITELLM_GATEWAY_API_KEY}` };
++    if (body === null) return fetch(endpoint, { method, headers });
++    const gatewayBody = { ...body };
++    if (gatewayBody.conversation) {
++      gatewayBody.extra_body = { ...(gatewayBody.extra_body || {}), conversation: gatewayBody.conversation };
++      delete gatewayBody.conversation;
++    }
++    headers['content-type'] = 'application/json';
++    log.info('Gateway request', { endpoint, model: gatewayBody.model, viaExtraBody: Boolean(gatewayBody.extra_body) });
++    return fetch(endpoint, { method, headers, body: JSON.stringify(gatewayBody) });
++  }
+   const hostConfig = HOSTS[host];
+   const baseUrl = basePath
+     ? `https://${hostConfig.host()}${basePath}`
+diff -ruN -x .DS_Store a/src/app/page.js b/src/app/page.js
+--- a/src/app/page.js	2026-12-02 12:15:01
++++ b/src/app/page.js	2026-12-02 12:15:01
+@@ -1,5 +1,6 @@
+ "use client";
+ 
++import { DAC_MODELS } from "./lib/modelLabels";
+ import {
+   Alert,
+   Avatar,
+@@ -262,6 +263,8 @@
+       "google.gemini-2.5-flash",
+       "google.gemini-2.5-flash-lite",
+       "google.gemini-2.5-pro",
++      // Dedicated AI cluster models (endpoint OCIDs, labelled via lib/modelLabels.js)
++      ...Object.keys(DAC_MODELS),
+       // Internal-only entries (empty array on the public branch)
+       ...INTERNAL_MODELS,
+     ];
+diff -ruN -x .DS_Store a/src/app/services/genaiAgentsService.js b/src/app/services/genaiAgentsService.js
+--- a/src/app/services/genaiAgentsService.js	2026-12-02 12:15:01
++++ b/src/app/services/genaiAgentsService.js	2026-12-02 12:15:01
+@@ -100,6 +100,12 @@
+   const sendMessage = async (input, onChunk, options = {}) => {
+     currentAbortController = new AbortController();
+     const payload = { input };
++    // Settings > AI > Gateway switch (stored with the other AI settings)
++    try {
++      const aiSettings = JSON.parse(localStorage.getItem('aiSettings') || '{}');
++      if (aiSettings.viaGateway) payload.viaGateway = true;
++      if (aiSettings.viaGateway && aiSettings.gatewayGuardrails) payload.gatewayGuardrails = true;
++    } catch { /* settings unreadable: stay direct */ }
+ 
+     // Add conversation ID if we have one
+     if (conversationId) {
+diff -ruN -x .DS_Store a/src/app/settings/gateway/page.js b/src/app/settings/gateway/page.js
+--- a/src/app/settings/gateway/page.js	1970-01-01 01:00:00
++++ b/src/app/settings/gateway/page.js	2026-12-02 12:15:01
+@@ -0,0 +1,7 @@
++"use client";
++
++import SettingsPage from "../../components/settings/SettingsPage";
++
++export default function GatewaySettings() {
++  return <SettingsPage defaultTab="gateway" />;
++}

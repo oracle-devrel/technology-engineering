@@ -1,0 +1,4 @@
+ledger_id,period_name,currency_code,journal_id,line_number,account_key,accounted_dr_minor,accounted_cr_minor
+101,NOV-26,GBP,GL-1001,1,01-6100,10000,0
+101,NOV-26,GBP,GL-1001,2,01-6100,20000,0
+101,NOV-26,GBP,GL-1001,3,01-2210,0,30000

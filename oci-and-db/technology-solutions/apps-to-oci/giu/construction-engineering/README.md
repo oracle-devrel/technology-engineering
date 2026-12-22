@@ -1,17 +1,19 @@
 # Oracle Construction and Engineering applications
- 
-This repository is dedicated to the migration or upgrade of Oracle Construction and Engineering applications to Oracle Cloud Infrastructure (OCI). The intent is to support professionals and organizations transitioning their Oracle Retail environments to OCI by providing an extensive array of essential resources.
 
-These resources aim to offer guidance throughout your migration, enabling you to make informed decisions. Utilize these assets to streamline your migration process and ensure a smooth transition to the OCI platform.
+Use these resources to assess customer-managed Oracle Primavera P6 EPPM and Primavera Unifier deployments and plan a move or upgrade on Oracle Cloud Infrastructure (OCI).
 
-Explore these materials to enhance your migration strategy. We appreciate your participation and are committed to supporting your cloud migration journey.
- 
-Reviewed: 15.05.2026
+Reviewed: 09.12.2026
 
 # Table of Contents
- 
-1. [Team Publications](#team-publications)
-2. [Useful Links](#useful-links)
+
+1. [Release notes](#release-notes)
+2. [Team Publications](#team-publications)
+3. [Useful Links](#useful-links)
+
+# Release notes
+
+- [Primavera P6 EPPM Version 26](https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-project/26/index.html) provides deployment, administration, and integration guidance. Use the [P6 EPPM cumulative feature guidance](https://docs.oracle.com/cd/G48897_01/English/User_Guides/p6_eppm_user/54307.htm) to assess changes from your installed release. Check the tested configurations and retest P6 Professional, Web Services, and integrations used by your deployment.
+- [Primavera Unifier Version 26](https://docs.oracle.com/en/industries/construction-engineering/primavera-unifier/26/) documents deployment-specific capabilities and includes on-premises installation and integration guides. Check the guides for your deployment model before defining an OCI target.
 
 # Team Publications
 
@@ -22,7 +24,7 @@ The reusable assets available in this repository:
 
 # Useful Links
 
-- Primavera P6 EPPM 26 (January 2026) is available for download from [E-deliver site](https://edelivery.oracle.com/osdc/faces/SoftwareDelivery). Read more about the latest release in [the Documentation Library](https://docs.oracle.com/en/industries/construction-engineering/index.html)
+- [Oracle Software Delivery Cloud](https://edelivery.oracle.com/) for entitled software downloads (sign-in required).
 - [Oracle Construction and Engineering Applications documentation](https://docs.oracle.com/en/industries/construction-engineering/index.html)
 - [Oracle Construction and Engineering Applications Lifetime Support Policy](https://www.oracle.com/us/assets/lifetime-support-applications-069216.pdf)
 - [Oracle Primavera P6 EPPM Deployment Categories](https://docs.oracle.com/cd/F51302_01/English/Planning/p6_eppm_performance_sizing/index.htm)
@@ -30,9 +32,9 @@ The reusable assets available in this repository:
 - [The comparison between the main functional areas of P6 and Primavera Cloud](https://docs.oracle.com/cd/E80480_01/English/admin/p6_eppm_migration_guide/246407.htm)
 
 # License
- 
+
 Copyright (c) 2026 Oracle and/or its affiliates.
- 
+
 Licensed under the Universal Permissive License (UPL), Version 1.0.
- 
-See [LICENSE](https://github.com/oracle-devrel/technology-engineering/blob/main/LICENSE) for more details.
+
+See [LICENSE](../../../../../LICENSE.txt) for more details.

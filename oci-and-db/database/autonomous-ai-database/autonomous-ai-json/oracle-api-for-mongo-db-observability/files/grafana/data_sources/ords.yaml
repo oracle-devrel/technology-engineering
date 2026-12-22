@@ -1,0 +1,14 @@
+datasources:
+  - name: Loki
+    uid: eg594frfv9f5sf
+    type: loki
+    access: proxy
+    url: http://YOUR_LOKI_SERVER:3100
+    editable: false
+
+  - name: Prometheus
+    uid: bg4kaj829bbi8c
+    type: prometheus
+    access: proxy
+    url: http://YOUR_PROMETHEUS_SERVER:9090
+    editable: false

@@ -12,7 +12,7 @@ variable "worker_pools" {
       size             = 1
       ocpus            = 1
       memory           = 8
-      boot_volume_size = 100
+      boot_volume_size = 70
     }
 
     # GVA is an optional networking feature of managed nodes.
@@ -25,7 +25,7 @@ variable "worker_pools" {
       placement_ads       = ["1"]
       ocpus               = 1
       memory              = 8
-      boot_volume_size    = 100
+      boot_volume_size    = 70
       network_launch_type = "PARAVIRTUALIZED"
       gva_secondary_vnics = {
         frontend = {
@@ -47,7 +47,7 @@ variable "worker_pools" {
       size                       = 1
       ocpus                      = 1
       memory                     = 8
-      boot_volume_size           = 100
+      boot_volume_size           = 70
       node_labels                = { "node-role/system" = "true" }
       disable_default_cloud_init = true
       cloud_init                 = [{ content_type = "text/cloud-config", content = "cloud-init/system.yml" }]

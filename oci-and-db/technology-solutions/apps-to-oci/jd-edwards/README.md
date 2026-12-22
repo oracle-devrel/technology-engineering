@@ -6,27 +6,39 @@ Contrary to the belief that database-intensive workloads like JD Edwards often d
 
 This solution guide provides a starting point for the Partners/Managed Service Providers/Consultants to understand the key technical requirements and existing business challenges that need to be addressed as part of the migration.
 
-Review Date: 28.07.2026
+Review Date: 09.12.2026
   
 # Table of Contents
 
-1. [Useful Links](#useful-links)
+1. [Release notes](#release-notes)
+2. [Disaster recovery](#disaster-recovery)
+3. [Useful Links](#useful-links)
 
  
+# Release notes
+
+- [JD Edwards EnterpriseOne Release 26](https://docs.oracle.com/cd/E84502_01/learnjde/release26.html) introduced Applications Update 26 and Tools 9.2.26. Its Move and Improve toolkit helps move an existing environment into an updated target. The [January update](https://docs.oracle.com/cd/E84502_01/learnjde/release26-january-update.html) adds Oracle AI Database 26ai support for specific [One-Click Provisioning configurations](https://docs.oracle.com/en/applications/jd-edwards/one-click-provisioning/9.2/eoild/supported-software-versions-lc.html).
+- [EnterpriseOne Tools 9.2.26.6](https://docs.oracle.com/en/applications/jd-edwards/cross-product/9.2/eotup/understanding-encryption-updates-for-selected-enterpriseone-tables.html) uses the EnterpriseOne site key to protect sensitive values in selected tables. Older Tools releases cannot decrypt values saved with the new method. Include this compatibility check and the site key in migration, rollback, and recovery planning.
+
+# Disaster recovery
+
+- [Configure JD Edwards disaster recovery with OCI Full Stack Disaster Recovery](https://docs.oracle.com/en/solutions/config-jde-dr-fsdr/index.html) describes the application architecture, configuration, and implementation for orchestrating recovery on OCI.
+
 # Useful Links
 
+- [JD Edwards starter pack](jde-starterpack/) for workload discovery and architecture planning.
 - [Learn JD Edwards Portal](https://docs.oracle.com/cd/E84502_01/learnjde/index.html)
 - [JD Edwards Documentation](https://docs.oracle.com/en/applications/jd-edwards/index.html)
-- [Strategies to maximize your JD Edwards investment in the cloud](https://blogs.oracle.com/cloud-infrastructure/post/strategies-to-maximize-your-jd-edwards-investment-in-the-cloud)
+- [Strategies to maximize your JD Edwards investment in the cloud](https://blogs.oracle.com/cloud-infrastructure/strategies-to-maximize-your-jd-edwards-investment-in-the-cloud)
 
 ## Architecture Center Publications
 
-- [Deploy Oracle JD Edwards applications in the cloud](https://docs.oracle.com/en/solutions/learn-architecture-deploy-jd-edwards/index.html#GUID-371D284E-4631-4949-BC01-8BCB9F44FB5F)
-- [Learn about migrating JD Edwards EnterpriseOne to Oracle Cloud](https://docs.oracle.com/en/solutions/learn-value-migrate-jde-to-oci/index.html#GUID-BBD48F69-9561-4DFC-94C2-55B764C1AE16) 
+- [Deploy Oracle JD Edwards applications in the cloud](https://docs.oracle.com/en/solutions/learn-architecture-deploy-jd-edwards/index.html)
+- [Learn about migrating JD Edwards EnterpriseOne to Oracle Cloud](https://docs.oracle.com/en/solutions/learn-value-migrate-jde-to-oci/index.html)
 
     ## LiveLabs (Oracle Workshop)
 
-- [Oracle tools and technologies workshops - search for JDE](https://apexapps.oracle.com/pls/apex/r/dbpm/livelabs/home)
+- [Oracle tools and technologies workshops - search for JDE](https://livelabs.oracle.com/ords/r/dbpm/livelabs/home)
 
 
 # License
@@ -35,4 +47,4 @@ Copyright (c) 2026 Oracle and/or its affiliates.
 
 Licensed under the Universal Permissive License (UPL), Version 1.0.
 
-See [LICENSE](https://github.com/oracle-devrel/technology-engineering/blob/folder-structure/LICENSE) for more details.
+See [LICENSE](../../../../LICENSE.txt) for more details.

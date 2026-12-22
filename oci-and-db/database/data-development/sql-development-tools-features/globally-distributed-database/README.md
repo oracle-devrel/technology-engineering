@@ -4,13 +4,24 @@ A <b>Distributed Database</b> is a database scaling technique based on horizonta
 
 A sharded table is partitioned across all shards of the distributed database. Table partitions on each shard are not different from partitions that could be used in an Oracle database that is not sharded.
 
-## Key benefits of Oracle Globally Distributed Database:
+Distribution of partitions across shards is achieved by creating partitions in tablespaces that reside on different shards. Each partition of a sharded table is stored in a separate tablespace: this makes the tablespace as the unit of data distribution in a distributed database.
 
-- Linear Scalability : The Oracle Globally Distributed Database shared–nothing architecture eliminates performance bottlenecks and provides unlimited scalability (up to 1000 shards scaling support);
+A particular configuration of sharded table sharing a common configuration is called Table Family: a sharded table family is a set of tables that are sharded in the same way.
+A chunk is referred as a set of corresponding partitions from all of the tables in a table family: it contains a single partition from each table of a table family. 
 
-- Extreme Availability and Fault Isolation: The failure or slow-down of one shard does not affect the performance or availability of other shards. An unplanned outage or planned maintenance of a shard impacts only the availability of the data on that shard;
+Oracle Globally Distributed AI Database supports several methods you can choose to deploy and distributed sharded table data:
+- System-Managed Data Distribution;
+- User-Defined Data Distribution;
+- Composite Data Distribution;
+- Directory-Based Data Distribution.
 
-- Geographical Distribution of Data:  Globally Distributed Database enables you to deploy a global database, where a single logical db could be distributed over multiple geographies, making it possible to satisfy data privacy regulatory requirements (Data Sovereignty) as well as allows to store particular data close to its consumers (Data Proximity).
+Key benefits of Oracle Globally Distributed Database:
+
+- <b>Linear Scalability</b> : The Oracle Globally Distributed Database shared–nothing architecture eliminates performance bottlenecks and provides unlimited scalability (up to 1000 shards scaling support);
+
+- <b>Extreme Availability and Fault Isolation</b>: The failure or slow-down of one shard does not affect the performance or availability of other shards. An unplanned outage or planned maintenance of a shard impacts only the availability of the data on that shard;
+
+- <b>Geographical Distribution of Data</b>:  Globally Distributed Database enables you to deploy a global database, where a single logical db could be distributed over multiple geographies, making it possible to satisfy data privacy regulatory requirements (Data Sovereignty) as well as allows to store particular data close to its consumers (Data Proximity).
 
 ## Deployment models
 Globally Distributed Database has a flexible deployment model, embracing the Shared-Nothing architecture. Because the database shards do not share any resources, the shards can exist anywhere on a variety of on-premises and cloud systems.
@@ -27,16 +38,14 @@ Oracle Globally Distributed AI Database supports direct, key-based routing from 
 ## Data Replication
 Oracle Globally Distributed Database relies on replication for availability. Oracle Globally Distributed Database provides various means of replication depending on your needs:
 
-- Oracle Data Guard.
-
-- Raft Replication (new in 23ai/26ai).
+- <b>Oracle Data Guard</b>.
+- <b>Raft Replication</b> (new in 26ai).
 
 Replication provides high availability, disaster recovery, and additional scalability for reads.
 A unit of replication can be a shard, a part of a shard, or a group of shards. You can choose either Oracle Data Guard or Raft replication to replicate your data.
 Oracle Globally Distributed Database automatically deploys the specified replication topology to the procured systems, and enables data replication. Replication is declaratively specified using GDSCTL command syntax.
 
-
-Reviewed: 27.10.2026
+Reviewed: 02.12.2026
 
 # Useful Links
 

@@ -3,7 +3,7 @@
 
 module "oke" {
   source         = "oracle-terraform-modules/oke/oci"
-  version        = "5.5.2"
+  version        = "5.5.4"
   compartment_id = var.oke_compartment_id
   # Network module - VCN
   create_vcn                        = false
@@ -24,9 +24,9 @@ module "oke" {
     operator = { create = "never" }
     pub_lb   = { create = "never" }
     int_lb   = { create = "never" }
-    cp       = { create = "never", id = var.cp_nsg_id }
+    cp       = { create = "never", id = local.create_kms_policy || local.create_cross_compartment_compute_policy ? time_sleep.await_precluster_policies[0].triggers.control_plane_nsg_id : var.cp_nsg_id }
     workers  = { create = "never", id = var.worker_nsg_id }
-    pods     = { create = "never", id = var.cni_type == "flannel" ? null : var.pod_nsg_id }
+    pods     = { create = "never", id = local.is_flannel ? null : var.pod_nsg_id }
   }
   # Network module - security
   control_plane_allowed_cidrs = var.cp_allowed_cidr_list
@@ -130,12 +130,14 @@ module "oke" {
   }
 
   # Configure worker pools through the Resource Manager form or Terraform inputs.
-  worker_pools = var.worker_pools
+  # Per-pool pod_nsg_ids override upstream defaults, so retain the managed pod NSG explicitly.
+  worker_pools = {
+    for name, pool in var.worker_pools : name => merge(pool, local.is_flannel ? {} : {
+      pod_nsg_ids = distinct(concat([var.pod_nsg_id], lookup(pool, "pod_nsg_ids", [])))
+    })
+  }
 
   providers = {
     oci.home = oci.home
   }
-  depends_on = [
-    time_sleep.await_precluster_policies
-  ]
 }

@@ -362,6 +362,32 @@ This section describes VMware SDDC high availability.
 
 **OCI Block Storage:** OCI Block Storage provides backend data resiliency within the availability domain. When OCI Block Storage is used as the primary storage option with Oracle Cloud VMware Solution, RAID configuration is not required at the VMware layer; the design relies on the resiliency provided by Oracle Cloud Infrastructure.
 
+
+### Multi-AD Deployments
+
+In OCI regions with three availability domains (ADs), Oracle Cloud VMware Solution (OCVS) can distribute DenseIO ESXi hosts across all three ADs within a single vSphere cluster. Each AD acts as a vSAN fault domain. With a storage policy configured to tolerate the loss of one fault domain, vSAN distributes the components of protected VM objects across ADs so that the data can remain accessible if an entire AD fails.
+
+If an AD becomes unavailable, vSphere HA can restart affected VMs on hosts in the remaining ADs, provided their disks are accessible and enough compute capacity is available. When sizing the cluster, account for the CPU and memory lost with an AD failure and the storage capacity needed for vSAN to restore policy compliance after recovery.
+
+Multi-AD clusters use DenseIO hosts and their local NVMe storage for vSAN. Clusters using standard shapes with OCI Block Storage are deployed within a single AD, where hosts can be distributed across OCI fault domains for resilience.
+
+For more information, see [Oracle Cloud VMware Solution deployment options](https://blogs.oracle.com/cloud-infrastructure/oracle-cloud-vmware-solution-deployment-options).
+
+![OCVS MultiAD](images/ocvs-vsan-multiad-cluster.png)
+
+### Cross-Region vSAN Stretched Clusters
+
+A cross-region vSAN stretched cluster uses two separately deployed OCVS SDDCs as data sites. The ESXi hosts from both sites are brought into a single vSphere cluster, and vSAN synchronously mirrors VM data between the sites according to the assigned storage policy. Oracle tested this design across two OCI Dedicated Regions. Two OCI public regions can also be used if they meet the host and network requirements, including less than 5 ms round-trip latency between the data sites. Oracle's reference design uses matching DenseIO hosts, with at least three hosts per data site.
+
+The vSAN Witness Appliance provides quorum from a third, independent site. It can run in another OCI region or on a licensed ESXi host at an on-premises site, provided it has reliable connectivity to both data sites. The witness stores quorum metadata and the witness links have a less stringent latency requirement. Oracle's reference design specifies less than 200 ms round-trip latency from either data site to the witness.
+
+If a data site fails, vSAN can keep protected data accessible when the surviving site retains quorum with the witness. vSphere HA can then restart affected VMs at the surviving site, which must have enough capacity to run the workloads required during the outage. In Oracle's reference design, the NSX Tier-0 gateway is active at one site at a time. Restoring external connectivity after a site failure requires manual failover and route updates, which should be documented and tested in the recovery runbook.
+
+For more information, see [Deploy a VMware vSAN stretched cluster across OCI regions](https://docs.oracle.com/en/solutions/ocvs-vsan-stretched-cluster/index.html) and the [VMware vSAN Stretched Cluster Guide](https://www.vmware.com/docs/vsan-stretched-cluster-guide).
+
+![OCVS Cross Region Stretched Cluster](images/ocvs-vsan-stretched-cluster.png)
+
+
 #### OCVS Backup
 
 This section describes a proposed backup architecture for A Company Making Everything workloads after migration to Oracle Cloud VMware Solution. Veeam Backup & Replication is shown as an example because it is commonly used with VMware environments. Other backup solutions, such as Commvault, can also be used where they meet the customer's recovery, retention, licensing, and support requirements.
@@ -583,7 +609,6 @@ The architecture diagram shows the overall HCX migration architecture.
 The following features are commonly associated with HCX migration designs. Confirm availability against the customer's VMware license entitlements and the supported HCX version before implementation.
 
 -   Migration
--   Disaster Recovery, subject to lifecycle and support considerations
 -   Network Extension
 
 ##### Migration Options with VMware HCX
@@ -591,8 +616,6 @@ The following features are commonly associated with HCX migration designs. Confi
 **vMotion** - Allows live migration of a virtual machine from the source environment to Oracle Cloud VMware Solution. Depending on HCX license entitlement and version, this may be a serial migration and may not allow parallel live migration of multiple virtual machines. Confirm HCX capabilities and licensing before selecting this method.
 
 **Bulk Migration** - Enables parallel migration of multiple virtual machines. The virtual machines incur downtime equivalent to the restart of the virtual machine on Oracle Cloud VMware Solution. The source virtual machine is preserved and powered off at the source. When there are no changes at the source, HCX powers on the target virtual machine and shuts down the source. The failover operation is orchestrated by HCX.
-
-**Disaster Recovery** - Uses similar replication technology to bulk migration and supports replication with configurable RPOs, controlled failover, reprotection, and failback operations. According to Broadcom HCX release notes, HCX Disaster Recovery has been deprecated and is planned for removal in a future release. It should not be selected as the strategic disaster recovery platform for new enterprise designs unless the customer has explicitly accepted the lifecycle and support implications. For enterprise disaster recovery and business continuity, evaluate VMware Site Recovery Manager as part of the [VMware Live Recovery](https://www.vmware.com/products/cloud-infrastructure/advanced-services/live-recovery) portfolio, or third-party solutions such as Zerto, RackWare, and Veeam.
 
 ##### Network Extension
 
@@ -621,15 +644,13 @@ Sample sizing of the OCVS environment is depicted in the table below.
 -   This is a mixed environment between physical nodes and VMware virtual machines; oversubscription details are not relevant to the proposed sizing.
 -   We have considered a 1:2 core-to-vCPU ratio, which provides strong performance for converted physical workloads and VMware workloads.
 -   Oracle Cloud VMware Solution compute offers flexible DenseIO and Standard Shapes for sizing current capacity requirements.
--   It is recommended to start with a 4-node cluster and add servers on demand as needed.
 -   Block Storage with Oracle Cloud VMware Solution DenseIO allows storage to scale without adding server capacity.
 -   Oracle Cloud VMware Solution deployments with Standard Shapes use Block Storage as the primary storage option.
 
 **BoQ Notes:**
 
 1.  New Oracle Cloud VMware Solution capacity must use the BYOL model. Existing eligible VMware VCF subscription entitlements must be validated with Broadcom or an authorized VMware partner, registered in Oracle Cloud VMware Solution License Management, allocated to the target OCI region, and selected during SDDC provisioning, workload cluster creation, or ESXi host scale-out.
-2.  Long-term license-included Oracle Cloud VMware Solution SKUs, including monthly, 1-year, and 3-year license-included options, were discontinued effective March 22, 2026. New SDDCs could be deployed using the license-included model until March 21, 2026, and existing SDDCs could continue scaling out with hourly license-included hosts until May 20, 2026. After these dates, all new Oracle Cloud VMware Solution capacity must be provisioned using BYOL.
-3.  HCX, VMware Live Recovery, Site Recovery Manager, Veeam, Zerto, RackWare, and any other migration, disaster recovery, backup, or operations tooling must be licensed according to the customer's entitlement and vendor agreement. Do not assume any VMware component is included with Oracle Cloud VMware Solution unless validated during commercial and technical discovery.
+2.  HCX, VMware Live Recovery, Site Recovery Manager, Veeam, Zerto, RackWare, and any other migration, disaster recovery, backup, or operations tooling must be licensed according to the customer's entitlement and vendor agreement. Do not assume any VMware component is included with Oracle Cloud VMware Solution unless validated during commercial and technical discovery.
 
 | Part \# | Product Name                                     | Metric                                  | Quantity |
 |:--------|:-------------------------------------------------|:----------------------------------------|:---------|

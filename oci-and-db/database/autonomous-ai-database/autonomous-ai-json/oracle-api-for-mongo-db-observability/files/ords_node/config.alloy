@@ -1,0 +1,29 @@
+logging {
+  level = "info"
+}
+
+loki.source.file "ords_mongo" {
+  targets = [
+    {
+      __path__         = "/path/to/ords_access_log_dir/*.log*",
+      __path_exclude__ = "/path/to/ords_access_log_dir/*.{lck,gz,zip}",
+      job              = "ords-mongo",
+      host             = constants.hostname,
+    },
+  ]
+
+  file_match {
+    enabled     = true
+    sync_period = "5s"
+  }
+
+  tail_from_end = true
+
+  forward_to = [loki.write.main.receiver]
+}
+
+loki.write "main" {
+  endpoint {
+    url = "http://<loki_hostname_or_ip_address>:3100/loki/api/v1/push"
+  }
+}

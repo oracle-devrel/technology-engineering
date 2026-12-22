@@ -40,6 +40,7 @@ This page contains information and useful links regarding Compute services that 
 - [Olygo Github: OCI Object Storage Refresh Data Replication ](https://github.com/Olygo/OCI-OS_RefreshDataReplication)
 - [Olygo Github: OCI Cloud-Init WinPwd Update](https://github.com/Olygo/CloudInit_WinPwd_Update)
 - [Olygo Github: OCI PowerShell 7 Launch Instance](https://github.com/Olygo/OCI_Pwsh_Launch_Instance)
+- [Olygo Github: OCI Post Quantum SSH](https://github.com/Olygo/post-quantum-ssh)
 
 - [Dezma Github: Open MPI on OCI ARM Compute Shapes](https://github.com/dezma/OpenMPI-OCI-ARM)
 - [Dezma Github: OSU Benchmarks on OCI ARM Compute Shapes](https://github.com/dezma/OCI-HPC-ARM-EXAMPLES/tree/main/OSU-Benchmarks)

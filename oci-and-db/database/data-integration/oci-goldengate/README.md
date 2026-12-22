@@ -41,6 +41,15 @@ Reviewed: 22.09.2026
 
 # Useful Links
 
+- [OCI GoldenGate Announces AI Data Catalog for Iceberg Lakehouses](https://blogs.oracle.com/dataintegration/oci-goldengate-announces-ai-data-catalog-for-iceberg-lakehouses)
+  - Blog that is announcing the general availability of Oracle AI Data Catalog (AICAT) as an OCI GoldenGate deployment type, along with native AICAT integration for Iceberg Replicat in OCI GoldenGate Big Data deployments.
+
+- [Moving Data from Snowflake to Oracle AI Database with OCI GoldenGate](https://blogs.oracle.com/dataintegration/moving-data-from-snowflake-to-oracle-ai-database-with-oci-goldengate)
+  - Blog that will describe how a capture mechanism works in Snowflake and how to leverage that to move data from Snowflake with OCI GoldenGate
+
+- [Snowflake to Lakehouse Replication Made Simple with OCI GoldenGate](https://youtu.be/yBMXLdhCg4I)
+  - Video of a presentation and a step-by-step guide on how to create a replication from Snowflake
+
 - [Deploy GG@Azure using Azure Native UI](https://blogs.oracle.com/dataintegration/announcing-native-ui-for-oracle-goldengate-on-oracle-ai-databaseazure)
   - Blog that will guide you step-by-step how you can deploy GG@Azure and create connections using Azure Native UI 
 

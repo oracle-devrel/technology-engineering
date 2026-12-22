@@ -330,34 +330,6 @@ Oracle discontinued new long-term license-included Oracle Cloud VMware Solution 
 VMware HCX Disaster Recovery can provide basic virtual machine protection capabilities, but HCX DR has been deprecated by Broadcom and is planned for removal in a future HCX release. For enterprise disaster recovery and business continuity, VMware Site Recovery Manager, now part of the [VMware Live Recovery](https://www.vmware.com/products/cloud-infrastructure/advanced-services/live-recovery) portfolio, should be evaluated. VMware Site Recovery Manager automates and orchestrates failover, failback, and non-disruptive testing of virtual machines between sites to help minimize downtime and prevent data loss. Third-party solutions such as Zerto, RackWare, and Veeam can also be used where they better align with customer recovery objectives, operational model, or existing tooling.
 
 
-#### Disaster recovery architecture with VMware HCX
-
-VMware HCX is an application mobility platform that enables migration, workload rebalancing, and limited disaster recovery use cases for virtual machines between an on-premises VMware environment and an Oracle Cloud VMware Solution SDDC. HCX Disaster Recovery protects virtual workloads managed by VMware vSphere, whether those workloads are deployed in a private cloud or public cloud environment.
-
-The VMware HCX implementation includes activities at both the on-premises site and the cloud site. The HCX Manager implementation and configuration in Oracle Cloud is handled as part of the Oracle Cloud VMware Solution SDDC provisioning process. As a result, only minimal Oracle Cloud-side configuration is required after provisioning; most remaining tasks are related to pairing, connectivity, service mesh configuration, and workload protection.
-
-The following image illustrates the solution overview for VMware HCX implementation with Oracle Cloud VMware Solution.
-
-![OCVS DR Architecture using HCX](images/HCXarchitecture.png)
-
-HCX Disaster Recovery uses VMware vSphere Replication technology to transfer virtual machine disk data. When protection is enabled for a virtual machine, the replication engine first performs a full synchronization of the virtual machine data to the target datastore. After the baseline synchronization completes, the system performs delta synchronizations, replicating only changed data blocks. Because HCX DR is deprecated, it should not be selected as the strategic disaster recovery platform for new enterprise designs unless the customer has explicitly accepted the lifecycle and support implications.
-
-Delta synchronization occurs according to the recovery point objective (RPO) configured for the virtual machine and creates a replication instance. The selectable RPO ranges from 5 minutes to 24 hours. For example, an RPO of 2 hours means the maximum tolerated data loss for that virtual machine is 2 hours.
-
-##### Licensing
-
-HCX licensing must be reviewed as part of the customer's VMware BYOL position. The licensing and entitlement model can vary by VMware software bundle, Oracle Cloud VMware Solution shape, and commercial agreement. Do not assume that HCX or other VMware components are license-included with Oracle Cloud VMware Solution.
-
-Evaluate the HCX license level against the required migration and mobility features before selecting an approach. For more information about HCX license differences, see the following documentation:
-
-[HCX License types](https://docs.oracle.com/en-us/iaas/Content/VMware/Concepts/ocvsoverview.htm#aboutsoftware__hcx-license-types)
-
-__Please note:__ According to [Broadcom’s official release notes for VMware HCX 4.11](https://techdocs.broadcom.com/us/en/vmware-cis/hcx/vmware-hcx/4-11/hcx-4-11-release-notes/vmware-hcx-411-release-notes.html),
-the **HCX Disaster Recovery (HCX DR)** feature has been **deprecated** and is planned for removal in a future release.
-
-__Please note:__ Check the VMware interoperability matrix to confirm VMware HCX compatibility with the source vSphere environment.
-
-
 #### Disaster recovery architecture with VMware Site Recovery Manager
 
 VMware Site Recovery Manager is an enterprise-grade disaster recovery and business continuity solution for VMware environments. Site Recovery Manager is now part of the [VMware Live Recovery](https://www.vmware.com/products/cloud-infrastructure/advanced-services/live-recovery) portfolio and provides disaster recovery, site migration, and non-disruptive recovery testing capabilities. It provides more advanced orchestration than VMware HCX Disaster Recovery and should be evaluated as the preferred VMware-native disaster recovery option for enterprise workloads.
@@ -375,6 +347,13 @@ Site Recovery Manager extends the VMware virtual infrastructure platform to supp
 The following diagram shows a high-level architecture for disaster recovery to Oracle Cloud VMware Solution with Site Recovery Manager.
 
 ![High-level disaster recovery to OCVS with SRM](images/SRMDRtoOCVS.png)
+
+### Licensing
+
+Site Recovery Manager is now bundled as part of VCF and can not be purchased separately
+Packaging Update. As of November 2, 2026, VMware Site Recovery Manager (SRM)—formerly VMware Live Site Recovery (VLSR)—is no longer sold standalone. The disaster recovery capabilities that were part of SRM/VLSR are now included in VMware Cloud Foundation (VCF) and VMware vSphere Foundation (VVF). All existing active VCF and VVF subscription customers are entitled to SRM. 
+
+Ineligible Licenses. Customers with perpetual VMware Cloud Foundation licenses, with or without active Support and Subscription (SnS), are not entitled to utilize VMware Site Recovery Manager (SRM) detailed above. Customers must purchase VMware Cloud Foundation or VMware vSphere Foundation subscriptions to utilize SRM.
 
 #### Third-party disaster recovery solutions
 

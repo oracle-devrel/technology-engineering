@@ -218,6 +218,11 @@ resource "time_sleep" "await_precluster_policies" {
 
   create_duration = "30s"
 
+  # Gate the cluster through its NSG attachment rather than deferring every module data source.
+  triggers = {
+    control_plane_nsg_id = var.cp_nsg_id
+  }
+
   depends_on = [
     oci_identity_policy.oke_policy_kms,
     oci_identity_policy.oke_policy_cross_compartment_compute,

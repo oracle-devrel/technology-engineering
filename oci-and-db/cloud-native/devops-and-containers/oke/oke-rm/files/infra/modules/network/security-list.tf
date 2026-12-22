@@ -470,6 +470,42 @@ resource "oci_core_security_list" "msg_sl" {
   freeform_tags  = var.tag_value.freeformTags
   defined_tags   = var.tag_value.definedTags
 
+  dynamic "ingress_security_rules" {
+    for_each = local.osak_subnet_rules
+
+    content {
+      description = "Allow OKE clients to reach OCI Streaming with Apache Kafka"
+      source      = ingress_security_rules.value.cidr
+      source_type = "CIDR_BLOCK"
+      protocol    = local.tcp_protocol
+      stateless   = true
+
+      tcp_options {
+        min = ingress_security_rules.value.port
+        max = ingress_security_rules.value.port
+      }
+    }
+  }
+
+  dynamic "egress_security_rules" {
+    for_each = local.osak_subnet_rules
+
+    content {
+      description      = "Allow OCI Streaming with Apache Kafka replies to OKE clients"
+      destination      = egress_security_rules.value.cidr
+      destination_type = "CIDR_BLOCK"
+      protocol         = local.tcp_protocol
+      stateless        = true
+
+      tcp_options {
+        source_port_range {
+          min = egress_security_rules.value.port
+          max = egress_security_rules.value.port
+        }
+      }
+    }
+  }
+
   # Ingress rules and their corresponding egress
   ingress_security_rules {
     description = "Required to enable Path MTU Discovery to work, and non-OCI communication"

@@ -28,25 +28,7 @@ OCID of a dynamic resource group that uses the displayed matching rule.
 
 ## Additional OKE policies
 
-Cluster creation does not reveal every capability that applications will use later.
-Create additional policies when workloads or node pools use any of these features:
-
-- IPv6 with the VCN-native CNI
-- Customer-managed keys for worker boot volumes, persistent block volumes, or
-  file systems
-- Cloud Controller Manager updates to load balancer or network load balancer NSGs
-- Reserved public IP addresses for load balancers or network load balancers
-- Load balancers, network load balancers, or attached NSGs in another compartment
-- Statically provisioned volume snapshots in another compartment
-- Dynamic file-system provisioning with the FSS CSI driver
-- Defined tag namespaces in another compartment
-- Worker-node replacement or reboot with a custom image
-- OCI Certificates attached to load balancers
-- Zero Trust Packet Routing security attributes
-- Managed node pools using capacity reservations, host groups, or compute clusters
-
-These policies are not created automatically because they depend on Kubernetes
-annotations, storage classes, node-pool settings, or target resources that are not
-inputs to this stack. Review the complete
+Some workloads need more access than the stack grants. Check the
 [OKE policy collection](https://github.com/oracle-devrel/technology-engineering/blob/main/oci-and-db/cloud-native/devops-and-containers/oke/oke-policies/policies.md)
-and confirm current syntax in the linked OCI documentation before enabling a feature.
+if you use features such as cross-compartment load balancers, reserved public
+IPs, OCI Certificates, or customer-managed keys for worker and storage volumes.

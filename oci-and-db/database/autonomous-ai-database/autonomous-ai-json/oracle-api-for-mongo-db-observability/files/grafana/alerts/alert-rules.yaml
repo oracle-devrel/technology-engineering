@@ -1,0 +1,152 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: ORDS Alerts
+      folder: ORDS Alerts
+      interval: 1m
+      rules:
+        - uid: fg5xdnac7qdxcd
+          title: ORDS Connection Pool Usage ≥ 90%
+          condition: D
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: bg4kaj829bbi8c
+              model:
+                datasource:
+                    type: prometheus
+                    uid: bg4kaj829bbi8c
+                editorMode: code
+                expr: |-
+                    sum by (pool_name) (
+                      db_client_connections_usage{state="used"}
+                    )
+                hide: false
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: bg4kaj829bbi8c
+              model:
+                datasource:
+                    type: prometheus
+                    uid: bg4kaj829bbi8c
+                editorMode: code
+                expr: |-
+                    sum by (pool_name) (
+                      db_client_connections_max
+                    )
+                hide: false
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: B
+            - refId: D
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params: []
+                      reducer:
+                        params: []
+                        type: avg
+                      type: query
+                datasource:
+                    name: Expression
+                    type: __expr__
+                    uid: __expr__
+                expression: ($A >= 0.9 * $B) && ($B > 0)
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: D
+                type: math
+          noDataState: NoData
+          execErrState: Error
+          keepFiringFor: 5m
+          labels:
+            Component: Connection Pool
+            Service: ""
+            Severity: Critical
+          isPaused: false
+          notification_settings:
+            receiver: Witold Swierzy
+        - uid: bg5xid8ds7ta8b
+          title: ORDS MongoDB — ≥ 2 Errors in 1 Minute
+          condition: C
+          data:
+            - refId: A
+              queryType: instant
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: eg594frfv9f5sf
+              model:
+                datasource:
+                    type: loki
+                    uid: eg594frfv9f5sf
+                editorMode: code
+                expr: |-
+                    sum(
+                      count_over_time(
+                        {job="ords-mongo"}
+                        | json cmd="cmd", fullstack="fullstack"
+                        | __error__=""
+                        | cmd!=""
+                        | fullstack!=""
+                        [1m]
+                      )
+                    ) or vector(0)
+                intervalMs: 1000
+                maxDataPoints: 43200
+                queryType: instant
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 2
+                        type: gte
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          keepFiringFor: 5m
+          isPaused: false
+          notification_settings:
+            receiver: Witold Swierzy

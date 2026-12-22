@@ -16,6 +16,23 @@ variable "region" {
 
 # NETWORK
 
+variable "cp_subnet_is_private" {
+  description = "Known control-plane subnet placement; null discovers an existing subnet."
+  type        = bool
+  default     = null
+}
+
+variable "lb_subnet_type" {
+  description = "Known default LB subnet type, or auto to discover an existing subnet."
+  type        = string
+  default     = "auto"
+  nullable    = false
+  validation {
+    condition     = contains(["auto", "none", "internal", "external"], var.lb_subnet_type)
+    error_message = "lb_subnet_type must be auto, none, internal, or external."
+  }
+}
+
 variable "network_compartment_id" {
   type = string
   validation {
@@ -96,8 +113,8 @@ variable "cp_allowed_cidr_list" {
   type    = list(string)
   default = ["0.0.0.0/0"]
   validation {
-    condition     = length(var.cp_allowed_cidr_list) > 0 && alltrue([for cidr in var.cp_allowed_cidr_list : can(cidrnetmask(cidr))])
-    error_message = "cp_allowed_cidr_list must contain at least one valid IPv4 CIDR block."
+    condition     = alltrue([for cidr in var.cp_allowed_cidr_list : can(cidrnetmask(cidr))])
+    error_message = "cp_allowed_cidr_list must contain valid IPv4 CIDR blocks."
   }
 }
 
@@ -164,6 +181,17 @@ variable "enable_cert_manager" {
 variable "enable_metrics_server" {
   type    = bool
   default = true
+}
+
+variable "kubeproxy_mode" {
+  description = "Whether to enable custom ConfigMap ownership on the OKE KubeProxy add-on."
+  type        = string
+  default     = "iptables"
+  nullable    = false
+  validation {
+    condition     = contains(["iptables", "nftables"], var.kubeproxy_mode)
+    error_message = "kubeproxy_mode must be iptables or nftables."
+  }
 }
 
 # SECURITY

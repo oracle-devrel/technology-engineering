@@ -26,6 +26,8 @@ Reviewed: 26.08.2026
 
 # Useful Links
 
+
+- [OCI Database Migration service adds support for Azure Blob Storage and Google Cloud Storage](https://blogs.oracle.com/dataintegration/oci-dms-adds-native-azure-blob-storage-and-google-cloud-storage-support)
 - [OCI Database Migration service adds support for Oracle AI Database@Azure](https://blogs.oracle.com/dataintegration/oci-database-migration-service-adds-support-for-database-at-azure)
 - [OCI Database Migration service adds support for Oracle AI Database@AWS](https://blogs.oracle.com/dataintegration/oci-database-migration-service-adds-support-for-oracle-ai-databaseaws)
 - [OCI Database Migration Product Page](https://www.oracle.com/cloud/database-migration)

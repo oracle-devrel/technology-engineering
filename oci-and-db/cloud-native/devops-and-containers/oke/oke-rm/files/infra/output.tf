@@ -8,14 +8,18 @@ output "vcn_id" {
   }
 
   precondition {
-    condition     = !var.enable_drg || var.create_vcn
-    error_message = "DRG creation is available only when this stack creates the VCN."
+    condition     = !var.enable_drg || var.create_drg || var.drg_id != null
+    error_message = "drg_id is required when DRG support is enabled without creating a DRG."
   }
 
   precondition {
     condition     = !var.create_additional_pod_cidr || length(var.additional_pod_cidr) > 0
     error_message = "additional_pod_cidr must not be empty when create_additional_pod_cidr is true."
   }
+}
+
+output "gateway_names" {
+  value = module.network.gateway_names
 }
 
 output "cp_subnet_id" {
@@ -61,6 +65,8 @@ output "msg_subnet_id" {
 output "cp_nsg_id" {
   description = "OCID of the network security group for the OKE control plane."
   value       = module.network.cp_nsg_id
+  # The cluster must wait for routing and security rules, not just the NSG container.
+  depends_on = [module.network]
 }
 
 output "worker_nsg_id" {
