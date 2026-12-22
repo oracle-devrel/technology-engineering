@@ -46,13 +46,13 @@ As a living document, this content will evolve over the course of the engagement
 
 *Example:*
 
-A Company Making Everything, headquartered in Frankfurt, Germany, is the largest e-commerce company, employing 2000 individuals at this location and generating millions in annual sales. The organization operates a network of subsidiaries that contribute to its overall revenue.
+A Company Making Everything, headquartered in Frankfurt, Germany, is the largest e-commerce company, employing 2,000 individuals at this location and generating millions in annual sales. The organization operates a network of subsidiaries that contribute to its overall revenue.
 
 An existing Oracle Cloud Infrastructure (OCI) customer, the company currently utilizes various OCI services, including network, compute, storage, and databases, within the OCI Frankfurt Region. Their on-premises infrastructure hosts containerized workloads on the Red Hat OpenShift Container Platform. As part of their data center (DC) exit strategy, they are seeking Red Hat OpenShift support on OCI to facilitate the migration of these workloads and potentially expand their existing OpenShift environment during the transition.
 
 The company’s mission-critical production and test/development workloads are hosted on a containerized platform, necessitating a like-for-like solution in OCI that meets their stringent availability and performance requirements. To ensure minimal service disruption, they aim for a quick and seamless migration of their containerized workloads to OCI before their current data center contract expires. OpenShift on OCI provides a customer-managed, flexible, highly scalable, and cost-effective platform to host these critical workloads.
 
-Additionally, the company is exploring OCI’s advanced capabilities to modernize their workloads with Artificial Intelligence (AI) by leveraging OCI’s core GPU infrastructure integrated with Red Hat OpenShift.
+Additionally, the company is exploring OCI’s advanced capabilities to modernize their workloads with artificial intelligence (AI) by leveraging OCI’s core GPU infrastructure integrated with Red Hat OpenShift.
 
 ## Executive Summary
 
@@ -62,7 +62,7 @@ Additionally, the company is exploring OCI’s advanced capabilities to moderniz
 
 A Company Making Everything has launched a strategic program for FY27 called EXAMPLE, focusing on application modernization and leveraging AI to drive innovation. A key objective of this initiative is to reduce IT estate spending by 15% during the fiscal year while investing in new technologies. Oracle can support this transformation by providing cost-effective solutions through OCI's next-generation platform integrated with Red Hat's container platform, enabling the company to optimize IT costs while fostering innovation.
 
-The IT department at A Company Making Everything aims to empower other lines of business (LoBs) by leveraging technology as a core pillar. This approach enables faster time-to-market for applications and business solutions, helping the company maintain its competitive edge.
+The IT department at A Company Making Everything aims to empower other lines of business (LoBs) by leveraging technology as a core pillar. This approach enables faster time to market for applications and business solutions, helping the company maintain its competitive edge.
 
 OpenShift on OCI is a customer-managed containerized platform that combines the strengths of both OCI and Red Hat, offering a flexible, high-performance infrastructure for hosting mission-critical containerized workloads. Key benefits include:
 
@@ -71,7 +71,7 @@ OpenShift on OCI is a customer-managed containerized platform that combines the 
 - **Support for AI Modernization:** OpenShift on OCI provides a robust foundation for developing AI models and embracing modern application development.
 - **Global Deployment Options:** OCI offers diverse deployment choices, including Dedicated Region Cloud at Customer (DRCC), Commercial OCI and Sovereign Regions worldwide.
 
-Since OpenShift remains consistent across environments, no additional effort is required to migrate mission-critical applications, build disaster recovery setups, or implement new Greenfield projects. OpenShift on OCI empowers customers to modernize, optimize, and innovate, all within a unified and cost-effective platform.
+Since OpenShift remains consistent across environments, no additional effort is required to migrate mission-critical applications, build disaster recovery setups, or implement new greenfield projects. OpenShift on OCI empowers customers to modernize, optimize, and innovate, all within a unified and cost-effective platform.
 
 # Workload Requirements and Architecture
 
