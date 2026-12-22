@@ -292,11 +292,11 @@ A Company Making Everything is responsible for implementing and maintaining the 
 
 The OpenShift architecture heavily relies on core OCI infrastructure services, including compute, storage, and networking, and adheres to the recommended guidelines for implementing the Oracle Enterprise Landing Zone v2 architecture.
 
-To ensure best practices for integrating the OCI landing zone with the OpenShift architecture, refer to the guidelines provided in the [Oracle Enterprise Landing Zone v2 Architecture](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/landing-zone-v2.htm)
+To ensure best practices for integrating the OCI landing zone with the OpenShift architecture, refer to the guidelines provided in the [Oracle Enterprise Landing Zone v2 Architecture](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/landing-zone-v2.htm).
 
-The sample Landing Zone architecture for OpenShift, as depicted in the diagram below, demonstrates the application of security guidelines at the compartment level. This includes configuring users, groups, and the necessary IAM policies to ensure proper segregation between various OpenShift Container Platform (OCP) clusters and other OCI resources. 
+The sample landing zone architecture for OpenShift, as depicted in the diagram below, demonstrates the application of security guidelines at the compartment level. This includes configuring users, groups, and the necessary IAM policies to ensure proper segregation between various OpenShift Container Platform (OCP) clusters and other OCI resources. 
 
-OCI provides complete automation for deploying OpenShift clusters using the Assisted Installation method. With this approach, Terraform scripts automatically provision the OpenShift infrastructure resources within a dedicated VCN and compartment, ensuring alignment with OCI security best practices and Landing Zone guidelines. The link to the TF resource manager stack can be found here [OCI OpenShift Quickstart](https://github.com/oracle-quickstart/oci-openshift) 
+OCI provides complete automation for deploying OpenShift clusters using the Assisted Installation method. With this approach, Terraform scripts automatically provision the OpenShift infrastructure resources within a dedicated VCN and compartment, ensuring alignment with OCI security best practices and landing zone guidelines. The link to the Terraform resource manager stack can be found here [OCI OpenShift Quickstart](https://github.com/oracle-quickstart/oci-openshift).
 
 ![OpenShift Landing Zone Architecture](images/ocplandingzone.jpg)
 
