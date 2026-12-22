@@ -77,23 +77,23 @@ Since OpenShift remains consistent across environments, no additional effort is 
 
 ## Overview
 
-Oracle provides comprehensive support in planning, architecting, prototyping, and managing OpenShift implementations on Oracle Cloud for various use cases. These include greenfield implementations to modernize workloads, migration of containers from existing OpenShift platforms, and establishing disaster recovery environments.
+Oracle provides comprehensive support in planning, architecting, prototyping, and managing OpenShift implementations on Oracle Cloud for various use cases. These include greenfield implementations to modernize workloads, migration of containers from existing OpenShift platforms, and establishment of disaster recovery environments.
 
 For A Company Making Everything, Oracle will assist in designing and deploying the target OpenShift architecture in OCI, tailored to the company’s specific business and technical requirements. Oracle’s expertise will ensure the successful setup of the environment and the necessary ecosystem around OpenShift on OCI. The implementation will take place in Oracle Cloud Infrastructure in the [INSERT REGION] region.
 
 **Thus, the objectives of this document are to:**
 
-1.  **Assess the Existing Architecture:** Collaboratively review the current architecture, align it with relevant Oracle OCI services focused on Red Hat OpenShift, and propose a high-level, tailored OpenShift architecture design within OCI.
+1.  **Assess the Existing Architecture:** Collaboratively review the current architecture, align it with relevant OCI services focused on Red Hat OpenShift, and propose a high-level, tailored OpenShift architecture design within OCI.
 2.  **Define Oracle Cloud Lift Services Scope:** Outline the scope of Oracle Cloud Lift Services to assist A Company Making Everything in setting up the required infrastructure and deploying OpenShift based on the agreed-upon target cloud architecture in OCI.
 
-The primary purpose of this document [Document Purpose]{#document-purpose} is to outline the high-level objectives for successfully implementing Red Hat OpenShift on Oracle Cloud Infrastructure (OCI). These objectives include:
+The primary purpose of this document [Document Purpose](#document-purpose) is to outline the high-level objectives for successfully implementing Red Hat OpenShift on Oracle Cloud Infrastructure (OCI). These objectives include:
 
 - **Architecture Guidelines:** Provide architectural guidance tailored to A Company Making Everything’s requirements for the target OCI cloud architecture.
-Solution Integration: Ensure the solution aligns seamlessly with A Company Making Everything’s existing OCI ecosystem.
+- **Solution Integration:** Ensure the solution aligns seamlessly with A Company Making Everything’s existing OCI ecosystem.
 - **Comprehensive OpenShift Aspects:** Address all OpenShift-related considerations, including security, networking, compute, and storage, required to implement the target cloud architecture.
 - **High Availability and Resilience:** Define OpenShift-related aspects for ensuring high availability, workload uptime, and storage replication to meet operational requirements.
 - **Implementation:** Implement OpenShift on OCI based on the agreed installation methodology, supported by a robust design and architecture.
-LIFT/Consulting Services Scope: Define the scope of Oracle LIFT or consulting services required to support A Company Making Everything’s workload migration and deployment in OCI.
+- **LIFT/Consulting Services Scope:** Define the scope of Oracle LIFT or consulting services required to support A Company Making Everything’s workload migration and deployment in OCI.
 
 ## Non-Functional Requirements
 
@@ -103,10 +103,10 @@ At the time of this document's creation, no specific regulatory or compliance re
 
 ### Environments
 
-| Environment | Target Size of the OCP Cluster | Location | Scope           |
-|:------------|:-------------------|:---------|:----------------|
-| ENV NAME    | 100%               | LOCATION | Workload - Lift |
-| ENV NAME    | 100%                | LOCATION | Workload - Lift |
+| Environment | Target Size of the OCP Cluster | Location | Scope                               |
+|:------------|:-------------------------------|:---------|:------------------------------------|
+| ENV NAME    | 100%                           | LOCATION | Workload - Lift/Consulting Services |
+| ENV NAME    | 100%                           | LOCATION | Workload - Lift/Consulting Services |
 
 ### High Availability and Disaster Recovery Requirements
 
