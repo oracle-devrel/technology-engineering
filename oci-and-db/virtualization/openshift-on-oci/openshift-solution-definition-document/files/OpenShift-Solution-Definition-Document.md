@@ -177,12 +177,12 @@ Below is the current high-level architecture of the customer's on-premises OpenS
 
 **Operating System:**
 
-- Red Hat Core OS
+- Red Hat Enterprise Linux CoreOS (RHCOS)
 
 **Database Systems:**
 
 - Oracle Databases for containers
-- PosgreSQL DB  
+- PosgreSQL  
 
 **Red Hat Subscriptions**
 
@@ -192,15 +192,15 @@ Below is the current high-level architecture of the customer's on-premises OpenS
 
 ### Mandatory Security Best Practices
 
-The safety of the A Company Making Everything's Oracle Cloud Infrastructure (OCI) environment and data is the A Company Making Everything’s priority.
+A Company Making Everything prioritizes the security of its Oracle Cloud Infrastructure (OCI) environment and data.
 
-The following table of OCI Security Best Practices lists the recommended topics to provide a secure foundation for every OCI implementation. It applies to new and existing tenancies and should be implemented before the Workload defined in this document will be implemented.
+The following table lists OCI security best practices for establishing a secure foundation in new and existing tenancies. A Company Making Everything should implement these practices before deploying the Workload defined in this document.
 
 Workload-related security requirements and settings like tenancy structure, groups, and permissions are defined in the respective chapters.
 
 Any deviations from these recommendations needed for the scope of this document will be documented in the chapters below. They must be approved by A Company Making Everything.
 
-A Company Making Everything is responsible for implementing, managing, and maintaining all listed topics.
+A Company Making Everything is responsible for implementing and maintaining the security controls listed in the table.
 
 <table style="width:25%;">
 <colgroup>
