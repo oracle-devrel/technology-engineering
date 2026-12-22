@@ -219,49 +219,49 @@ A Company Making Everything is responsible for implementing and maintaining the 
 <tr class="odd">
 <td>User Management</td>
 <td>IAM Default Domain</td>
-<td><p>Multi-factor Authentication (MFA) should be enabled and enforced for every non-federated OCI user account.</p>
+<td><p>Multi factor authentication (MFA) should be enabled and enforced for every non-federated OCI user account.</p>
 <ul>
-<li>For configuration details see <a href="https://docs.oracle.com/en-us/iaas/Content/Identity/mfa/understand-multi-factor-authentication.htm">Managing Multi-Factor Authentication</a>.</li>
+<li>For configuration details, see <a href="https://docs.oracle.com/en-us/iaas/Content/Identity/mfa/understand-multi-factor-authentication.htm">Managing Multi-Factor Authentication</a>.</li>
 </ul>
-<p>In addition to enforcing MFA for local users, Adaptive Security will be enabled to track the Risk Score of each user of the Default Domain.</p>
+<p>In addition to enforcing MFA for local users, Adaptive Security will be enabled to track each user's risk score in the Default Domain.</p>
 <ul>
-<li>For configuration details see <a href="https://docs.oracle.com/en-us/iaas/Content/Identity/adaptivesecurity/overview.htm">Managing Adaptive Security and Risk Providers</a>.</li>
+<li>For configuration details, see <a href="https://docs.oracle.com/en-us/iaas/Content/Identity/adaptivesecurity/overview.htm">Managing Adaptive Security and Risk Providers</a>.</li>
 </ul></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>OCI Emergency Users</td>
-<td><p>A maximum of <strong>three</strong> non-federated OCI user accounts should be present with the following requirements:</p>
+<td><p>The tenancy should have no more than <strong>three</strong> non-federated OCI emergency user accounts. Each account should meet the following requirements:</p>
 <ul>
-<li>Username does not match any username in the Customer’s Enterprise Identity Management System</li>
-<li>Are real humans.</li>
-<li>Have a recovery email address that differs from the primary email address.</li>
-<li>User capabilities have Local Password enabled only.</li>
-<li>Has MFA enabled and enforced (see IAM Default Domain).</li>
+<li>Use a username that does not match any username in the customer’s enterprise identity management system</li>
+<li>Assign the account to an individual.</li>
+<li>Use a recovery email address that differs from the primary email address.</li>
+<li>Enable only the <strong>Local Password</strong> capability.</li>
+<li>Enable and enforce MFA as described under <strong>IAM Default Domain</strong>.</li>
 </ul></td>
 </tr>
 <tr class="odd">
 <td></td>
 <td>OCI Administrators</td>
-<td><p>Daily business OCI Administrators are managed by the Customer’s Enterprise Identity Management System. This system is federated with the IAM Default Domain following these configuration steps:</p>
+<td><p>OCI Administrators who perform day-to-day operations are managed by the Customer’s Enterprise Identity Management System. This system is federated with the IAM Default Domain following these configuration steps:</p>
 <ul>
 <li>Federation Setup</li>
 <li>User Provisioning</li>
-<li>For configuration guidance for major Identity Providers see the OCI IAM Identity Domain tutorials.</li>
+<li>For configuration guidance with major Identity Providers, see the OCI IAM Identity Domain tutorials.</li>
 </ul></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>Application Users</td>
-<td>Application users like OS users, Database users, or PaaS users are not managed in the IAM Default Domain but either directly or in dedicated identity domains. These identity domains and users are covered in the Workload design. For additional information see <a href="https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/iam-security-structure.htm">Design Guidance for IAM Security Structure</a>.</td>
+<td>Application users, such as OS, database, or PaaS users are not managed in the IAM Default Domain but either directly or in dedicated identity domains. These identity domains and users are covered in the Workload design. For additional information, see <a href="https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/iam-security-structure.htm">Design Guidance for IAM Security Structure</a>.</td>
 </tr>
 <tr class="odd">
 <td>Cloud Posture Management</td>
 <td>OCI Cloud Guard</td>
-<td><p>OCI Cloud Guard will be enabled at the root compartment of the tenancy home region. This way it covers all future extensions, like new regions or new compartments, of your tenancy automatically. It will use the Oracle Managed Detector and Responder recipes at the beginning and can be customized by the Customer to fulfill the Customer’s security requirements.</p>
+<td><p>OCI Cloud Guard will be enabled at the root compartment of the tenancy home region. This configuration automatically covers new regions and compartments added to the tenancy. It will use the Oracle Managed Detector and Responder recipes at the beginning and can be customized by the Customer to fulfill the Customer’s security requirements.</p>
 <ul>
-<li>For configuration details see <a href="https://docs.oracle.com/en-us/iaas/cloud-guard/using/part-start.htm">Getting Started with Cloud Guard</a>. Customization of the Cloud Guard Detector and Responder recipes to fit the Customer’s requirements is highly recommended. This step requires thorough planning and decisions to make.</li>
-<li>For configuration details see <a href="https://docs.oracle.com/en-us/iaas/cloud-guard/using/part-customize.htm">Customizing Cloud Guard Configuration</a></li>
+<li>For configuration details, see <a href="https://docs.oracle.com/en-us/iaas/cloud-guard/using/part-start.htm">Getting Started with Cloud Guard</a>. Customization of the Cloud Guard Detector and Responder recipes to fit the Customer’s requirements is highly recommended. Plan these changes carefully.</li>
+<li>For configuration details, see <a href="https://docs.oracle.com/en-us/iaas/cloud-guard/using/part-customize.htm">Customizing Cloud Guard Configuration</a>.</li>
 </ul></td>
 </tr>
 <tr class="even">
@@ -269,7 +269,7 @@ A Company Making Everything is responsible for implementing and maintaining the 
 <td>OCI Vulnerability Scanning Service</td>
 <td><p>In addition to OCI Cloud Guard, the OCI Vulnerability Scanning Service will be enabled at the root compartment in the home region. This service provides vulnerability scanning of all Compute instances once they are created.</p>
 <ul>
-<li>For configuration details see <a href="https://docs.oracle.com/en-us/iaas/scanning/home.htm">Vulnerability Scanning</a>.</li>
+<li>For configuration details, see <a href="https://docs.oracle.com/en-us/iaas/scanning/home.htm">Vulnerability Scanning</a>.</li>
 </ul></td>
 </tr>
 <tr class="odd">
@@ -280,9 +280,9 @@ A Company Making Everything is responsible for implementing and maintaining the 
 <tr class="even">
 <td>Additional Services</td>
 <td>Budget Control</td>
-<td><p>OCI Budget Control provides an easy-to-use and quick notification on changes in the tenancy’s budget consumption. It will be configured to quickly identify unexpected usage of the tenancy.</p>
+<td><p>OCI Budget Control provides timely notification about changes in spending against the tenancy's budget. It will be configured to quickly identify unexpected usage of the tenancy.</p>
 <ul>
-<li>For configuration details see <a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/managingbudgets.htm">Managing Budgets</a></li>
+<li>For configuration details see <a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/managingbudgets.htm">Managing Budgets</a>.</li>
 </ul></td>
 </tr>
 </tbody>
