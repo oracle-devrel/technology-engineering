@@ -282,7 +282,7 @@ A Company Making Everything is responsible for implementing and maintaining the 
 <td>Budget Control</td>
 <td><p>OCI Budget Control provides timely notification about changes in spending against the tenancy's budget. It will be configured to quickly identify unexpected usage of the tenancy.</p>
 <ul>
-<li>For configuration details see <a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/managingbudgets.htm">Managing Budgets</a>.</li>
+<li>For configuration details, see <a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/managingbudgets.htm">Managing Budgets</a>.</li>
 </ul></td>
 </tr>
 </tbody>
