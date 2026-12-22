@@ -325,7 +325,7 @@ The architecture has the following components:
 
 Oracle offers an automated path for provisioning the cluster infrastructure that uses the Red Hat Assisted Installer.
 Oracle recommends the Red Hat Assisted Installer for most users, as it provides an automated and streamlined solution for provisioning cluster infrastructure.
-For users who prefer a manual setup, need to use custom automation tools, or operate in disconnected environments, Oracle also supports the Agent-based Installer, offering greater flexibility to meet diverse deployment requirements, while still supporting Terraform Scripts. The following image provides the details on the installation options for OpenShift on OCI. 
+For users who prefer a manual setup, need to use custom automation tools, or operate in disconnected environments, Oracle also supports the Agent-based Installer, offering greater flexibility to meet diverse deployment requirements, while still supporting Terraform scripts. The following diagram shows the installation options for OpenShift on OCI. 
 
 ![OpenShift Installation Options in OCI](images/ocp-installationoptions.png)
 
@@ -334,20 +334,20 @@ Red Hat's Assisted Installer simplifies cluster installation with an intuitive w
 
 The installation workflow follows these high-level steps:
 
-- Create a Discovery ISO: Begin in the Red Hat Hybrid Cloud Console by generating the discovery ISO image.
-- Provision Infrastructure on OCI: Transition to the OCI Console to provision infrastructure. This involves creating a custom Red Hat ISO image for the compute nodes and using the OCI Resource Manager service to execute a Terraform script, which sets up the necessary infrastructure resources for the cluster.
+- Create a Discovery ISO: Generate the discovery ISO image in the Red Hat Hybrid Cloud Console.
+- Provision Infrastructure on OCI: In the OCI Console, provision the cluster infrastructure. This involves creating a custom Red Hat ISO image for the compute nodes and using the OCI Resource Manager service to execute a Terraform script, which sets up the necessary infrastructure resources for the cluster.
 - Finalize Installation: Complete the cluster configuration and installation in the Red Hat Hybrid Cloud Console.
 
 **Agent-based Installer Method:**
-Red Hat's Agent-based Installer is ideal for advanced users seeking maximum flexibility. This method allows users to manually create OCI resources via the OCI Console or leverage Terraform Scripts or their own automation tools, making it time-intensive than the Assisted Installer in some scenarios.
+Red Hat's Agent-based Installer is ideal for advanced users seeking maximum flexibility. With this method, users can create OCI resources manually in the OCI Console or use Terraform scripts or their own automation tools. This method can take longer than the Assisted Installer in some scenarios.
 
-The Agent-based installation supports two approaches:
+The Agent-based Installer supports two installation modes:
 - Connected Installation: Requires an active internet connection. DRCC customers choosing this option must ensure connectivity.
-- Disconnected (Air-Gapped) Installation: Designed for fully isolated environments without internet access, adhering to strict air-gapped requirements.
+- Disconnected Installation: Designed for air-gapped environments without internet access.
 
 For a detailed overview of the workflow, refer to the image provided above.
 
-Deploying an OpenShift Container Platform cluster on OCI combines actions performed in the Red Hat Hybrid Cloud Console and actions performed in the OCI Console. This documentation details the tasks that you perform in the OCI Console, and provides an overview of the complete installation work flow involving both consoles.
+Deploying an OpenShift Container Platform cluster on OCI can involve tasks in both the Red Hat Hybrid Cloud Console and the OCI Console. This guide details the tasks you perform in the OCI Console and summarizes the full installation workflow across both consoles.
 
 The following links provides intended documentation to be used together with the Red Hat documentation in the following locations:
 
