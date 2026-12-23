@@ -769,18 +769,18 @@ The table below shows how Oracle and the customer share responsibility for proje
 
 | SN | Activity Details                                                                       | ORACLE | Customer |
 |:---|:---------------------------------------------------------------------------------------|:-------|:-|
-| 1  | Project kick-off                                                                       | R A    | C |
-| 2  | Project Management                                                                     | R      | A |
-| 3  | OCI Access                                                                             | I      | R A |
-| 4  | OCI Foundation required setup for OpenShift                                            | R A    | C A |
-| 5  | Network connectivity between on-premises and OCI                                       | R A    | C A |
-| 6  | Implementation of OpenShift on OCI                                                     | R C    | R A |
-| 7  | Migrate containerized application from on-premises cluster to OpenShift in OCI         | C      | R A |
-| 8  | Establish Disaster Recovery for the OpenShift in OCI                                   | C      | R A |
-| 9  | Implement necessary storage architecture for OpenShift in OCI                          | C R A  | R A C |
-| 10 | Build supporting ecosystem around OpenShift inlcuding backups and Monitoring.          | C A    | A R   | 
+| 1  | Kick off the project                                                                   | R, A     | C |
+| 2  | Manage the project                                                                     | R        | A |
+| 3  | Provide access to the OCI tenancy                                                      | I        | R, A |
+| 4  | Setup the OCI Foundation required for OpenShift                                        | R, A     | A, C |
+| 5  | Configure network connectivity between the on-premises environment and OCI             | R, A     | A, C |
+| 6  | Deploy OpenShift on OCI                                                                | R, C     | R, A |
+| 7  | Migrate containerized applications from the on-premises cluster to OpenShift on OCI    | C        | R, A |
+| 8  | Configure disaster recovery for OpenShift on OCI                                       | C        | R, A |
+| 9  | Implement the storage architecture for OpenShift on OCI                                | R, A, C  | R, A, C |
+| 10 | Setup supporting services for OpenShift, including backups and monitoring.             | A, C     | R, A   | 
 
-R- Responsible, I- Informed, A- Accountable, C- Consulted
+**R** = Responsible · **A** = Accountable · **C** = Consulted · **I** = Informed
 
 The following customer stakeholders must participate in the project:
 
