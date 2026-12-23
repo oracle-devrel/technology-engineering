@@ -328,7 +328,7 @@ Oracle offers an automated path for provisioning the cluster infrastructure that
 Oracle recommends the Red Hat Assisted Installer for most users, as it provides an automated and streamlined solution for provisioning cluster infrastructure.
 For users who prefer a manual setup, need to use custom automation tools, or operate in disconnected environments, Oracle also supports the Agent-based Installer, offering greater flexibility to meet diverse deployment requirements, while still supporting Terraform scripts. The following diagram shows the installation options for OpenShift on OCI. 
 
-![OpenShift Installation Options in OCI](images/ocp-installationoptions.png)
+![OpenShift Installation Options in OCI](images/<openshift installation methods.png>)
 
 **Assisted Installer Method:**
 Red Hat's Assisted Installer simplifies cluster installation with an intuitive web interface available in the Red Hat Hybrid Cloud Console. This installation method requires an active internet connection, so DRCC customers opting for this approach must ensure connectivity.
