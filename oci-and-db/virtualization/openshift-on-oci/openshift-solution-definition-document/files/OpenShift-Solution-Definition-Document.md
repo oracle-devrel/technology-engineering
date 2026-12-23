@@ -471,23 +471,23 @@ Automate audit logging with OCI Logging to ensure traceability and accountabilit
 
 The architecture has the following components:
 
-- **Region** - An Oracle Cloud Infrastructure region is a localized geographic area that contains one or more data centers, called availability domains. Regions are independent of other regions, and vast distances can separate them (across countries or even continents). The OCI regions are interconnected using high-speed low latency network to offer Disaster Recovery capabilities to the OpenShift clusters across two regions for business continuity point of view. 
+- **Region** - An Oracle Cloud Infrastructure region is a localized geographic area that contains one or more data centers, called availability domains. OCI regions operate independently and can be located in different countries or continents. They are interconnected by a high-speed, low-latency network. The architecture uses two regions to support disaster recovery and business continuity for OpenShift clusters. 
 
-- **Virtual Cloud Network (VCN)** - A Virtual Cloud Network (VCN) is a customizable private network that you configure within an Oracle Cloud Infrastructure (OCI) region. Similar to traditional data center networks, VCNs provide full control over your network environment. You can segment a VCN into subnets, which can be configured as either regional (spanning the entire region) or availability domain-specific. Both types of subnets can coexist within the same VCN, offering flexibility for different deployment needs. Additionally, subnets can be designated as public or private, depending on the access and security requirements.
+- **Virtual Cloud Network (VCN)** - A virtual cloud network (VCN) is a customizable private network that you configure within an Oracle Cloud Infrastructure (OCI) region. Similar to traditional data center networks, VCNs provide full control over your network environment. You can segment a VCN into subnets, which can be configured as either regional (spanning the entire region) or availability domain-specific. Both types of subnets can coexist within the same VCN, offering flexibility for different deployment needs. Additionally, subnets can be designated as public or private, depending on the access and security requirements.
 
-- **Security List** - For each subnet, you can define security rules to control traffic flow by specifying the source, destination, and type of traffic that is allowed in and out of the subnet. OpenShift clusters leverage Security Lists to manage subnet-level traffic for compute nodes, control plane nodes, and Load Balancers. These security rules ensure that the necessary communication channels are open while maintaining a secure and controlled environment for the cluster.
+- **Security List** - For each subnet, you can define security rules to control traffic flow by specifying the source, destination, and the types of traffic allowed into and out of the subnet. OpenShift clusters leverage security lists to manage subnet-level traffic for compute nodes, control plane nodes, and Load Balancers. These security rules ensure that the necessary communication channels are open while maintaining a secure and controlled environment for the cluster.
 
-- **Network Security Group (NSG)** - Network Security Groups (NSGs) function as virtual firewalls for your cloud resources. In Oracle Cloud Infrastructure's zero-trust security model, all traffic is denied by default, and NSGs allow you to define and control network traffic within a VCN. Each NSG contains a set of ingress and egress security rules that apply only to a specified group of VNICs within a single VCN. OpenShift clusters utilize NSGs to enforce traffic control for each group of control plane and compute nodes, ensuring a secure and segmented network environment.
+- **Network Security Group (NSG)** - Network security groups (NSGs) function as virtual firewalls for your cloud resources. In Oracle Cloud Infrastructure's zero-trust security model, all traffic is denied by default, and NSGs allow you to define and control network traffic within a VCN. Each NSG contains a set of ingress and egress security rules that apply only to a specified group of VNICs within a single VCN. OpenShift clusters utilize NSGs to enforce traffic control for each group of control plane and compute nodes, ensuring a secure and segmented network environment.
 
 - **Route Table** - Route tables contain rules to route traffic from subnets to destinations outside a VCN, typically through gateways.
 
-- **Dynamic Routing Gateway (DRG)** - The DRG is a virtual router that provides a path for private network traffic between a VCN and a network outside the region, such as a VCN in another Oracle Cloud Infrastructure region, an on-premises network, or a network in another cloud provider. 
+- **Dynamic Routing Gateway (DRG)** - The DRG is a virtual router that provides a path for private network traffic between a VCN and a network outside the region, such as a VCN in another Oracle Cloud Infrastructure region, an on-premises network, or a network hosted by another cloud provider. 
 
-- **VPN Connect** - VPN Connect provides site-to-site IPSec VPN connectivity between your on-premises network and VCNs in Oracle Cloud Infrastructure. The IPSec protocol suite encrypts IP traffic before the packets are transferred from the source to the destination and decrypts the traffic when it arrives.
+- **VPN Connect** - VPN Connect provides site-to-site IPsec VPN connectivity between your on-premises network and VCNs in Oracle Cloud Infrastructure. The IPsec protocol suite encrypts IP traffic before the packets are transferred from the source to the destination and decrypts the traffic when it arrives.
 
-- **FastConnect** - Oracle Cloud Infrastructure FastConnect provides an easy way to create a dedicated, private connection between your data center and Oracle Cloud Infrastructure. FastConnect provides higher-bandwidth options and a more reliable networking experience when compared with internet-based connections.
+- **FastConnect** - Oracle Cloud Infrastructure FastConnect provides an easy way to create a dedicated, private connection between your data center and Oracle Cloud Infrastructure. Compared with internet-based connections, FastConnect offers higher-bandwidth options and more reliable connectivity.
 
-- **OCI Load Balancers** - OCI Load Balancers manage traffic for OpenShift API servers and other control plane components. They distribute incoming API requests across the control plane nodes, ensuring high availability and failover support. OCI Load Balancers manage traffic for OpenShift API servers and other control plane components. They distribute incoming API requests across the control plane nodes, ensuring high availability and failover support.
+- **OCI Load Balancers** - OCI load balancers manage traffic for OpenShift API servers and other control plane components. They distribute incoming API requests across the control plane nodes, ensuring high availability and failover support.
 
   - Public Load Balancers: Used for exposing services to the internet, allowing external users to access OpenShift applications securely.
   - Private Load Balancers: Used for internal traffic within the OCI environment, enabling secure communication between applications or internal services.
@@ -495,19 +495,19 @@ The architecture has the following components:
 
 #### Network connectivity options (on-premises to OCI) - Optional 
 
-##### IPSec VPN
+##### IPsec VPN
 
 The following diagram of a reference architecture shows how to set up a Virtual Private Network (VPN) to connect to a customer's on-premises network and to a VCN.
 
-![IPSec VPN](images/vpn.png)
+![IPsec VPN](images/vpn.png)
 
-IPSec VPN architecture has the following components:
+IPsec VPN architecture has the following components:
 
--   **VPN Connect** - Function that manages IPSec VPN connections to your tenancy.
+-   **VPN Connect** - Function that manages IPsec VPN connections to your tenancy.
 
 -   **Customer-Premises Equipment (CPE)** - An object that represents the network asset that lives in the on-premises network and establishes the VPN connection. Most border firewalls act as the CPE, but a separate device (like an appliance or a server) can be a CPE.
 
--   **Internet Protocol Security (IPSec)** - A protocol suite that encrypts IP traffic before packets are transferred from the source to the destination.
+-   **Internet Protocol Security (IPsec)** - A protocol suite that encrypts IP traffic before packets are transferred from the source to the destination.
 
 -   **Tunnel** - Each connection between the CPE and Oracle Cloud Infrastructure.
 
@@ -515,7 +515,7 @@ IPSec VPN architecture has the following components:
 
 -   **Static Routing** - When you create the VPN connection, you inform the existing networks on each side. Changes are not learned dynamically.
 
-IPSec VPN will be used to provide the connection between A Company Making Everything" data center and Oracle OCI Public cloud region for standard day-to-day operational purposes. Based on the current information IPSec connection is already established.
+IPsec VPN will be used to provide the connection between A Company Making Everything" data center and Oracle OCI Public cloud region for standard day-to-day operational purposes. Based on the current information IPsec connection is already established.
 
 ##### Fast Connect
 
