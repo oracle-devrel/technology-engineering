@@ -374,7 +374,7 @@ OpenShift leverages OCI's core high-availability constructs, such as Availabilit
 
 Each Availability Domain consists of multiple Fault Domains, further enhancing infrastructure reliability. For more information about OCI Availability Domains and Fault Domains, refer to the [OCI documentation](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm).
 
-The details of the Oracle Cloud Infrastructure SLAs are also found in the link below. [OCI Service SLA](https://www.oracle.com/ae/cloud/sla/).
+For details on Oracle Cloud Infrastructure service-level agreements (SLAs), see the [OCI Service SLA](https://www.oracle.com/ae/cloud/sla/).
 
 ##### OpenShift High Availability
 
@@ -382,47 +382,47 @@ This section outlines the solution considerations for running OpenShift on OCI, 
 
 **Control Plane High Availability:** 
 
-- Three control plane and three compute nodes are deployed to ensure redundancy and fault tolerance for the control plane and worker nodes.
-- Use of an external OCI load balancer to distribute API traffic across the control plane nodes.
+- Three control plane nodes and three compute nodes are deployed to ensure redundancy and fault tolerance for the control plane and worker nodes.
+- Use an external OCI load balancer to distribute API traffic across the control plane nodes.
 
 **Application Node High Availability:**
 
-- Minimum 3 and more compute nodes are to be deployed to distribute workloads and prevent single points of failure.
-- Recommended to use OpenShift’s built-in scheduler to balance workloads across nodes.
+- Deploy at least three compute nodes to distribute workloads and prevent single points of failure.
+- Use OpenShift’s built-in scheduler to balance workloads across nodes.
 
 **Storage Redundancy:**
 
-- The Solution will leverage OCI block storage as a primary storage solution for OpenShift cluster which offers completely redundant storage in Oracle Cloud. 
-- Use of an OpenShift Data Foundation or OCI Block Storage with replication, to ensure data persistence.
+- The solution will use OCI block storage as the primary storage solution for the OpenShift cluster, providing redundant storage in Oracle Cloud. 
+- Use OpenShift Data Foundation or OCI Block Storage with replication to ensure data persistence.
 - The Solution will configure dynamic storage provisioning to handle storage needs seamlessly.
 
 **Network Availability:**
 
-- The Solution will leverage OCI's core software defined networking solution to offer resilient network infrastructure in Cloud. 
+- The solution will leverage OCI's core software-defined networking solution, to provide resilient network infrastructure in Oracle Cloud. 
 - The solution will ensure network policies are in place to support application-level isolation and redundancy.
 
 **Scaling:**
 
-- The solution will offer ability to horizontal pod autoscaling to manage workload demands dynamically.
+- The solution will support horizontal pod autoscaling to adjust to changes in workload demand.
 - The solution will also implement cluster autoscaling for worker nodes to handle peak loads efficiently.
 
 **Disaster Recovery:**
 
-- The Solution will be configured to set up backup and recovery mechanisms for etcd, application data, and configuration.
+- The solution will include backup and recovery mechanisms for etcd, application data, and configuration.
 - The DR requirements can also be addressed by deploying a disaster recovery (DR) setup using OCI regions for geographic redundancy.
 
-#### OpenShift Monitoring requirement
+#### OpenShift Monitoring Requirements
 
 **Cluster Monitoring and Self-Healing:**
 
-- The customers can use monitoring and alerting using OpenShift’s Prometheus, Alertmanager, and Thanos stack, or rely on any other third-party solution for OpenShift Monitoring. 
+- Customers can use OpenShift’s Prometheus, Alertmanager, and Thanos stack for monitoring and alerting, or use a third-party solution. 
 - The solution can be configured with automated failover and self-healing mechanisms for nodes and pods.
 
 ### Security
 
-#### OCI - Oracle and Customer Shared Security Model
+#### OCI Shared Security Responsibility Model
 
-Oracle employs best-in-class, enterprise-grade security technology, and operational processes to secure cloud services. To deploy and operate your workloads securely in Oracle Cloud, you must be aware of your security and compliance responsibilities.
+Oracle uses enterprise-grade security technology and operational processes to secure its cloud services. To deploy and operate your workloads securely in Oracle Cloud, you must be aware of your security and compliance responsibilities.
 
 Oracle ensures the security of cloud infrastructure and operations, such as cloud operator access controls and infrastructure security patching. You’re responsible for configuring your cloud resources securely. The following graphic illustrates the shared security responsibility model.
 
