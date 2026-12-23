@@ -847,8 +847,6 @@ The following customer stakeholders must participate in the project:
 
 Following the deployment of the solution to Oracle Cloud Infrastructure by the Lift team, it is important to ensure a smooth handover to the customer’s technical team or chosen partner. The Lift team prepares the OCI environment for the team that will operate it after handover.
 
-When Lift completes the deliverables as described in the [Workplan](#workplan) section of this document, the Lift team will hand over operational control of the new OCI environment.
-
 A Company Making Everything, or a partner of your choice, will assume ownership of the OCI tenancy and responsibility for further development of the OCI environment. From that moment forward, having completed the [Solution Scope](#solution-scope), Lift will disengage. For post-implementation support, Oracle provides you with three distinct resources:
 
 1.  Oracle Account Cloud Engineer (ACE) – This is your first point of contact and will provide technical leadership and support for Oracle cloud technologies and your cloud transformation.
@@ -857,7 +855,7 @@ A Company Making Everything, or a partner of your choice, will assume ownership 
 
 #### Transition Acceptance
 
-When the Lift team completes the deliverables as specified in the [Workplan](#workplan) section of this document, it will schedule a project closure session within one to two weeks to review the work and hand over the OCI environment. In the case of this project, the accepting party is A Company Making Everything. After the handover, A Company Making Everything will be responsible for the OCI tenancy.
+When the Lift team completes the deliverables as specified in the [Workplan](#workplan) section of this document, it will schedule a project closure session within one to two weeks to review the work and then hand over the operational control of the new OCI environment. In the case of this project, the accepting party is A Company Making Everything. After the handover, A Company Making Everything will be responsible for the OCI tenancy.
 
 From this moment forward, the Oracle Lift team will fully remove their access from your OCI tenancy and provide the access credentials to the accepting party. This marks the completion of the Lift project. No formal sign-off is required.
 
