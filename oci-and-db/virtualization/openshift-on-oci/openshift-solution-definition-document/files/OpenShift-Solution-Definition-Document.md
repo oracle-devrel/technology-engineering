@@ -376,7 +376,7 @@ Each Availability Domain consists of multiple Fault Domains, further enhancing i
 
 For details on Oracle Cloud Infrastructure service-level agreements (SLAs), see the [OCI Service SLA](https://www.oracle.com/ae/cloud/sla/).
 
-##### OpenShift High Availability
+#### OpenShift High Availability
 
 This section outlines the solution considerations for running OpenShift on OCI, with a focus on addressing key high availability (HA) requirements.
 
