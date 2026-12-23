@@ -33,6 +33,7 @@
 | RH   | Red Hat                                 |
 | DRCC | Dedicated Region Cloud at Customer      |
 | C3   | Compute Cloud @ Customer                |
+| UCC  | Oracle Cloud Universal Credits          |
 
 ## Document Purpose
 
@@ -608,19 +609,19 @@ ODF provides the following storage options through storage classes:
 
 ### Operating Model, Monitoring, and Management
 
-OpenShift in OCI is a customer-managed OpenShift deployment, providing customers with complete control over the container platform and its management. This capability empowers organizations to maintain and operate their infrastructure while leveraging existing tools and integrations for seamless management.
+OpenShift on OCI is a customer-managed deployment. Customers control and operate the container platform using their existing tools and integrations. This capability empowers organizations to maintain and operate their infrastructure while leveraging existing tools and integrations for seamless management.
 
-Oracle Cloud Infrastructure (OCI) delivers the foundational infrastructure services and certification necessary for running OpenShift with validated and certified versions. Oracle and Red Hat have collaborated extensively to offer deeper integration capabilities, ensuring a robust and optimized experience for deploying and managing OpenShift in OCI.
+OCI provides the infrastructure services needed to run validated and certified versions of OpenShift. Oracle and Red Hat have collaborated extensively to offer deeper integration capabilities, ensuring a robust and optimized experience for deploying and managing OpenShift in OCI.
 
-**Important note:** Customers can bring their own Red Hat OpenShift subscription to use with OCI or opt for using UCC in Oracle MarketPlace, through the Private Offer model.
+**Important note:** Customers can use their existing Red Hat OpenShift subscription on OCI or use UCC through a private offer in Oracle Marketplace.
 
 #### OpenShift Support
 
-- **Red Hat Support:** As a certified Red Hat partner, Oracle provides support for Red Hat OpenShift. This means that customers can reach out to Red Hat support for any issues related to OpenShift itself.
+- **Red Hat Support:** Oracle is a certified Red Hat partner. Customers can contact Red Hat Support for issues with the OpenShift platform on OCI.
 
-- **Oracle Support:** Oracle's support for OpenShift on OCI includes OCI-specific aspects, such as networking, storage, and compute issues. You can access Oracle's world-class support for OCI-related infrastructure issues, integrations, and optimizations.
+- **Oracle Support:** Oracle's support for OpenShift on OCI includes OCI-specific aspects, such as networking, storage, and compute issues. Oracle Support can assist with OCI infrastructure issues, integrations, and optimization.
 
-- **Managed Support:** Oracle Cloud also offers managed services to assist in setting up, operating, and optimizing your OpenShift clusters. This includes architectural guidance, monitoring, troubleshooting, and performance tuning for both the platform and application layers.
+- **Managed Support:** Oracle Cloud also offers managed services to help you set up, operate, and optimize your OpenShift clusters. This includes architectural guidance, monitoring, troubleshooting, and performance tuning for both the platform and application layers.
 
 ### Migrating Workloads between OpenShift Clusters
 
