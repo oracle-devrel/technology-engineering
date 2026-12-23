@@ -625,23 +625,23 @@ OCI provides the infrastructure services needed to run validated and certified v
 
 ### Migrating Workloads between OpenShift Clusters
 
-This section describes the Migration options and tools used for migrating OpenShift containers from the existing platform to OpenShift running in OCI. 
+This section describes the options and tools for migrating workloads from an existing OpenShift cluster to OpenShift on OCI. 
 
-**1. Backup and Export Existing Resources**
+**1. Back up and Export Existing Resources**
 
-- Backup OpenShift Resources: Backup your OpenShift configuration, including application manifests, Secrets, ConfigMaps, and Persistent Volume (PV) data if applicable. You can use oc export or OpenShift's oc get commands to export your configurations.
+- Back up OpenShift Resources: Back up your OpenShift configuration, including application manifests, Secrets, ConfigMaps, and Persistent Volume (PV) data if applicable. You can use oc export or OpenShift's oc get commands to export your configurations.
 
-- Persistent Volumes (PV) Migration: If your applications use persistent volumes, ensure you back up the data in these volumes. You might need to manually migrate data between your on-premise storage and OCI Block Volumes (or other storage solutions), or use a supported Backup & Restore software provider (such as Veeam Kasten).
+- Migrate persistent volumes (PVs): If your applications use persistent volumes, ensure you back up the data in these volumes. You might need to manually migrate data between your on-premises storage and OCI Block Volumes (or other storage solutions), or use a supported backup and restore tool, such as Veeam Kasten.
 
-**Prepare Container Images for Migration**
+**2. Prepare Container Images for Migration**
 
-- Push Container Images to Oracle Cloud Registry: Push your container images from your local or on-prem OpenShift registry to Oracle Cloud’s Container Registry (OCIR). This step is essential if you’re migrating to OpenShift in OCI, as it allows OpenShift on OCI to access the container images.
+- Push Container Images to OCI Container Registry (OCIR): Push your container images from your local or on-premises OpenShift registry to OCI Container Registry. This step is essential if you’re migrating to OpenShift in OCI, as it allows OpenShift on OCI to access the container images.
 
 - Ensure Registry Authentication: Set up OCI authentication to ensure OpenShift on OCI can access the registry. You can use OCI Vault for secure secrets management.
 
-**Deploy Applications to OpenShift on OCI**
+**3. Deploy Applications to OpenShift on OCI**
 
-- Create Projects and Deployments: Use the exported YAML files (from step 3) or Helm charts to recreate the OpenShift applications on the new cluster in OCI.
+- Create Projects and Deployments: Use the YAML files exported in step 1 or Helm charts to recreate the applications on the target OpenShift cluster.
 Configure Services and Networking: Set up necessary services, routes, and ingress controllers for exposing your applications. Ensure networking is configured to allow proper access from external users or services.
 - Persistent Storage Configuration: Map any persistent volumes to the OCI Block Volumes (or other storage options) you’ve set up. You may need to modify storage classes to align with OCI's storage options.
 
@@ -654,7 +654,7 @@ Purpose: This is a collection of tools for migrating applications, configuration
 
 **2. Red Hat OpenShift Migration Toolkit for Virtualization (MTV)**
 
-This toolkit is specifically designed to assist in migrating Virtual Machines workloads from on-premises or cloud-based vSphere environments to OpenShift Virtualization.
+This toolkit is specifically designed to assist in migrating virtual machines workloads from on-premises or cloud-based vSphere environments to OpenShift Virtualization.
 
 - You can use OpenShift Virtualization's capabilities to create and manage virtual machines (VMs) alongside container workloads in OpenShift. This enables migration of virtualized applications in addition to containers.
 - Ideal when migrating applications that run on VMs (for example, legacy applications) to OpenShift on OCI or other OpenShift clusters.
