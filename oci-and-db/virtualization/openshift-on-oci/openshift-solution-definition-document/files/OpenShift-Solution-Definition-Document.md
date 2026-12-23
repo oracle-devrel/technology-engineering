@@ -493,19 +493,19 @@ The architecture has the following components:
   - Private Load Balancers: Used for internal traffic within the OCI environment, enabling secure communication between applications or internal services.
 
 
-#### Network connectivity options (on-premises to OCI) - Optional 
+#### Optional Network Connectivity Between On-Premises and OCI 
 
 ##### IPsec VPN
 
-The following diagram of a reference architecture shows how to set up a Virtual Private Network (VPN) to connect to a customer's on-premises network and to a VCN.
+The following diagram of a reference architecture shows how to set up a virtual private network (VPN) between the customer’s on-premises network and an OCI virtual cloud network (VCN).
 
 ![IPsec VPN](images/vpn.png)
 
-IPsec VPN architecture has the following components:
+The IPsec VPN architecture has the following components:
 
 -   **VPN Connect** - Function that manages IPsec VPN connections to your tenancy.
 
--   **Customer-Premises Equipment (CPE)** - An object that represents the network asset that lives in the on-premises network and establishes the VPN connection. Most border firewalls act as the CPE, but a separate device (like an appliance or a server) can be a CPE.
+-   **Customer-Premises Equipment (CPE)** - An object that represents the network asset that lives in the on-premises network and establishes the VPN connection. Most border firewalls act as the CPE, but a separate device, such as an appliance or a server, can be a CPE.
 
 -   **Internet Protocol Security (IPsec)** - A protocol suite that encrypts IP traffic before packets are transferred from the source to the destination.
 
@@ -513,9 +513,9 @@ IPsec VPN architecture has the following components:
 
 -   **Border Gateway Protocol (BGP) routing** - Allows routes to be learned dynamically. The DRG dynamically learns the routes from your on-premises network. On the Oracle side, the DRG advertises the VCN's subnets.
 
--   **Static Routing** - When you create the VPN connection, you inform the existing networks on each side. Changes are not learned dynamically.
+-   **Static Routing** - When you create the VPN connection, you specify the networks on both sides of the connection. Changes are not learned dynamically.
 
-IPsec VPN will be used to provide the connection between A Company Making Everything" data center and Oracle OCI Public cloud region for standard day-to-day operational purposes. Based on the current information IPsec connection is already established.
+IPsec VPN will be used to provide the connection between the data center of A Company Making Everything and OCI Public cloud region for standard day-to-day operational purposes. Based on the information available, the IPsec VPN connection is already in place.
 
 ##### Fast Connect
 
@@ -531,7 +531,7 @@ The following reference architecture diagram shows how to set up a FastConnect c
 
 -   **Virtual Circuit** - The private path used to connect on-premises and Oracle Cloud Infrastructure. It can include multiple lines, physical or logical, depending on the requirements and capabilities of the line provider.
 
-Fast Connect will be used to provide the connection between A Company Making Everything" data center and Oracle OCI Public cloud region for standard day-to-day operational purposes. It is a requirement to use Fast Connect at least for the period of workload migration.
+FastConnect will be used to provide the connection between the data center of A Company Making Everything and Oracle OCI Public cloud region for standard day-to-day operational purposes. FastConnect is required for at least the duration of the workload migration.
 
 ### Storage Architecture
 
