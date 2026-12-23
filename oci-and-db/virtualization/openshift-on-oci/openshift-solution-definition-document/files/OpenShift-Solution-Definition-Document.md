@@ -765,7 +765,7 @@ The following high-level activities will be carried out by the Lift/consulting t
 
 ### Implementation RACI
 
-The table below provides a responsibility matrix between Oracle and Customer, with regards to various tasks and roles required for the completion of the project.
+The table below shows how Oracle and the customer share responsibility for project tasks.
 
 | SN | Activity Details                                                                       | ORACLE | Customer |
 |:---|:---------------------------------------------------------------------------------------|:-------|:-|
@@ -782,33 +782,33 @@ The table below provides a responsibility matrix between Oracle and Customer, wi
 
 R- Responsible, I- Informed, A- Accountable, C- Consulted
 
-The participation of the following Customer stakeholders is required for the Service to be performed:
+The following customer stakeholders must participate in the project:
 
 -   Enterprise Architect
 -   Infrastructure Architect
--   Backup/Recovery team leads
+-   Backup/Recovery Team Leads
 -   OpenShift Architects
--   Network Operations team leads
+-   Network Operations Team Leads
 
 ### Assumptions
 
-- OCI Admin access will be provided to enable access to the tenancy.
+- The customer will provide the Oracle Lift team with administrative access to the OCI tenancy.
 - A FastConnect link with a minimum bandwidth of 1 Gbps will be available beforehand for implementation, connecting to customer locations (if required by the use case).
-- Sufficient connection bandwidth for containerized application migration will be available and will not depend on specific time window constraints.
-- The provided Lift effort assumes migration execution over a FastConnect link with a minimum of 1 Gbps bandwidth.
+- Sufficient bandwidth will be available to migrate containerized applications without restrictions on when it can be used.
+- The Lift effort estimate assumes that migration will use a FastConnect link with at least 1 Gbps of bandwidth.
 - The VCN CIDR used for OpenShift deployment will not overlap with current on-premises network ranges.
 - The Lift migration project will have no dependencies on other projects, including timing or contextual elements.
 - OpenShift will be deployed within the same tenancy in a dedicated compartment.
 - The customer will have all necessary Red Hat subscriptions to leverage required OpenShift features in OCI.
-- Any downtime window required during migration and cut-over phases will be arranged by the customer.
+- The customer will arrange any downtime needed during migration and cutover.
 - There will be no licensing constraints from other software vendors.
 - The customer will handle the integration work required for various services with OpenShift in OCI.
-- The customer will maintain an active Oracle Support (MoS) contract for all products used during this project.
+- The customer will maintain an active My Oracle Support (MOS) contract for all products used during this project.
 - The customer will manage third-party vendors or suppliers involved in the project.
 - The customer will ensure they have adequate licenses for all products utilized in this project.
-- Sufficient service limits for VM/BM shapes will be available in the customer tenancy for provisioning.
+- The customer’s tenancy will have sufficient service limits to provision the required virtual machine and bare metal shapes.
 - All work will be performed remotely during standard office working hours, either Central European Time or Indian Standard Time.
-- Any issues, errors, or anomalies will be addressed through MOS Service Requests (SRs) and will remain under the customer’s ownership. Issues specific to OpenShift will be raised with Red Hat support by the customer.
+- Any issues, errors, or anomalies will be addressed through MOS service requests (SRs) and will remain under the customer’s ownership. Issues specific to OpenShift will be raised with Red Hat support by the customer.
 - Detailed naming conventions and resource details for OCI will be provided.
 - Any additional effort beyond the scope of this proposal will be managed through change control and mutually agreed upon by Oracle and the customer.
 
@@ -820,7 +820,7 @@ The participation of the following Customer stakeholders is required for the Ser
 - A Company Making Everything will maintain the required Red Hat Support contracts for all products and services involved in the project.
 - A Company Making Everything will ensure its team has obtained the necessary product training to support the implementation. The Oracle Lift team will provide post-implementation knowledge transfer, but it will not replace foundational training on cloud products or services.
 - A Company Making Everything is responsible for certifying the compatibility of its applications and database components with the target platform and database versions.
-- Application testing will be the responsibility of A Company Making Everything and must be completed within the agreed testing window. Post-migration/implementation issues will also be managed by A Company Making Everything. The Oracle Lift team will perform basic testing of OCI infrastructure services for the OpenShift implementation.
+- Application testing will be the responsibility of A Company Making Everything and must be completed within the agreed testing window. A Company Making Everything will also manage issues that arise after migration or implementation. The Oracle Lift team will perform basic testing of OCI infrastructure services for the OpenShift implementation.
 - A Company Making Everything will manage all third-party suppliers or vendors involved in the project.
 - A Company Making Everything will maintain a dedicated support channel with Red Hat to address any issues related to OpenShift and other relevant services.
 
