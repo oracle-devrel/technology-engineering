@@ -828,17 +828,17 @@ The following customer stakeholders must participate in the project:
 
 | Risk ID | Risk                                                                                                                   | Mitigation                                                                                     |
 |:--------|:-----------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------                                         |
-| RI01    | The customer may not have the required Red Hat OpenShift or Oracle Cloud licenses and subscriptions, causing delays or additional costs.| Verify that all required licenses (OpenShift, ODF, Oracle Cloud, etc.) are purchased and active before the project begins.|
-| RI02    | Network latency, bandwidth limitations, or misconfigurations could impact the migration of containerized applications or the performance of OpenShift clusters. | Test and validate FastConnect or IPSec connectivity before the project starts.|
-| RI03    | Inadequate service limits in the OCI tenancy may prevent provisioning of required resources (VM shapes, storage, etc.).| Conduct a pre-check to ensure that OCI resource limits are sufficient.|
-| RI04    | Applications or database components may not be compatible with the OpenShift or OCI environment, causing functional or performance problems.| Perform a detailed compatibility assessment before migration and run a POC to test the applications in the OpenShift and OCI environment |
-| RI05    | Customer teams may lack the necessary knowledge to manage and operate OpenShift environments post-implementation.                 | Ensure customer teams complete foundational training for OpenShift and OCI before the project starts. |
-| RI06    | Migration of containerized applications could result in data loss or extended downtime if not properly planned.  | Create a detailed migration plan, including backup and restore procedures. |
-| RI07    | Applications may underperform in the new OpenShift environment due to misconfigurations or resource limitations. | Conduct thorough testing of applications and workloads post-migration and Monitor resource utilization and adjust OCI resource allocations as necessary |
-| RI08    | Integration with third-party tools or services (e.g., monitoring, backups) may not function as expected. | Test integrations in a staging environment before going live and Work closely with third-party vendors to resolve issues during implementation.  |
-| RI09 | Delays in prerequisites such as FastConnect setup, customer readiness, or vendor dependencies could impact project timelines.|Define clear prerequisites and responsibilities in the project plan and Establish a communication plan to track dependencies and address delays promptly.|
-| RI10 | Without proper DR and HA setups, the OpenShift environment may be vulnerable to outages or data loss.| Implement disaster recovery and high availability setups as part of the project scope.|
-| RI11 | Misalignment between customer expectations and project deliverables could lead to dissatisfaction. | Clearly define the scope of work, deliverables, and success criteria in the project plan.|
+| RI01    | The customer may lack the required Red Hat OpenShift or Oracle Cloud licenses and subscriptions, leading to delays or additional costs.| Before the project begins, verify that the customer has purchased and activated all required licenses and subscriptions, including those for OpenShift, OpenShift Data Foundation (ODF), and Oracle Cloud.|
+| RI02    | Network latency, limited bandwidth, or configuration errors could disrupt application migration or degrade OpenShift cluster performance. | Test FastConnect or IPsec VPN connectivity before the project begins.|
+| RI03    | Insufficient service limits in the OCI tenancy may prevent the project team from provisioning required resources, such as virtual machine instances and storage.| Check OCI service limits against the project’s resource requirements before provisioning.|
+| RI04    | Applications or database components may be incompatible with the target OpenShift environment on OCI, causing functional or performance issues.| Assess compatibility before migration and run a proof of concept (PoC) to test the applications in the target environment. |
+| RI05    | Customer teams may lack the skills needed to operate and manage OpenShift after implementation.                 | Ensure customer teams complete foundational training in OpenShift and OCI before the project begins. |
+| RI06    | Inadequate migration planning could lead to data loss or extended downtime.  | Create a detailed migration plan, that includes backup and restore procedures. |
+| RI07    | Configuration errors or insufficient resources may degrade application performance in the target OpenShift environment. | Test applications and workloads after migration. Monitor resource utilization and adjust OCI resource allocations as needed. |
+| RI08    | Integration with third-party tools or services, such as monitoring and backup tools, may fail. | Test integrations in a staging environment before go-live. Work with third-party vendors to resolve issues during implementation.  |
+| RI09 | Delays in meeting prerequisites, such as setting up FastConnect or completing customer and vendor tasks, could affect the project schedule.| Define prerequisites and assign responsibilities in the project plan. Establish a communication plan to track dependencies and address delays promptly.|
+| RI10 | Inadequate disaster recovery (DR) and high availability (HA) measures may leave the OpenShift environment vulnerable to outages or data loss.| Implement the DR and HA measures defined in the project scope.|
+| RI11 | Project deliverables may fall short of customer expectations. | Clearly define the scope of work, deliverables, and success criteria in the project plan.|
 
 
 ### Transition Plan
@@ -882,7 +882,7 @@ Cloud computing is fundamentally different from traditional on-premises computin
 
 -   [Oracle Cloud Compliance](https://www.oracle.com/corporate/cloud-compliance/) – Oracle is committed to helping customers operate globally in a fast-changing business environment and address the challenges of an increasingly complex regulatory environment. This site is a primary reference for customers on the Shared Management Model with Attestations and Advisories.
 -   [Oracle Security Practices](https://www.oracle.com/corporate/security-practices/) – Oracle’s security practices are multidimensional, encompassing how the company develops and manages enterprise systems, and cloud and on-premises products and services.
--   [Oracle Cloud Security Practices](https://www.oracle.com/corporate/security-practices/cloud/) documents.
+-   [Oracle Cloud Security Practices](https://www.oracle.com/corporate/security-practices/cloud/)
 -   [Contract Documents](https://www.oracle.com/contracts/cloud-services/#online) for Oracle Cloud Services.
 -   [OCI Shared Security Model](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/security.htm#shared-security-model)
 -   [OCI Cloud Adoption Framework Security Strategy](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/security-strategy.htm)
