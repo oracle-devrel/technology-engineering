@@ -679,7 +679,7 @@ Sample sizing of the OpenShift environment in OCI is depicted in the table below
 **BoQ Notes:**
 
 1. Bring Your Own Subscription (BYOS) with an active Red Hat subscription is required, as it is not included in the OCI bill of materials.
-2. OpenShift Data Foundation (ODF) requires an additional license, which customers must purchase directly from Red Hat. 
+2. OpenShift Data Foundation (ODF) requires an additional standalone subscription, or is included when using Platform Plus Edition of OpenShift, which customers must purchase directly from Red Hat. 
 
 | Part \# | Product Name                                          | Unit Price    | Quantity  | Monthly Cost  | 
 |:--------|:------------------------------------------------------|:-----------   |:----------|:------------- |
@@ -696,37 +696,37 @@ Sample sizing of the OpenShift environment in OCI is depicted in the table below
 
 
 
-# Project Implementation (Only for Oracle Implementations!)
+# Project Implementation (Oracle Implementations Only)
 
 ## Solution Scope
 
 ### Disclaimer
 
-As part of the Oracle Lift Project, any scope needs to be agreed upon by both the customer and Oracle. A scope can change but must be confirmed again by both parties. Oracle can reject scope changes for any reason and may only design and implement a previously agreed scope. A change of scope can change any previously agreed milestone and needs to be technically feasible.
+As part of the Oracle Lift Project, any scope needs to be agreed upon by both the customer and Oracle. Both parties must confirm any change to the agreed scope. Oracle can reject scope changes for any reason and may only design and implement a previously agreed scope. Any scope change must be technically feasible and may affect previously agreed milestones.
 
 All items not explicitly stated to be within the scope of the Lift project will be considered out of scope. Oracle recommends the use of professional services to implement extensions or customizations beyond the original scope, as well as to operate the solution, with an Oracle-certified partner.
 
 ### Overview
 
-Below is a suggested outline for the Workload Architecture and Oracle Cloud Lift engagement in the context of A Company Making Everything OpenShift deployment in OCI.
+Below is a suggested outline for the Workload Architecture and Oracle Cloud Lift engagement in the context of A Company Making Everything OpenShift deployment on OCI.
 
 -   **Workload Architecture**
 
 This team is involved in the production of specific implementation deliverables, as well as with the respective tasks for information gathering, document production, review, etc. The deliverables of this team are used as input for the implementation tasks, architecture governance, and any respective business case evaluation.
 
--   **Cloud Lift Services**
+-   **Oracle Cloud Lift Services**
 
-This team is responsible for setting up the target OpenShift environment and performing the technical tasks required for the specified use case for A Company Making Everything. The work will involve implementing the agreed scope of the target workload and will be delivered through a combination of on-shore and off-shore Oracle resources.
+This team is responsible for setting up the target OpenShift environment and performing the technical tasks required for the specified use case for A Company Making Everything. The work will involve implementing the agreed scope of the target workload and will be delivered through a combination of onshore and offshore Oracle staff.
 
 ### Business Value
 
-The Oracle Lift service brings several benefits to this project. All the activities mentioned within the scope will ensure the deployment of workload as per Oracle's best practices. As a tried and tested methodology by many customers, Oracle Lift brings the speed of deployment resulting in successful projects without any setbacks. Oracle Lift services will bring value to the overall project provisioning OCI environments for the application workload.
+The Oracle Cloud Lift service brings several benefits to this project. The activities in scope support deployment of the workload in line with Oracle’s best practices. As a tried and tested methodology by many customers, Oracle Cloud Lift uses an established methodology to help customers deploy workloads faster. Oracle Lift services will bring value to the overall project provisioning OCI environments for the application workload.
 
 Oracle Cloud Lift services provide guidance from cloud engineers and project managers on planning, project management, architecting, deploying, and managing cloud implementations.
 
 ### Success Criteria
 
-The project success criteria are based on the agreed use case for the OpenShift deployment in the Customer's Oracle Cloud Infrastructure tenancy. A Company Making Everything containerized applications and database servers will either be migrated to OpenShift environment in OCI or they will be deployed as a greenfield setup. A Company Making Everything will be provided with the knowledge needed to be able to independently operate the environment.
+The project success criteria are based on the agreed use case for the OpenShift deployment in the Customer's Oracle Cloud Infrastructure tenancy. A Company Making Everything containerized applications and database servers will either be migrated to OpenShift environment in OCI or they will be deployed as a greenfield setup. A Company Making Everything will receive the guidance it needs to operate the environment independently.
 
 ## Workplan
 
@@ -744,7 +744,7 @@ The following high-level lift/consulting scope is defined based on the OpenShift
 
 - Deploy the OpenShift environment in OCI based on the agreed installation option.
 - Assist in setting up the necessary networking and additional resources in OCI.
-- Perform the agreed scope of migrating containerized applications.
+- Carry out the agreed migration activities for containerized applications.
 - Build the agreed ecosystem around the OpenShift implementation in OCI, such as enabling monitoring and backups for the OpenShift deployment.
 
 
@@ -752,13 +752,13 @@ The following high-level activities will be carried out by the Lift/consulting t
 
 - Set up the OCI foundation required for OpenShift deployment in either the OCI commercial region or dedicated region.
 - Set up landing zone architecture in OCI for OpenShift. 
-- Configure FastConnect or IPSec network connectivity between on-premises and OCI if the scope and use case require such connectivity.
-- If an Agent-based installation is selected, customize the installation Terraform scripts in OCI to support the implementation.
-- If an Assisted-installer method is selected, access the Red Hat console to provision the cluster and customize the OpenShift installation Terraform scripts in OCI.
+- Configure FastConnect or IPsec network connectivity between on-premises and OCI if the scope and use case require such connectivity.
+- If an Agent-based Installer method is selected, customize the installation Terraform scripts in OCI to support the implementation.
+- If an Assisted Installer method is selected, access the Red Hat console to provision the cluster and customize the OpenShift installation Terraform scripts in OCI.
 - Migrate containers or assist the customer in setting up the environment for migration, based on the agreed scope and use case.
 - Set up monitoring for OpenShift in OCI using the preferred tools.
 - Configure backups for OpenShift workloads.
-- Establish disaster recovery and high-availability constructs for workloads running in OpenShift.
+- Configure disaster recovery and high availability for workloads running on OpenShift.
 - Implement the agreed storage architecture, such as setting up OpenShift Data Foundation (ODF).
 
 ### Timeline
