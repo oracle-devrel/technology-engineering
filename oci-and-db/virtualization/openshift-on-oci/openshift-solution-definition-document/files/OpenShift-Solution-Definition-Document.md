@@ -542,17 +542,17 @@ Persistent storage for OpenShift control plane and compute nodes, including stat
 Features:
 - High durability and low latency.
 - Available in different performance tiers (Balanced, High-Performance).
-- Supports resizing without downtime.
+- Support resizing without downtime.
 
 
 Usage in OpenShift:
 - Attach Block Volumes to worker nodes for persistent volumes (PVs) required by stateful pods.
 - Store application data, databases, or logs.
-- Container Storage Interface(CSI) with RWO, RWX access modes
-- Raw block volume type
+- Container Storage Interface (CSI) with RWO and RWX access modes.
+- Support Raw block volumes.
 
 **2. OCI File Storage**
-Shared file systems for workloads requiring multi-read/write capabilities.
+Shared file systems for workloads that require concurrent read and write access.
 
 Features:
 - NFS v3 support for shared access.
@@ -563,29 +563,29 @@ Usage in OpenShift:
 - Use as PVs for workloads needing shared storage.
 
 **3. OCI Object Storage**
-Storing unstructured data like backups, logs, and artifacts.
+Storage for unstructured data such as backups, logs, and artifacts.
 
 Features:
 - Highly durable and scalable object storage.
-- Supports Standard and Archive storage tiers.
+- Support Standard and Archive storage tiers.
 
 Usage in OpenShift:
-- Store logs, container images, or backup OpenShift cluster data.
+- Store logs and container images, and backup of OpenShift cluster data.
 - Integrate with OpenShift via S3-compatible APIs.
-- Image registry for the OpenShift images
+- Support OpenShift Image registry.
 
 **4. OpenShift Data Foundation** 
 Red Hat OpenShift Data Foundation (ODF) is an integrated suite of cloud storage and data services for the Red Hat OpenShift Container Platform. It provides a highly available, software-defined storage solution that delivers persistent storage for containerized applications running on OpenShift in Oracle Cloud Infrastructure (OCI). 
 
-The following architecture provides an overview of the ODF usage in OCI single AD region deployment. 
+The following diagram shows how ODF is deployed in an OCI region with a single availability domain (AD). 
 
 ![ODF Architecture in OCI SingleAD](images/ocp-odf-singleadarchitecture.jpg)
 
 **Key Usage:**
-ODF provides storage services to applications via storage classes, representing the following components:
-- Block Storage(ceph-rbd): Ideal for database workloads such as PostgreSQL.
-- Shared File Storage(cephfs): Suitable for software development, data aggregation workloads, and services like the Red Hat Container Platform Registry or WordPress.
-- Object Storage(ceph-rgw): Provides an S3 API Endpoint that supports data abstraction and retrieval from multiple object stores.
+ODF provides the following storage options through storage classes:
+- Block storage (ceph-rbd): Ideal for database workloads such as PostgreSQL.
+- Shared file storage (cephfs): Suitable for software development, data aggregation workloads, and services like the Red Hat Container Platform Registry or WordPress.
+- Object storage (ceph-rgw): Provides an S3 API endpoint that supports data abstraction and retrieval from multiple object stores.
 
 **Recommended Storage Architecture**
 
@@ -599,7 +599,7 @@ ODF provides storage services to applications via storage classes, representing 
    - Use a Dynamic Volume Provisioner (e.g., CSI driver for OCI Block Volumes) to automatically create and attach PVs to pods.
    - For shared storage needs, deploy OCI File Storage and mount NFS volumes.
 
-Example Storage Workflow in OpenShift
+**Example Storage Workflow in OpenShift**
    - Dynamic Provisioning: Configure the CSI driver for OCI Block Volumes for automatic PV provisioning.
    Example: Applications requesting PVs will dynamically bind to OCI Block Volumes.
    - Shared File Storage: Use OCI File Storage to create NFS shares and attach them to workloads requiring shared access.
