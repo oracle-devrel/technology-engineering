@@ -665,35 +665,14 @@ The oc adm migrate command is used for certain kinds of cluster-to-cluster migra
 - Useful for managing migration processes in OpenShift environments, particularly when migrating less complex resources (such as configurations or application data).
 
 
-## Sizing and Bill of Materials
-
-### Target OpenShift Architecture in OCI  Sizing
+### Target OpenShift on OCI Architecture sizing
 
 Sample sizing of the OpenShift environment in OCI is depicted in the table below.
 
 | Environment | # Master Nodes | # Worker Nodes | OCPU Per Node | Memory GB Per Node | Storage GB Per Node | Shared Storage in GB | Scope |
 |:------------|:---------------|:---------------|:-------------|:-------------------|:--------------------|:---------------------|:-|
-| PROD     | 3              | 4              | 4            | 32                 | 300                 | 1024                 | Migrate |
+| PROD     | 3              | 4              | 6            | 32                 | 300                 | 1024                 | Migrate |
 | NON-PROD    | 3              | 3              | 4            | 24                 | 200                 | 500                  | GreenField |
-
-**BoQ Notes:**
-
-1. Bring Your Own Subscription (BYOS) with an active Red Hat subscription is required, as it is not included in the OCI bill of materials.
-2. OpenShift Data Foundation (ODF) requires an additional standalone subscription, or is included when using Platform Plus Edition of OpenShift, which customers must purchase directly from Red Hat. 
-
-| Part \# | Product Name                                          | Unit Price    | Quantity  | Monthly Cost  | 
-|:--------|:------------------------------------------------------|:-----------   |:----------|:------------- |
-| B91961  | Storage - Block Volume - Storage                      | 0.0255        | 1         | 255         |
-| B91962  | Storage - Block Volume - Performance Units            | 0.00017       | 1         | 170        |
-| B93113  | Compute - Standard - E4 - OCPU (OCPU Per Hour)        | 0.025         | 3         | 446.4             |
-| B93114  | Compute - Standard - E4  - Memory (Gigabyte Per Hour) | 0.0015        | 3         | 107.136              |
-| B91961  | Storage - Block Volume - Storage                      | 0.0255        | 3         | 38.25           |
-| B91962  | Storage - Block Volume - Performance Units            | 0.0017        | 3         | 25.5          |
-| B93113  | Compute - Standard - E4 - OCPU (OCPU Per Hour)        | 0.025         | 1         | 74.4             |
-| B93114  | Compute - Standard - E4  - Memory (Gigabyte Per Hour) | 0.0015        | 1         | 17.856            |  
-| B91961  | Storage - Block Volume - Storage                      | 0.0255        | 1         | 12.75           |
-| B91962  | Storage - Block Volume - Performance Units            | 0.0017        | 1         | 8.5          |  
-
 
 
 # Project Implementation (Oracle Implementations Only)
