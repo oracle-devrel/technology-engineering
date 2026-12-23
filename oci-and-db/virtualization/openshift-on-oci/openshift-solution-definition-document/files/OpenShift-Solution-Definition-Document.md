@@ -437,19 +437,19 @@ Oracle ensures the security of cloud infrastructure and operations, such as clou
 
 **Network Security:**
 
-- OpenShift clusters are deployed within Virtual Cloud Networks (VCNs) with custom subnet configurations to isolate workloads.
-- Leverage OCI Network Security Groups (NSGs) and Security Lists to enforce strict traffic control at the subnet and instance level.
+- OpenShift clusters are deployed within virtual cloud networks (VCNs) with custom subnet configurations to isolate workloads.
+- Use OCI network security groups (NSGs) and security lists (SLs) to control traffic at the subnet and instance level.
 - Deploy clusters using private subnets and integrate with OCI Load Balancers for secure external access.
 
 **Data Security:**
 
 - Data at rest is encrypted using OCI Block Volumes or Object Storage with built-in encryption.
-- End-to-end encryption for data in transit is ensured through OCI’s private connectivity options and TLS/SSL.
+- Use OCI private connectivity for private network access and TLS to encrypt data in transit.
 
 **OpenShift-Specific Security Features:**
 
-- Leverage built-in OpenShift security tools, such as OpenShift Compliance Operator, to meet compliance standards like CIS and NIST.
-- Use Role-Based Access Control (RBAC) within OpenShift to define and restrict access to cluster resources.
+- Use tools, such as the OpenShift Compliance Operator, to assess cluster settings against applicable CIS and NIST benchmarks or controls.
+- Use role-based access control (RBAC) within OpenShift to define and restrict access to cluster resources.
 - Enable pod security policies, namespaces, and Network Policies to control workload interactions and restrict resource access.
 
 **Integrated Threat Detection:**
@@ -460,11 +460,11 @@ Oracle ensures the security of cloud infrastructure and operations, such as clou
 **Image and Code Security:**
 
 - OpenShift’s Image Registry supports scanning container images for vulnerabilities before deployment.
-- Use signed images to ensure secure and trusted workloads.
+- Use signed container images and verify their signatures before deployment.
 
 **Compliance and Governance:**
 
-OpenShift on OCI aligns with OCI’s compliance certifications (e.g., ISO, SOC, GDPR) to meet regulatory and industry standards.
+Use OCI compliance documentation to assess how the deployment supports applicable regulatory and industry requirements.
 Automate audit logging with OCI Logging to ensure traceability and accountability for all actions.
 
 ### Networking
