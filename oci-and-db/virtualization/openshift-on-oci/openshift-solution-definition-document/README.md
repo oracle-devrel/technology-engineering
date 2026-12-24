@@ -2,16 +2,16 @@
 
 This repository provides a comprehensive guide for deploying the Red Hat OpenShift Container Platform on Oracle Cloud Infrastructure (OCI). It outlines a high-level solution definition, including deployment architecture and the migration process for containerized workloads from an existing OpenShift environment—whether on-premises or in another cloud. The document captures the current state architecture, requirements, and a prospective state, along with potential project scope and anticipated timelines for implementation. 
 
-Reviewed: 11.11.2025
+Reviewed: 22.12.2026
 
 # When to use this asset?
 
 This document is a critical resource for individuals and organizations planning to deploy Red Hat OpenShift on Oracle Cloud Infrastructure. It is particularly useful for:
 
-- Migrating containerized applications to a newly deployed OpenShift environment on OCI.
+- Migrating containerized applications and Virtual Machines to a newly deployed OpenShift environment on OCI.
 - Greenfield implementations of Red Hat OpenShift on OCI.
 
-# Instructions for Utilizing This Asset
+# Instructions for utilizing this asset
 
 This document serves as a template for defining your Red Hat OpenShift project solution. It includes:
 
@@ -20,7 +20,7 @@ This document serves as a template for defining your Red Hat OpenShift project s
 
 # Conclusion
 
-The Red Hat OpenShift platform on Oracle Cloud Infrastructure delivers a robust, scalable, and secure environment for containerized workloads. This Solution Definition Document is designed to serve as a definitive guide for your project. We encourage all stakeholders to provide feedback, ask questions, and contribute to ensure the success of the implementation.
+The Red Hat OpenShift platform on Oracle Cloud Infrastructure delivers a robust, scalable, and secure environment for containerized and Virtual Machines workloads. This Solution Definition Document is designed to serve as a definitive guide for your project. We encourage all stakeholders to provide feedback, ask questions, and contribute to ensure the success of the implementation.
 
 # License
 
