@@ -1,17 +1,23 @@
 # Document Control
 
+*ABC Company is a hypothetical company. All names, dates, sizes and other company details in this document are made-up examples. Replace them with the real customer details.*
+
 ## Version Control
 
 | Version | Author       | Date             | Comment         |
 |:--------|:-------------|:-----------------|:----------------|
-| 1.0     | Name Surname | January 01, 2025 | Initial version |
+| 1.0     | Alex Example | December 24, 2026 | Initial version |
 
 ## Team
 
 | Name         | E-Mail              | Role                                      | Company |
 |:-------------|:--------------------|:------------------------------------------|:-|
-| Name Surname | example@example.com | OpenShift Black Belt                      | Oracle |
-| Name Surname | example@example.com | Accound Cloud Engineer                    | Oracle |
+| Alex Example   | alex.example@example.com   | OpenShift Black Belt      | Oracle      |
+| Sam Sample     | sam.sample@example.com     | Account Cloud Engineer    | Oracle      |
+| Jordan Example | jordan.example@example.com | Head of Platform Services | ABC Company |
+| Robin Sample   | robin.sample@example.com   | OpenShift Architect       | ABC Company |
+| Taylor Example | taylor.example@example.com | Solution Architect        | Red Hat     |
+| Morgan Sample  | morgan.sample@example.com  | Account Manager           | Red Hat     |
 
 ## Abbreviations and Acronyms
 
@@ -45,25 +51,27 @@ As a living document, this content will evolve over the course of the engagement
 
 # Business Context
 
-*Example:*
+ABC Company is a hypothetical manufacturing company headquartered in Frankfurt, Germany, with 2,000 employees. It runs 40 containerized business applications, including order management, warehouse management and the employee portal. All of them are used only inside the company.
 
-A Company Making Everything, headquartered in Frankfurt, Germany, is the largest e-commerce company, employing 2,000 individuals at this location and generating millions in annual sales. The organization operates a network of subsidiaries that contribute to its overall revenue.
+These applications run on Red Hat OpenShift Container Platform in ABC Company's own data center. ABC Company is also an existing Oracle Cloud Infrastructure (OCI) customer in the OCI Frankfurt region, and a FastConnect link already connects the data center to OCI.
 
-An existing Oracle Cloud Infrastructure (OCI) customer, the company currently utilizes various OCI services, including network, compute, storage, and databases, within the OCI Frankfurt Region. Their on-premises infrastructure hosts containerized workloads on the Red Hat OpenShift Container Platform. As part of their data center (DC) exit strategy, they are seeking Red Hat OpenShift support on OCI to facilitate the migration of these workloads and potentially expand their existing OpenShift environment during the transition.
+The data center contract ends on December 31, 2027, and ABC Company has decided to leave the data center rather than renew it. It plans to migrate its OpenShift workloads from on-premises to OCI and to complete the migration by September 30, 2027. This leaves three months before the contract ends.
 
-The company’s mission-critical production and test/development workloads are hosted on a containerized platform, necessitating a like-for-like solution in OCI that meets their stringent availability and performance requirements. To ensure minimal service disruption, they aim for a quick and seamless migration of their containerized workloads to OCI before their current data center contract expires. OpenShift on OCI provides a customer-managed, flexible, highly scalable, and cost-effective platform to host these critical workloads.
-
-Additionally, the company is exploring OCI’s advanced capabilities to modernize their workloads with artificial intelligence (AI) by leveraging OCI’s core GPU infrastructure integrated with Red Hat OpenShift.
+The production and non-production workloads need a like-for-like platform in OCI that meets the same availability and performance requirements. ABC Company wants a migration with minimal service disruption, and wants its teams to keep the OpenShift skills, tools and processes they use today. OpenShift on OCI provides a customer-managed, flexible and scalable platform for these workloads.
 
 ## Executive Summary
 
+ABC Company will migrate its Red Hat OpenShift platform from its Frankfurt data center to a new, customer-managed OpenShift platform in the OCI Frankfurt region. The main driver is the end of the data center contract on December 31, 2027.
+
+The new production cluster is spread across three Availability Domains and runs in private subnets. It is built alongside the existing cluster, and applications move in waves over the FastConnect link. The source cluster stays available as a fallback until ABC Company accepts the cutover.
+
+Because the applications stay on OpenShift, ABC Company limits the changes to its applications and keeps its existing skills. This document describes the current environment, the target architecture in OCI, and the proposed project scope.
+
 ## Workload Business Value
 
-*Example:*
+ABC Company has launched a data center exit program for FY27. A key objective is to reduce IT infrastructure spending by 15% by avoiding a hardware refresh and a new data center contract. Moving OpenShift to OCI supports this goal, because Oracle provides the compute, storage and network, and ABC Company pays for the capacity it uses.
 
-A Company Making Everything has launched a strategic program for FY27 called EXAMPLE, focusing on application modernization and leveraging AI to drive innovation. A key objective of this initiative is to reduce IT estate spending by 15% during the fiscal year while investing in new technologies. Oracle can support this transformation by providing cost-effective solutions through OCI's next-generation platform integrated with Red Hat's container platform, enabling the company to optimize IT costs while fostering innovation.
-
-The IT department at A Company Making Everything aims to empower other lines of business (LoBs) by leveraging technology as a core pillar. This approach enables faster time to market for applications and business solutions, helping the company maintain its competitive edge.
+The IT department also wants to respond faster to the business. New environments that take weeks to prepare on-premises today can be created on demand in OCI, and worker nodes can be added for busy periods such as the year-end order peak. Plant and warehouse teams keep using the same applications, with no change to how they work.
 
 OpenShift on OCI is a customer-managed containerized platform that combines the strengths of both OCI and Red Hat, offering a flexible, high-performance infrastructure for hosting mission-critical containerized workloads. Key benefits include:
 
@@ -80,34 +88,34 @@ Since OpenShift remains consistent across environments, no additional effort is 
 
 Oracle provides comprehensive support in planning, architecting, prototyping, and managing OpenShift implementations on Oracle Cloud for various use cases. These include greenfield implementations to modernize workloads, migration of containers from existing OpenShift platforms, and establishment of disaster recovery environments.
 
-For A Company Making Everything, Oracle will assist in designing and deploying the target OpenShift architecture in OCI, tailored to the company’s specific business and technical requirements. Oracle’s expertise will ensure the successful setup of the environment and the necessary ecosystem around OpenShift on OCI. The implementation will take place in Oracle Cloud Infrastructure in the [INSERT REGION] region.
+For ABC Company, Oracle will assist in designing and deploying the target OpenShift architecture in OCI, tailored to the company’s specific business and technical requirements. Oracle’s expertise will ensure the successful setup of the environment and the necessary ecosystem around OpenShift on OCI. The implementation will take place in Oracle Cloud Infrastructure in the Germany Central (Frankfurt) region.
 
 **Thus, the objectives of this document are to:**
 
 1.  **Assess the Existing Architecture:** Collaboratively review the current architecture, align it with relevant OCI services focused on Red Hat OpenShift, and propose a high-level, tailored OpenShift architecture design within OCI.
-2.  **Define Oracle Cloud Lift Services Scope:** Outline the scope of Oracle Cloud Lift Services to assist A Company Making Everything in setting up the required infrastructure and deploying OpenShift based on the agreed-upon target cloud architecture in OCI.
+2.  **Define Oracle Cloud Lift Services Scope:** Outline the scope of Oracle Cloud Lift Services to assist ABC Company in setting up the required infrastructure and deploying OpenShift based on the agreed-upon target cloud architecture in OCI.
 
 The primary purpose of this document [Document Purpose](#document-purpose) is to outline the high-level objectives for successfully implementing Red Hat OpenShift on Oracle Cloud Infrastructure (OCI). These objectives include:
 
-- **Architecture Guidelines:** Provide architectural guidance tailored to A Company Making Everything’s requirements for the target OCI cloud architecture.
-- **Solution Integration:** Ensure the solution aligns seamlessly with A Company Making Everything’s existing OCI ecosystem.
+- **Architecture Guidelines:** Provide architectural guidance tailored to ABC Company’s requirements for the target OCI cloud architecture.
+- **Solution Integration:** Ensure the solution aligns seamlessly with ABC Company’s existing OCI ecosystem.
 - **Comprehensive OpenShift Aspects:** Address all OpenShift-related considerations, including security, networking, compute, and storage, required to implement the target cloud architecture.
 - **High Availability and Resilience:** Define OpenShift-related aspects for ensuring high availability, workload uptime, and storage replication to meet operational requirements.
 - **Implementation:** Implement OpenShift on OCI based on the agreed installation methodology, supported by a robust design and architecture.
-- **LIFT/Consulting Services Scope:** Define the scope of Oracle LIFT or consulting services required to support A Company Making Everything’s workload migration and deployment in OCI.
+- **LIFT/Consulting Services Scope:** Define the scope of Oracle LIFT or consulting services required to support ABC Company’s workload migration and deployment in OCI.
 
 ## Non-Functional Requirements
 
 ### Regulations and Compliance
 
-At the time of this document's creation, no specific regulatory or compliance requirements have been identified. However, any data sovereignty needs can be addressed through Oracle Cloud's Dedicated Region Cloud at Customer (DRCC) or the EU Sovereign Cloud, depending on A Company Making Everything's location and business requirements.  
+At the time of this document's creation, no specific regulatory or compliance requirements have been identified. However, any data sovereignty needs can be addressed through Oracle Cloud's Dedicated Region Cloud at Customer (DRCC) or the EU Sovereign Cloud, depending on ABC Company's location and business requirements.  
 
 ### Environments
 
 | Environment | Target Size of the OCP Cluster | Location | Scope                               |
 |:------------|:-------------------------------|:---------|:------------------------------------|
-| ENV NAME    | 100%                           | LOCATION | Workload - Lift/Consulting Services |
-| ENV NAME    | 100%                           | LOCATION | Workload - Lift/Consulting Services |
+| Production     | 100%                        | OCI Frankfurt | Workload - Lift/Consulting Services |
+| Non-production | 100%                        | OCI Frankfurt | Workload - Lift/Consulting Services |
 
 ### High Availability and Disaster Recovery Requirements
 
@@ -152,63 +160,51 @@ The current state architecture covers the current OpenShift architecture.
 
 ### Current State Red Hat OpenShift Architecture
 
-A Company Making Everything currently operates its environment in a data center located in [DC LOCATION], utilizing [HARDWARE MODELS] infrastructure. The environment is powered by VMware vSphere Hypervisor (ESXi) to host Red Hat OpenShift cluster nodes as virtual machines (VMs).
+ABC Company currently operates its environment in a data center located in Frankfurt, Germany, on x86 servers. The Red Hat OpenShift cluster nodes run as virtual machines (VMs). A 1 Gbps FastConnect link connects the data center to OCI.
 
 **The current OpenShift cluster consists of:**
 
--   Red Hat OpenShift cluster running version 4.XX or 5.XX
+-   Red Hat OpenShift cluster running version 4.18
     -  3 dedicated master nodes for the control plane
-    -  3 worker nodes for the pods and containers
+    -  6 worker nodes for the pods and containers
 -   Storage architecture
-    - OpenShift Data Foundation
+    - Storage array with block volumes and NFS shares
     - Persistent volumes with RWO and RWX access modes
 -   Image registry
 -   Monitoring using Prometheus and Grafana.
 
 Below is the current high-level architecture of the customer's on-premises OpenShift environment.
 
-![Current State Architecture](images/sample-ocp-currentstatearchitecture.png)
+<a href="images/current_state.png"><img src="images/current_state.png" alt="Current State Architecture" width="800"></a>
+
+*Click the diagram to enlarge it. Use the Back button to return.*
 
 **Resource allocation for the OpenShift Clusters:**
 
 | Environment | # Master Nodes | # Worker Nodes | vCPUs Per Node | Memory GB Per Node | Storage GB Per Node | Shared Storage in GB | Scope |
 |:------------|:---------------|:---------------|:---------------|:-------------------|:--------------------|:---------------------|:-|
-| ENV NAME    | 3              | 4              | 8              | 32                 | 300                 | 1024                 | Migrate |
-| ENV NAME    | 3              | 3              | 4              | 24                 | 200                 | 500                  | GreenField |
+| Production     | 3              | 6              | 16             | 64                 | 300                 | 4096                 | Migrate |
+| Non-production | 3              | 3              | 8              | 32                 | 200                 | 1024                 | Migrate |
 
-**Operating System:**
-
-- Red Hat Enterprise Linux CoreOS (RHCOS)
-
-**Database Systems:**
-
-- Oracle Databases for containers
-- PosgreSQL  
-
-**Red Hat Subscriptions:**
-
-- Red Hat OpenShift [Virtualization Engine | Kubernetes Engine | Container Platform | Platform Plus]
+- **Operating System:** Red Hat Enterprise Linux CoreOS (RHCOS)
+- **Database Systems:** PostgreSQL, running in containers
+- **Red Hat Subscriptions:** Red Hat OpenShift Container Platform
 
 ## Future State Architecture
 
 ### Mandatory Security Best Practices
 
-A Company Making Everything prioritizes the security of its Oracle Cloud Infrastructure (OCI) environment and data.
+ABC Company prioritizes the security of its Oracle Cloud Infrastructure (OCI) environment and data.
 
-The following table lists OCI security best practices for establishing a secure foundation in new and existing tenancies. A Company Making Everything should implement these practices before deploying the Workload defined in this document.
+The following table lists OCI security best practices for establishing a secure foundation in new and existing tenancies. ABC Company should implement these practices before deploying the Workload defined in this document.
 
 Workload-related security requirements and settings like tenancy structure, groups, and permissions are defined in the respective chapters.
 
-Any deviations from these recommendations needed for the scope of this document will be documented in the chapters below. They must be approved by A Company Making Everything.
+Any deviations from these recommendations needed for the scope of this document will be documented in the chapters below. They must be approved by ABC Company.
 
-A Company Making Everything is responsible for implementing and maintaining the security controls listed in the table.
+ABC Company is responsible for implementing and maintaining the security controls listed in the table.
 
-<table style="width:25%;">
-<colgroup>
-<col style="width: 2%" />
-<col style="width: 2%" />
-<col style="width: 19%" />
-</colgroup>
+<table>
 <thead>
 <tr class="header">
 <th>CATEGORY</th>
@@ -295,11 +291,9 @@ The OpenShift architecture heavily relies on core OCI infrastructure services, i
 
 To ensure best practices for integrating the OCI landing zone with the OpenShift architecture, refer to the guidelines provided in the [Oracle Enterprise Landing Zone v2 Architecture](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/landing-zone-v2.htm).
 
-The sample landing zone architecture for OpenShift, as depicted in the diagram below, demonstrates the application of security guidelines at the compartment level. This includes configuring users, groups, and the necessary IAM policies to ensure proper segregation between various OpenShift Container Platform (OCP) clusters and other OCI resources. 
+The landing zone for OpenShift is included in the target architecture diagrams in the next section, [OpenShift Architecture in OCI](#openshift-architecture-in-oci). They apply the security guidelines at the compartment level, with a network compartment for the hub VCN and firewall, and a separate compartment for OpenShift. Users, groups, and the necessary IAM policies are configured to ensure proper segregation between various OpenShift Container Platform (OCP) clusters and other OCI resources. 
 
 OCI provides complete automation for deploying OpenShift clusters using the Assisted Installation method. With this approach, Terraform scripts automatically provision the OpenShift infrastructure resources within a dedicated VCN and compartment, ensuring alignment with OCI security best practices and landing zone guidelines. The link to the Terraform resource manager stack can be found here [OCI OpenShift Quickstart](https://github.com/oracle-quickstart/oci-openshift).
-
-![OpenShift Landing Zone Architecture](images/ocplandingzone.jpg)
 
 ### OpenShift Architecture in OCI
 
@@ -308,11 +302,21 @@ OCI supports Red Hat OpenShift 4.13 and later, as well as OpenShift 5.
 
 High availability architecture for OpenShift on OCI.
 
-![High Level OpenShift architecture](images/ocp-futurestatearchitecture.jpg)
+The following diagram shows the high availability target architecture for ABC Company, including the landing zone.
+
+<a href="images/target.png"><img src="images/target.png" alt="Target architecture" width="800"></a>
+
+*Click the diagram to enlarge it. Use the Back button to return.*
+
+The second diagram shows the same architecture with OpenShift Virtualization. Virtual machines run next to the application pods, on bare metal worker nodes.
+
+<a href="images/target_virtualization.png"><img src="images/target_virtualization.png" alt="Target architecture with OpenShift Virtualization" width="800"></a>
+
+*Click the diagram to enlarge it. Use the Back button to return.*
 
 The architecture has the following components:
 
-- **Virtual Cloud Network:** A virtual cloud network (VCN) dedicated to OpenShift infrastructure on virtual machines and bare metal instances. Traffic is routed to the VCN assigned to the cluster compute nodes. Within the VCN's public subnet, an external Load Balancer routes traffic to the control plane (master) nodes of the cluster, which sit within a private subnet. The external load balancer can also be deployed in a private network, for greater isolation and security.
+- **Virtual Cloud Network:** A virtual cloud network (VCN) dedicated to OpenShift infrastructure on virtual machines and bare metal instances. Traffic is routed to the VCN assigned to the cluster compute nodes. Within the VCN's public subnet, an external Load Balancer routes traffic to the control plane (master) nodes of the cluster, which sit within a private subnet. The external load balancer can also be deployed in a private network, for greater isolation and security. This is the option used for ABC Company, as shown in the diagrams.
 - **Private Subnet:** For control plane and compute nodes.  
 - **Control Plane Nodes:** OpenShift control plane VMs/BMs in a private subnet. 
 - **Compute Nodes:** OpenShift worker nodes in a private subnet
@@ -326,9 +330,43 @@ The architecture has the following components:
 
 Oracle offers an automated path for provisioning the cluster infrastructure that uses the Red Hat Assisted Installer.
 Oracle recommends the Red Hat Assisted Installer for most users, as it provides an automated and streamlined solution for provisioning cluster infrastructure.
-For users who prefer a manual setup, need to use custom automation tools, or operate in disconnected environments, Oracle also supports the Agent-based Installer, offering greater flexibility to meet diverse deployment requirements, while still supporting Terraform scripts. The following diagram shows the installation options for OpenShift on OCI. 
+For users who prefer a manual setup, need to use custom automation tools, or operate in disconnected environments, Oracle also supports the Agent-based Installer, offering greater flexibility to meet diverse deployment requirements, while still supporting Terraform scripts. The following options are available for installing OpenShift on OCI. **Click an option to expand it and see an animation of the installation, step by step.** Click it again to close it.
 
-![OpenShift Installation Options in OCI](images/openshiftinstallationmethods.png)
+<details>
+<summary><b>Assisted Installer (used for ABC Company)</b> – Oracle's recommendation for most customers. Needs internet access to the Red Hat console. <i>Click to show or hide the workflow.</i></summary>
+
+Assisted Installer, from the Red Hat console to a running cluster.
+
+![Assisted Installer workflow: define the cluster and generate the ISO in the Red Hat console, upload it and run the stack in OCI, copy the manifest back, then install](images/assisted-installer.gif)
+
+</details>
+
+<details>
+<summary><b>Agent-based Installer, connected</b> – For more control or custom automation. Needs internet access. <i>Click to show or hide the workflow.</i></summary>
+
+Agent-based Installer with internet access.
+
+![Connected Agent-based Installer workflow: first stack run, copy the outputs, create the ISO on a workstation, upload it, second stack run, automatic installation](images/agent-connected.gif)
+
+</details>
+
+<details>
+<summary><b>Agent-based Installer, disconnected</b> – For clusters without internet access. Needs a mirror registry and a web server. <i>Click to show or hide the workflow.</i></summary>
+
+Agent-based Installer without internet access.
+
+![Disconnected Agent-based Installer workflow: mirror the images, first stack run, create the ISO and rootfs on a workstation, upload them, second stack run, automatic installation](images/agent-disconnected.gif)
+
+</details>
+
+<details>
+<summary><b>Manual installation</b> – For customers who must use their own DNS and load balancer. No OCI stack, OCI Load Balancer or OCI DNS. Works with or without internet access. <i>Click to show or hide the workflow.</i></summary>
+
+Manual installation with your own DNS and load balancer.
+
+![Manual installation workflow: create the network by hand, set up your own DNS and load balancer, create the ISO on a workstation, import it as a custom image, launch the nodes, automatic installation](images/manual-install.gif)
+
+</details>
 
 **Assisted Installer Method:**
 Red Hat's Assisted Installer simplifies cluster installation with an intuitive web interface available in the Red Hat Hybrid Cloud Console. This installation method requires an active internet connection, so DRCC customers opting for this approach must ensure connectivity.
@@ -346,7 +384,7 @@ The Agent-based Installer supports two installation modes:
 - Connected Installation: Requires an active internet connection. DRCC customers choosing this option must ensure connectivity.
 - Disconnected Installation: Designed for air-gapped environments without internet access.
 
-For a detailed overview of the workflow, refer to the image provided above.
+For a detailed overview of the workflow, expand the installation options above.
 
 Deploying an OpenShift Container Platform cluster on OCI can involve tasks in both the Red Hat Hybrid Cloud Console and the OCI Console. This guide details the tasks you perform in the OCI Console and summarizes the full installation workflow across both consoles.
 
@@ -363,7 +401,7 @@ There are two primary ways to integrate storage with OpenShift clusters on OCI:
 1.	OpenShift Data Foundation (ODF): Manages and provisions software-defined storage for the cluster.
 2.	OCI Block Volumes: Can be provisioned and managed directly through the OCI Container Storage Interface (CSI) driver.
 
-To meet the storage requirements of A Company Making Everything, we will deploy OpenShift Data Foundation in either local or external mode. 
+To meet the storage requirements of ABC Company, we will use OCI Block Volumes for volumes used by one node at a time (RWO), and OCI File Storage for shared volumes (RWX). OpenShift Data Foundation remains an option if applications need it.
 
 ## Solution Considerations
 
@@ -427,7 +465,9 @@ Oracle uses enterprise-grade security technology and operational processes to se
 
 Oracle ensures the security of cloud infrastructure and operations, such as cloud operator access controls and infrastructure security patching. You’re responsible for configuring your cloud resources securely. The following graphic illustrates the shared security responsibility model.
 
-![Shared Security Model](images/ociresponsibilitymatrix.JPG)
+<a href="images/responsibility_model.png"><img src="images/responsibility_model.png" alt="Shared Security Model" width="800"></a>
+
+*Click the diagram to enlarge it. Use the Back button to return.*
 
 #### Security Posture of Running OpenShift in OCI
 
@@ -500,7 +540,14 @@ The architecture has the following components:
 
 The following diagram of a reference architecture shows how to set up a virtual private network (VPN) between the customer’s on-premises network and an OCI virtual cloud network (VCN).
 
+The diagram is hidden to save space. Click the line below to open it, and click again to close it.
+
+<details>
+<summary><b>IPsec VPN diagram</b> – <i>Click to show or hide the diagram.</i></summary>
+
 ![IPsec VPN](images/vpn.png)
+
+</details>
 
 The IPsec VPN architecture has the following components:
 
@@ -516,13 +563,20 @@ The IPsec VPN architecture has the following components:
 
 -   **Static Routing** - When you create the VPN connection, you specify the networks on both sides of the connection. Changes are not learned dynamically.
 
-IPsec VPN will be used to provide the connection between the data center of A Company Making Everything and OCI Public cloud region for standard day-to-day operational purposes. Based on the information available, the IPsec VPN connection is already in place.
+IPsec VPN will be used to provide the connection between the data center of ABC Company and OCI Public cloud region for standard day-to-day operational purposes. Based on the information available, the IPsec VPN connection is already in place.
 
 ##### Fast Connect
 
 The following reference architecture diagram shows how to set up a FastConnect connection between your on-premises network and Virtual Cloud Network (VCN).
 
+The diagram is hidden to save space. Click the line below to open it, and click again to close it.
+
+<details>
+<summary><b>FastConnect diagram</b> – <i>Click to show or hide the diagram.</i></summary>
+
 ![Fast Connect](images/fc.png)
+
+</details>
 
 -   **Border Gateway Protocol (BGP) routing** - Allows routes to be learned dynamically. The DRG dynamically learns the routes from your on-premises network. On the Oracle side, the DRG advertises the VCN's subnets.
 
@@ -532,7 +586,7 @@ The following reference architecture diagram shows how to set up a FastConnect c
 
 -   **Virtual Circuit** - The private path used to connect on-premises and Oracle Cloud Infrastructure. It can include multiple lines, physical or logical, depending on the requirements and capabilities of the line provider.
 
-FastConnect will be used to provide the connection between the data center of A Company Making Everything and Oracle OCI Public cloud region for standard day-to-day operational purposes. FastConnect is required for at least the duration of the workload migration.
+FastConnect will be used to provide the connection between the data center of ABC Company and Oracle OCI Public cloud region for standard day-to-day operational purposes. FastConnect is required for at least the duration of the workload migration.
 
 ### Storage Architecture
 
@@ -580,7 +634,14 @@ Red Hat OpenShift Data Foundation (ODF) is an integrated suite of cloud storage 
 
 The following diagram shows how ODF is deployed in an OCI region with a single availability domain (AD). 
 
+The diagram is hidden to save space. Click the line below to open it, and click again to close it.
+
+<details>
+<summary><b>ODF architecture diagram</b> – <i>Click to show or hide the diagram.</i></summary>
+
 ![ODF Architecture in OCI SingleAD](images/ocp-odf-singleadarchitecture.jpg)
+
+</details>
 
 **Key Usage:**
 ODF provides the following storage options through storage classes:
@@ -667,12 +728,12 @@ The oc adm migrate command is used for certain kinds of cluster-to-cluster migra
 
 ### Target OpenShift on OCI Architecture sizing
 
-Sample sizing of the OpenShift environment in OCI is depicted in the table below.
+Sample sizing of the OpenShift environment in OCI is depicted in the table below. On x86 shapes, one OCPU equals two vCPUs. The production cluster also has three infra nodes, with 4 OCPUs and 32 GB of memory each.
 
 | Environment | # Master Nodes | # Worker Nodes | OCPU Per Node | Memory GB Per Node | Storage GB Per Node | Shared Storage in GB | Scope |
 |:------------|:---------------|:---------------|:-------------|:-------------------|:--------------------|:---------------------|:-|
-| PROD     | 3              | 4              | 6            | 32                 | 300                 | 1024                 | Migrate |
-| NON-PROD    | 3              | 3              | 4            | 24                 | 200                 | 500                  | GreenField |
+| Production     | 3              | 6              | 8            | 64                 | 300                 | 4096                 | Migrate |
+| Non-production | 3              | 3              | 4            | 32                 | 200                 | 1024                 | Migrate |
 
 
 # Project Implementation (Oracle Implementations Only)
@@ -687,7 +748,7 @@ All items not explicitly stated to be within the scope of the Lift project will 
 
 ### Overview
 
-Below is a suggested outline for the Workload Architecture and Oracle Cloud Lift engagement in the context of A Company Making Everything OpenShift deployment on OCI.
+Below is a suggested outline for the Workload Architecture and Oracle Cloud Lift engagement in the context of ABC Company OpenShift deployment on OCI.
 
 -   **Workload Architecture**
 
@@ -695,7 +756,7 @@ This team is involved in the production of specific implementation deliverables,
 
 -   **Oracle Cloud Lift Services**
 
-This team is responsible for setting up the target OpenShift environment and performing the technical tasks required for the specified use case for A Company Making Everything. The work will involve implementing the agreed scope of the target workload and will be delivered through a combination of onshore and offshore Oracle staff.
+This team is responsible for setting up the target OpenShift environment and performing the technical tasks required for the specified use case for ABC Company. The work will involve implementing the agreed scope of the target workload and will be delivered through a combination of onshore and offshore Oracle staff.
 
 ### Business Value
 
@@ -705,7 +766,7 @@ Oracle Cloud Lift services provide guidance from cloud engineers and project man
 
 ### Success Criteria
 
-The project success criteria are based on the agreed use case for the OpenShift deployment in the Customer's Oracle Cloud Infrastructure tenancy. A Company Making Everything containerized applications and database servers will either be migrated to OpenShift environment in OCI or they will be deployed as a greenfield setup. A Company Making Everything will receive the guidance it needs to operate the environment independently.
+The project success criteria are based on the agreed use case for the OpenShift deployment in the Customer's Oracle Cloud Infrastructure tenancy. ABC Company containerized applications and database servers will either be migrated to OpenShift environment in OCI or they will be deployed as a greenfield setup. ABC Company will receive the guidance it needs to operate the environment independently.
 
 ## Workplan
 
@@ -793,15 +854,15 @@ The following customer stakeholders must participate in the project:
 
 ### Obligations
 
-- The Oracle Lift team will have appropriate access to A Company Making Everything’s OCI tenancy and on-premises IT environment for implementation.
-- A Company Making Everything will have purchased the necessary Universal Credits for the services required for the project.
-- A Company Making Everything will have active Oracle Support and Cloud services contracts for all products and services used during the project.
-- A Company Making Everything will maintain the required Red Hat Support contracts for all products and services involved in the project.
-- A Company Making Everything will ensure its team has obtained the necessary product training to support the implementation. The Oracle Lift team will provide post-implementation knowledge transfer, but it will not replace foundational training on cloud products or services.
-- A Company Making Everything is responsible for certifying the compatibility of its applications and database components with the target platform and database versions.
-- Application testing will be the responsibility of A Company Making Everything and must be completed within the agreed testing window. A Company Making Everything will also manage issues that arise after migration or implementation. The Oracle Lift team will perform basic testing of OCI infrastructure services for the OpenShift implementation.
-- A Company Making Everything will manage all third-party suppliers or vendors involved in the project.
-- A Company Making Everything will maintain a dedicated support channel with Red Hat to address any issues related to OpenShift and other relevant services.
+- The Oracle Lift team will have appropriate access to ABC Company’s OCI tenancy and on-premises IT environment for implementation.
+- ABC Company will have purchased the necessary Universal Credits for the services required for the project.
+- ABC Company will have active Oracle Support and Cloud services contracts for all products and services used during the project.
+- ABC Company will maintain the required Red Hat Support contracts for all products and services involved in the project.
+- ABC Company will ensure its team has obtained the necessary product training to support the implementation. The Oracle Lift team will provide post-implementation knowledge transfer, but it will not replace foundational training on cloud products or services.
+- ABC Company is responsible for certifying the compatibility of its applications and database components with the target platform and database versions.
+- Application testing will be the responsibility of ABC Company and must be completed within the agreed testing window. ABC Company will also manage issues that arise after migration or implementation. The Oracle Lift team will perform basic testing of OCI infrastructure services for the OpenShift implementation.
+- ABC Company will manage all third-party suppliers or vendors involved in the project.
+- ABC Company will maintain a dedicated support channel with Red Hat to address any issues related to OpenShift and other relevant services.
 
 ### Risks
 
@@ -826,7 +887,7 @@ The following customer stakeholders must participate in the project:
 
 Following the deployment of the solution to Oracle Cloud Infrastructure by the Lift team, it is important to ensure a smooth handover to the customer’s technical team or chosen partner. The Lift team prepares the OCI environment for the team that will operate it after handover.
 
-A Company Making Everything, or a partner of your choice, will assume ownership of the OCI tenancy and responsibility for further development of the OCI environment. From that moment forward, having completed the [Solution Scope](#solution-scope), Lift will disengage. For post-implementation support, Oracle provides you with three distinct resources:
+ABC Company, or a partner of your choice, will assume ownership of the OCI tenancy and responsibility for further development of the OCI environment. From that moment forward, having completed the [Solution Scope](#solution-scope), Lift will disengage. For post-implementation support, Oracle provides you with three distinct resources:
 
 1.  Oracle Account Cloud Engineer (ACE) – This is your first point of contact and will provide technical leadership and support for Oracle cloud technologies and your cloud transformation.
 2.  Cloud Adoption Manager (CAM) - Helps plan operational monitoring and optimization and works with the customer on upcoming milestones. Please contact your ACE for further information.
@@ -834,7 +895,7 @@ A Company Making Everything, or a partner of your choice, will assume ownership 
 
 #### Transition Acceptance
 
-When the Lift team completes the deliverables as specified in the [Workplan](#workplan) section of this document, it will schedule a project closure session within one to two weeks to review the work and then hand over the operational control of the new OCI environment. In the case of this project, the accepting party is A Company Making Everything. After the handover, A Company Making Everything will be responsible for the OCI tenancy.
+When the Lift team completes the deliverables as specified in the [Workplan](#workplan) section of this document, it will schedule a project closure session within one to two weeks to review the work and then hand over the operational control of the new OCI environment. In the case of this project, the accepting party is ABC Company. After the handover, ABC Company will be responsible for the OCI tenancy.
 
 From this moment forward, the Oracle Lift team will fully remove their access from your OCI tenancy and provide the access credentials to the accepting party. This marks the completion of the Lift project. No formal sign-off is required.
 
